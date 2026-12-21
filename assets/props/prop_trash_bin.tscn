@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_steel.tres" id="1_steel"]
+[ext_resource type="Material" path="res://assets/materials/mat_emerald.tres" id="2_emerald"]
+[ext_resource type="Material" path="res://assets/materials/mat_water_glow.tres" id="3_bottle"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="4_peel"]
+
+[sub_resource type="StandardMaterial3D" id="mat_can_orange"]
+albedo_color = Color(0.96, 0.45, 0.14, 1)
+metallic = 0.45
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_paper"]
+albedo_color = Color(0.96, 0.97, 0.99, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="mesh_bin"]
+top_radius = 0.3
+bottom_radius = 0.24
+height = 0.72
+
+[sub_resource type="CylinderMesh" id="mesh_band"]
+top_radius = 0.31
+bottom_radius = 0.305
+height = 0.14
+
+[sub_resource type="CylinderMesh" id="mesh_bottle"]
+top_radius = 0.07
+bottom_radius = 0.08
+height = 0.28
+
+[sub_resource type="CylinderMesh" id="mesh_can"]
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.2
+
+[sub_resource type="SphereMesh" id="mesh_paper"]
+radius = 0.11
+height = 0.18
+
+[node name="PropTrashBin" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="TippedBin" type="Node3D" parent="MeshParts"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, -0.22, 0.34, -0.06)
+
+[node name="BinBody" type="MeshInstance3D" parent="MeshParts/TippedBin"]
+material_override = ExtResource("1_steel")
+mesh = SubResource("mesh_bin")
+
+[node name="RecycleBand" type="MeshInstance3D" parent="MeshParts/TippedBin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_band")
+
+[node name="PlasticBottle" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.34, 0.08, 0.22)
+material_override = ExtResource("3_bottle")
+mesh = SubResource("mesh_bottle")
+
+[node name="SodaCan" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, 0.42, 0.09, -0.18)
+material_override = SubResource("mat_can_orange")
+mesh = SubResource("mesh_can")
+
+[node name="CrumpledPaper" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.1, 0.38)
+material_override = SubResource("mat_paper")
+mesh = SubResource("mesh_paper")
+
+[node name="PeelTrash" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 0.45, 0, 0, 0, 1, 0.12, 0.05, -0.34)
+material_override = ExtResource("4_peel")
+mesh = SubResource("mesh_paper")

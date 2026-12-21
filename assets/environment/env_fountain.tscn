@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_stone.tres" id="1_stone"]
+[ext_resource type="Material" path="res://assets/materials/mat_water_glow.tres" id="2_water"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="3_gold"]
+
+[sub_resource type="StandardMaterial3D" id="mat_marble"]
+albedo_color = Color(0.86, 0.89, 0.92, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="mat_ripple"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.92, 0.98, 1, 0.72)
+
+[sub_resource type="CylinderMesh" id="mesh_basin"]
+top_radius = 1.62
+bottom_radius = 1.78
+height = 0.52
+
+[sub_resource type="TorusMesh" id="mesh_rim"]
+inner_radius = 1.44
+outer_radius = 1.74
+rings = 32
+
+[sub_resource type="CylinderMesh" id="mesh_pool"]
+top_radius = 1.48
+bottom_radius = 1.48
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="mesh_pedestal"]
+top_radius = 0.28
+bottom_radius = 0.42
+height = 1.24
+
+[sub_resource type="CylinderMesh" id="mesh_bowl"]
+top_radius = 0.78
+bottom_radius = 0.42
+height = 0.24
+
+[sub_resource type="SphereMesh" id="mesh_finial"]
+radius = 0.18
+height = 0.36
+
+[sub_resource type="TorusMesh" id="mesh_ripple"]
+inner_radius = 0.82
+outer_radius = 0.9
+
+[node name="EnvFountain" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="StoneBasin" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_basin")
+
+[node name="BasinRim" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+material_override = SubResource("mat_marble")
+mesh = SubResource("mesh_rim")
+
+[node name="PoolWater" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+material_override = ExtResource("2_water")
+mesh = SubResource("mesh_pool")
+
+[node name="Pedestal" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+material_override = SubResource("mat_marble")
+mesh = SubResource("mesh_pedestal")
+
+[node name="UpperBowl" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_bowl")
+
+[node name="Finial" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_finial")
+
+[node name="RippleRing" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+material_override = SubResource("mat_ripple")
+mesh = SubResource("mesh_ripple")

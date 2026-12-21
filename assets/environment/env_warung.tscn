@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_kampung_wood.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="2_gold"]
+[ext_resource type="Material" path="res://assets/materials/mat_emerald.tres" id="3_emerald"]
+
+[sub_resource type="StandardMaterial3D" id="mat_warung_wall"]
+albedo_color = Color(0.97, 0.94, 0.85, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_awning_red"]
+albedo_color = Color(0.84, 0.25, 0.2, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="mat_awning_cream"]
+albedo_color = Color(0.99, 0.97, 0.92, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="mat_bulb_glow"]
+albedo_color = Color(1, 0.95, 0.62, 1)
+emission_enabled = true
+emission = Color(1, 0.88, 0.42, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="mesh_body"]
+size = Vector3(5.2, 2.5, 3.4)
+
+[sub_resource type="BoxMesh" id="mesh_counter"]
+size = Vector3(4.5, 0.92, 0.56)
+
+[sub_resource type="BoxMesh" id="mesh_counter_top"]
+size = Vector3(4.7, 0.09, 0.66)
+
+[sub_resource type="BoxMesh" id="mesh_tray"]
+size = Vector3(0.68, 0.16, 0.36)
+
+[sub_resource type="BoxMesh" id="mesh_awning_stripe"]
+size = Vector3(0.88, 0.14, 1.25)
+
+[sub_resource type="PrismMesh" id="mesh_roof"]
+size = Vector3(5.8, 1.15, 4.0)
+
+[sub_resource type="SphereMesh" id="mesh_bulb"]
+radius = 0.11
+height = 0.22
+
+[node name="EnvWarung" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="StallBody" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+material_override = SubResource("mat_warung_wall")
+mesh = SubResource("mesh_body")
+
+[node name="GableRoof" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
+material_override = SubResource("mat_awning_red")
+mesh = SubResource("mesh_roof")
+
+[node name="FrontCounter" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 1.98)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_counter")
+
+[node name="CounterTop" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 1.98)
+material_override = SubResource("mat_awning_cream")
+mesh = SubResource("mesh_counter_top")
+
+[node name="FoodTray1" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.07, 1.98)
+material_override = ExtResource("2_gold")
+mesh = SubResource("mesh_tray")
+
+[node name="FoodTray2" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 1.98)
+material_override = ExtResource("3_emerald")
+mesh = SubResource("mesh_tray")
+
+[node name="FoodTray3" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.07, 1.98)
+material_override = SubResource("mat_awning_red")
+mesh = SubResource("mesh_tray")
+
+[node name="Awning1" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -2.2, 2.38, 2.2)
+material_override = SubResource("mat_awning_red")
+mesh = SubResource("mesh_awning_stripe")
+
+[node name="Awning2" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -1.32, 2.38, 2.2)
+material_override = SubResource("mat_awning_cream")
+mesh = SubResource("mesh_awning_stripe")
+
+[node name="Awning3" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -0.44, 2.38, 2.2)
+material_override = SubResource("mat_awning_red")
+mesh = SubResource("mesh_awning_stripe")
+
+[node name="Awning4" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0.44, 2.38, 2.2)
+material_override = SubResource("mat_awning_cream")
+mesh = SubResource("mesh_awning_stripe")
+
+[node name="Awning5" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 1.32, 2.38, 2.2)
+material_override = SubResource("mat_awning_red")
+mesh = SubResource("mesh_awning_stripe")
+
+[node name="Awning6" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 2.2, 2.38, 2.2)
+material_override = SubResource("mat_awning_cream")
+mesh = SubResource("mesh_awning_stripe")
+
+[node name="HangingBulbL" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.02, 2.52)
+material_override = SubResource("mat_bulb_glow")
+mesh = SubResource("mesh_bulb")
+
+[node name="HangingBulbR" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.02, 2.52)
+material_override = SubResource("mat_bulb_glow")
+mesh = SubResource("mesh_bulb")

@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_kampung_wood.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="2_gold"]
+[ext_resource type="Material" path="res://assets/materials/mat_emerald.tres" id="3_emerald"]
+
+[sub_resource type="StandardMaterial3D" id="mat_hull_dark"]
+albedo_color = Color(0.42, 0.2, 0.08, 1)
+roughness = 0.76
+
+[sub_resource type="BoxMesh" id="mesh_hull"]
+size = Vector3(2.4, 0.34, 0.96)
+
+[sub_resource type="PrismMesh" id="mesh_bow"]
+size = Vector3(0.96, 0.72, 0.36)
+
+[sub_resource type="BoxMesh" id="mesh_seat"]
+size = Vector3(0.32, 0.07, 0.86)
+
+[sub_resource type="BoxMesh" id="mesh_trim"]
+size = Vector3(2.44, 0.09, 1.02)
+
+[sub_resource type="CylinderMesh" id="mesh_paddle_shaft"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 1.45
+
+[sub_resource type="BoxMesh" id="mesh_paddle_blade"]
+size = Vector3(0.38, 0.04, 0.16)
+
+[node name="EnvSampan" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="HullBase" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = SubResource("mat_hull_dark")
+mesh = SubResource("mesh_hull")
+
+[node name="HullTrim" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+material_override = ExtResource("3_emerald")
+mesh = SubResource("mesh_trim")
+
+[node name="BowFront" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 1.56, 0.22, 0)
+material_override = SubResource("mat_hull_dark")
+mesh = SubResource("mesh_bow")
+
+[node name="BowBack" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -1.56, 0.22, 0)
+material_override = SubResource("mat_hull_dark")
+mesh = SubResource("mesh_bow")
+
+[node name="SeatFront" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0.38, 0)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_seat")
+
+[node name="SeatBack" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.38, 0)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_seat")
+
+[node name="PaddleShaft" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.08, 0.44, 0.16)
+material_override = ExtResource("2_gold")
+mesh = SubResource("mesh_paddle_shaft")
+
+[node name="PaddleBlade" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 0.44, 0.16)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_paddle_blade")

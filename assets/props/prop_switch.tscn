@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_steel.tres" id="1_steel"]
+[ext_resource type="Material" path="res://assets/materials/mat_brass.tres" id="2_brass"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="3_gold"]
+[ext_resource type="Material" path="res://assets/materials/mat_flame_glow.tres" id="4_beacon"]
+
+[sub_resource type="StandardMaterial3D" id="mat_dark_steel"]
+albedo_color = Color(0.18, 0.23, 0.31, 1)
+metallic = 0.55
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="mesh_base"]
+size = Vector3(0.66, 0.14, 0.66)
+
+[sub_resource type="BoxMesh" id="mesh_pedestal"]
+size = Vector3(0.52, 0.86, 0.52)
+
+[sub_resource type="BoxMesh" id="mesh_stripe"]
+size = Vector3(0.55, 0.12, 0.55)
+
+[sub_resource type="CylinderMesh" id="mesh_lever_shaft"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.42
+
+[sub_resource type="SphereMesh" id="mesh_lever_knob"]
+radius = 0.085
+height = 0.17
+
+[sub_resource type="CylinderMesh" id="mesh_beacon"]
+top_radius = 0.19
+bottom_radius = 0.22
+height = 0.24
+
+[node name="PropSwitch" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="BasePlate" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+material_override = ExtResource("1_steel")
+mesh = SubResource("mesh_base")
+
+[node name="Pedestal" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+material_override = SubResource("mat_dark_steel")
+mesh = SubResource("mesh_pedestal")
+
+[node name="HazardStripe" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_stripe")
+
+[node name="LeverShaft" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 0.34, 0.78, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_lever_shaft")
+
+[node name="LeverKnob" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.96, 0)
+material_override = ExtResource("4_beacon")
+mesh = SubResource("mesh_lever_knob")
+
+[node name="AnimatedPart" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
+material_override = ExtResource("4_beacon")
+mesh = SubResource("mesh_beacon")

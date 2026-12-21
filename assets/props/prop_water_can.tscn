@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_emerald.tres" id="1_emerald"]
+[ext_resource type="Material" path="res://assets/materials/mat_brass.tres" id="2_brass"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="3_gold"]
+
+[sub_resource type="StandardMaterial3D" id="mat_pot"]
+albedo_color = Color(0.76, 0.36, 0.2, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="mat_leaf"]
+albedo_color = Color(0.18, 0.68, 0.28, 1)
+roughness = 0.62
+
+[sub_resource type="CylinderMesh" id="mesh_can"]
+top_radius = 0.27
+bottom_radius = 0.33
+height = 0.54
+
+[sub_resource type="CylinderMesh" id="mesh_spout"]
+top_radius = 0.04
+bottom_radius = 0.055
+height = 0.52
+
+[sub_resource type="CylinderMesh" id="mesh_rose"]
+top_radius = 0.1
+bottom_radius = 0.05
+height = 0.09
+
+[sub_resource type="BoxMesh" id="mesh_handle_top"]
+size = Vector3(0.42, 0.06, 0.07)
+
+[sub_resource type="BoxMesh" id="mesh_handle_side"]
+size = Vector3(0.06, 0.32, 0.07)
+
+[sub_resource type="CylinderMesh" id="mesh_pot"]
+top_radius = 0.2
+bottom_radius = 0.14
+height = 0.28
+
+[sub_resource type="SphereMesh" id="mesh_bush"]
+radius = 0.18
+height = 0.28
+
+[sub_resource type="SphereMesh" id="mesh_bloom"]
+radius = 0.09
+height = 0.14
+
+[node name="PropWaterCan" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="CanBody" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.28, 0)
+material_override = ExtResource("1_emerald")
+mesh = SubResource("mesh_can")
+
+[node name="SpoutTube" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 0, 0, 1, 0.24, 0.42, 0)
+material_override = ExtResource("1_emerald")
+mesh = SubResource("mesh_spout")
+
+[node name="BrassRose" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 0, 0, 1, 0.46, 0.58, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_rose")
+
+[node name="TopHandle" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.66, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_handle_top")
+
+[node name="BackHandle" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.48, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_handle_side")
+
+[node name="FlowerPot" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.14, 0.28)
+material_override = SubResource("mat_pot")
+mesh = SubResource("mesh_pot")
+
+[node name="Foliage" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.34, 0.28)
+material_override = SubResource("mat_leaf")
+mesh = SubResource("mesh_bush")
+
+[node name="MarigoldBloom" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.48, 0.28)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_bloom")

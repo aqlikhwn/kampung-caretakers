@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="1_gold"]
+
+[sub_resource type="StandardMaterial3D" id="mat_cone_orange"]
+albedo_color = Color(0.98, 0.44, 0.1, 1)
+roughness = 0.52
+
+[sub_resource type="StandardMaterial3D" id="mat_white"]
+albedo_color = Color(0.98, 0.99, 1, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="mat_ball_red"]
+albedo_color = Color(0.95, 0.25, 0.38, 1)
+roughness = 0.28
+emission_enabled = true
+emission = Color(0.95, 0.25, 0.38, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="mesh_cone_base"]
+size = Vector3(0.42, 0.06, 0.42)
+
+[sub_resource type="CylinderMesh" id="mesh_cone"]
+top_radius = 0.04
+bottom_radius = 0.17
+height = 0.46
+
+[sub_resource type="CylinderMesh" id="mesh_cone_stripe"]
+top_radius = 0.105
+bottom_radius = 0.135
+height = 0.11
+
+[sub_resource type="SphereMesh" id="mesh_ball"]
+radius = 0.28
+height = 0.56
+
+[sub_resource type="TorusMesh" id="mesh_ball_band"]
+inner_radius = 0.24
+outer_radius = 0.295
+
+[node name="PropKidsBall" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="ConeBase" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.03, 0.2)
+material_override = SubResource("mat_cone_orange")
+mesh = SubResource("mesh_cone_base")
+
+[node name="ConeBody" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.28, 0.2)
+material_override = SubResource("mat_cone_orange")
+mesh = SubResource("mesh_cone")
+
+[node name="ConeStripe" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.25, 0.2)
+material_override = SubResource("mat_white")
+mesh = SubResource("mesh_cone_stripe")
+
+[node name="AnimatedPart" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+
+[node name="PlayBall" type="MeshInstance3D" parent="AnimatedPart"]
+material_override = SubResource("mat_ball_red")
+mesh = SubResource("mesh_ball")
+
+[node name="BallBandA" type="MeshInstance3D" parent="AnimatedPart"]
+material_override = ExtResource("1_gold")
+mesh = SubResource("mesh_ball_band")
+
+[node name="BallBandB" type="MeshInstance3D" parent="AnimatedPart"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+material_override = SubResource("mat_white")
+mesh = SubResource("mesh_ball_band")

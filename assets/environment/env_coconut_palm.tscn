@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_kampung_wood.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_emerald.tres" id="2_emerald"]
+
+[sub_resource type="StandardMaterial3D" id="mat_frond_light"]
+albedo_color = Color(0.24, 0.72, 0.28, 1)
+roughness = 0.74
+
+[sub_resource type="StandardMaterial3D" id="mat_coconut"]
+albedo_color = Color(0.36, 0.22, 0.08, 1)
+roughness = 0.82
+
+[sub_resource type="CylinderMesh" id="mesh_trunk1"]
+top_radius = 0.2
+bottom_radius = 0.28
+height = 1.25
+
+[sub_resource type="CylinderMesh" id="mesh_trunk2"]
+top_radius = 0.16
+bottom_radius = 0.21
+height = 1.25
+
+[sub_resource type="CylinderMesh" id="mesh_trunk3"]
+top_radius = 0.13
+bottom_radius = 0.17
+height = 1.25
+
+[sub_resource type="BoxMesh" id="mesh_frond_inner"]
+size = Vector3(0.46, 0.07, 1.12)
+
+[sub_resource type="BoxMesh" id="mesh_frond_tip"]
+size = Vector3(0.32, 0.06, 0.95)
+
+[sub_resource type="SphereMesh" id="mesh_coconut"]
+radius = 0.16
+height = 0.32
+
+[node name="EnvCoconutPalm" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="TrunkSeg1" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.996195, -0.087156, 0, 0.087156, 0.996195, 0, 0, 0, 1, 0, 0.6, 0)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_trunk1")
+
+[node name="TrunkSeg2" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.990268, -0.139173, 0, 0.139173, 0.990268, 0, 0, 0, 1, -0.1, 1.72, 0)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_trunk2")
+
+[node name="TrunkSeg3" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -0.26, 2.84, 0)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_trunk3")
+
+[node name="Coconut1" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 3.24, 0.16)
+material_override = SubResource("mat_coconut")
+mesh = SubResource("mesh_coconut")
+
+[node name="Coconut2" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 3.22, -0.14)
+material_override = SubResource("mat_coconut")
+mesh = SubResource("mesh_coconut")
+
+[node name="Coconut3" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 3.22, 0.18)
+material_override = SubResource("mat_coconut")
+mesh = SubResource("mesh_coconut")
+
+[node name="Frond_1" type="Node3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 3.42, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="MeshParts/Frond_1"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0.12, 0.56)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_frond_inner")
+
+[node name="Tip" type="MeshInstance3D" parent="MeshParts/Frond_1"]
+transform = Transform3D(1, 0, 0, 0, 0.913545, -0.406737, 0, 0.406737, 0.913545, 0, -0.08, 1.5)
+material_override = SubResource("mat_frond_light")
+mesh = SubResource("mesh_frond_tip")
+
+[node name="Frond_2" type="Node3D" parent="MeshParts"]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -0.34, 3.42, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="MeshParts/Frond_2"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0.12, 0.56)
+material_override = SubResource("mat_frond_light")
+mesh = SubResource("mesh_frond_inner")
+
+[node name="Tip" type="MeshInstance3D" parent="MeshParts/Frond_2"]
+transform = Transform3D(1, 0, 0, 0, 0.913545, -0.406737, 0, 0.406737, 0.913545, 0, -0.08, 1.5)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_frond_tip")
+
+[node name="Frond_3" type="Node3D" parent="MeshParts"]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, -0.34, 3.42, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="MeshParts/Frond_3"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0.12, 0.56)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_frond_inner")
+
+[node name="Tip" type="MeshInstance3D" parent="MeshParts/Frond_3"]
+transform = Transform3D(1, 0, 0, 0, 0.913545, -0.406737, 0, 0.406737, 0.913545, 0, -0.08, 1.5)
+material_override = SubResource("mat_frond_light")
+mesh = SubResource("mesh_frond_tip")
+
+[node name="Frond_4" type="Node3D" parent="MeshParts"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.34, 3.42, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="MeshParts/Frond_4"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0.12, 0.56)
+material_override = SubResource("mat_frond_light")
+mesh = SubResource("mesh_frond_inner")
+
+[node name="Tip" type="MeshInstance3D" parent="MeshParts/Frond_4"]
+transform = Transform3D(1, 0, 0, 0, 0.913545, -0.406737, 0, 0.406737, 0.913545, 0, -0.08, 1.5)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_frond_tip")
+
+[node name="Frond_5" type="Node3D" parent="MeshParts"]
+transform = Transform3D(-0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, -0.5, -0.34, 3.42, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="MeshParts/Frond_5"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0.12, 0.56)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_frond_inner")
+
+[node name="Tip" type="MeshInstance3D" parent="MeshParts/Frond_5"]
+transform = Transform3D(1, 0, 0, 0, 0.913545, -0.406737, 0, 0.406737, 0.913545, 0, -0.08, 1.5)
+material_override = SubResource("mat_frond_light")
+mesh = SubResource("mesh_frond_tip")
+
+[node name="Frond_6" type="Node3D" parent="MeshParts"]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -0.34, 3.42, 0)
+
+[node name="Inner" type="MeshInstance3D" parent="MeshParts/Frond_6"]
+transform = Transform3D(1, 0, 0, 0, 0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0.12, 0.56)
+material_override = SubResource("mat_frond_light")
+mesh = SubResource("mesh_frond_inner")
+
+[node name="Tip" type="MeshInstance3D" parent="MeshParts/Frond_6"]
+transform = Transform3D(1, 0, 0, 0, 0.913545, -0.406737, 0, 0.406737, 0.913545, 0, -0.08, 1.5)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_frond_tip")

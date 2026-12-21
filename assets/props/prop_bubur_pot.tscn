@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_steel.tres" id="1_steel"]
+[ext_resource type="Material" path="res://assets/materials/mat_brass.tres" id="2_brass"]
+[ext_resource type="Material" path="res://assets/materials/mat_kampung_wood.tres" id="3_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_stone.tres" id="4_stone"]
+
+[sub_resource type="StandardMaterial3D" id="mat_bubur_glow"]
+albedo_color = Color(0.99, 0.89, 0.44, 1)
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.98, 0.82, 0.25, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="StandardMaterial3D" id="mat_steam"]
+transparency = 1
+albedo_color = Color(1, 0.99, 0.95, 0.45)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="mesh_pot"]
+top_radius = 0.52
+bottom_radius = 0.38
+height = 0.56
+
+[sub_resource type="CylinderMesh" id="mesh_rim"]
+top_radius = 0.56
+bottom_radius = 0.54
+height = 0.08
+
+[sub_resource type="BoxMesh" id="mesh_handle"]
+size = Vector3(0.16, 0.08, 0.24)
+
+[sub_resource type="CylinderMesh" id="mesh_trivet"]
+top_radius = 0.09
+bottom_radius = 0.11
+height = 0.16
+
+[sub_resource type="CylinderMesh" id="mesh_ladle"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.86
+
+[sub_resource type="CylinderMesh" id="mesh_soup"]
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.08
+
+[sub_resource type="SphereMesh" id="mesh_steam"]
+radius = 0.16
+height = 0.28
+
+[node name="PropBuburPot" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="TrivetA" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.08, 0)
+material_override = ExtResource("4_stone")
+mesh = SubResource("mesh_trivet")
+
+[node name="TrivetB" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.08, 0.3)
+material_override = ExtResource("4_stone")
+mesh = SubResource("mesh_trivet")
+
+[node name="TrivetC" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.08, -0.3)
+material_override = ExtResource("4_stone")
+mesh = SubResource("mesh_trivet")
+
+[node name="KawahBody" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+material_override = ExtResource("1_steel")
+mesh = SubResource("mesh_pot")
+
+[node name="KawahRim" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_rim")
+
+[node name="HandleL" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.58, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_handle")
+
+[node name="HandleR" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0.58, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_handle")
+
+[node name="WoodenLadle" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 0.22, 0.82, 0.08)
+material_override = ExtResource("3_wood")
+mesh = SubResource("mesh_ladle")
+
+[node name="AnimatedPart" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+
+[node name="BuburSurface" type="MeshInstance3D" parent="AnimatedPart"]
+material_override = SubResource("mat_bubur_glow")
+mesh = SubResource("mesh_soup")
+
+[node name="SteamPuff" type="MeshInstance3D" parent="AnimatedPart"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.34, 0)
+material_override = SubResource("mat_steam")
+mesh = SubResource("mesh_steam")

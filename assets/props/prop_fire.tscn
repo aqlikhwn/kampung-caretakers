@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_stone.tres" id="1_stone"]
+[ext_resource type="Material" path="res://assets/materials/mat_flame_glow.tres" id="2_flame"]
+
+[sub_resource type="StandardMaterial3D" id="mat_charred_log"]
+albedo_color = Color(0.24, 0.11, 0.04, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="mat_inner_flame"]
+albedo_color = Color(1, 0.92, 0.32, 1)
+emission_enabled = true
+emission = Color(1, 0.86, 0.24, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="SphereMesh" id="mesh_rock"]
+radius = 0.14
+height = 0.18
+
+[sub_resource type="CylinderMesh" id="mesh_log"]
+top_radius = 0.08
+bottom_radius = 0.09
+height = 0.95
+
+[sub_resource type="PrismMesh" id="mesh_flame_outer"]
+size = Vector3(0.54, 0.78, 0.54)
+
+[sub_resource type="PrismMesh" id="mesh_flame_inner"]
+size = Vector3(0.32, 0.52, 0.32)
+
+[node name="PropFire" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="Rock1" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.08, 0)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_rock")
+
+[node name="Rock2" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.08, 0.45)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_rock")
+
+[node name="Rock3" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.08, 0.45)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_rock")
+
+[node name="Rock4" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.08, 0)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_rock")
+
+[node name="Rock5" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.08, -0.45)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_rock")
+
+[node name="Rock6" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.08, -0.45)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_rock")
+
+[node name="Log1" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.12, 0)
+material_override = SubResource("mat_charred_log")
+mesh = SubResource("mesh_log")
+
+[node name="Log2" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, 0.5, 0.866025, -1, 0, 0, 0, -0.866025, 0.5, 0, 0.16, 0)
+material_override = SubResource("mat_charred_log")
+mesh = SubResource("mesh_log")
+
+[node name="Log3" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, -0.5, 0.866025, -1, 0, 0, 0, -0.866025, -0.5, 0, 0.14, 0)
+material_override = SubResource("mat_charred_log")
+mesh = SubResource("mesh_log")
+
+[node name="AnimatedPart" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="FlameOuterA" type="MeshInstance3D" parent="AnimatedPart"]
+material_override = ExtResource("2_flame")
+mesh = SubResource("mesh_flame_outer")
+
+[node name="FlameOuterB" type="MeshInstance3D" parent="AnimatedPart"]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 0.92, 0, -0.707107, 0, 0.707107, 0, 0.04, 0)
+material_override = ExtResource("2_flame")
+mesh = SubResource("mesh_flame_outer")
+
+[node name="FlameCore" type="MeshInstance3D" parent="AnimatedPart"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+material_override = SubResource("mat_inner_flame")
+mesh = SubResource("mesh_flame_inner")

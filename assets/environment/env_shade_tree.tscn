@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_kampung_wood.tres" id="1_wood"]
+[ext_resource type="Material" path="res://assets/materials/mat_emerald.tres" id="2_emerald"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="3_gold"]
+
+[sub_resource type="StandardMaterial3D" id="mat_canopy_mid"]
+albedo_color = Color(0.18, 0.64, 0.28, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="mat_canopy_bright"]
+albedo_color = Color(0.32, 0.76, 0.34, 1)
+roughness = 0.76
+
+[sub_resource type="CylinderMesh" id="mesh_root"]
+top_radius = 0.28
+bottom_radius = 0.48
+height = 0.46
+
+[sub_resource type="CylinderMesh" id="mesh_trunk"]
+top_radius = 0.2
+bottom_radius = 0.3
+height = 1.9
+
+[sub_resource type="SphereMesh" id="mesh_canopy_lg"]
+radius = 1.15
+height = 2.0
+
+[sub_resource type="SphereMesh" id="mesh_canopy_md"]
+radius = 0.85
+height = 1.55
+
+[sub_resource type="SphereMesh" id="mesh_fruit"]
+radius = 0.1
+height = 0.2
+
+[node name="EnvShadeTree" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="RootFlare" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_root")
+
+[node name="Trunk" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+material_override = ExtResource("1_wood")
+mesh = SubResource("mesh_trunk")
+
+[node name="CanopyMain" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0)
+material_override = SubResource("mat_canopy_mid")
+mesh = SubResource("mesh_canopy_lg")
+
+[node name="CanopyLeft" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 2.38, 0.36)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_canopy_md")
+
+[node name="CanopyRight" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 2.42, -0.28)
+material_override = SubResource("mat_canopy_bright")
+mesh = SubResource("mesh_canopy_md")
+
+[node name="CanopyCrown" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 3.32, 0.12)
+material_override = SubResource("mat_canopy_bright")
+mesh = SubResource("mesh_canopy_md")
+
+[node name="Mango1" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 2.02, 0.62)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_fruit")
+
+[node name="Mango2" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 2.08, 0.54)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_fruit")

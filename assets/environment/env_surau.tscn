@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_stone.tres" id="1_stone"]
+[ext_resource type="Material" path="res://assets/materials/mat_emerald.tres" id="2_emerald"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="3_gold"]
+[ext_resource type="Material" path="res://assets/materials/mat_kampung_wood.tres" id="4_wood"]
+
+[sub_resource type="StandardMaterial3D" id="mat_cream_wall"]
+albedo_color = Color(0.95, 0.96, 0.92, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="mat_window_glow"]
+albedo_color = Color(0.75, 0.94, 0.88, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.55, 0.88, 0.78, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="BoxMesh" id="mesh_plinth"]
+size = Vector3(6.8, 0.42, 5.2)
+
+[sub_resource type="BoxMesh" id="mesh_walls"]
+size = Vector3(6.2, 3.2, 4.6)
+
+[sub_resource type="BoxMesh" id="mesh_cornice"]
+size = Vector3(6.6, 0.32, 5.0)
+
+[sub_resource type="CylinderMesh" id="mesh_dome_base"]
+top_radius = 1.65
+bottom_radius = 1.8
+height = 0.55
+
+[sub_resource type="SphereMesh" id="mesh_dome"]
+radius = 1.62
+height = 2.6
+
+[sub_resource type="CylinderMesh" id="mesh_spire"]
+top_radius = 0.04
+bottom_radius = 0.1
+height = 0.95
+
+[sub_resource type="SphereMesh" id="mesh_crescent_orb"]
+radius = 0.22
+height = 0.44
+
+[sub_resource type="CylinderMesh" id="mesh_minaret"]
+top_radius = 0.42
+bottom_radius = 0.52
+height = 5.4
+
+[sub_resource type="CylinderMesh" id="mesh_balcony"]
+top_radius = 0.66
+bottom_radius = 0.6
+height = 0.24
+
+[sub_resource type="SphereMesh" id="mesh_minaret_dome"]
+radius = 0.48
+height = 0.96
+
+[sub_resource type="BoxMesh" id="mesh_door"]
+size = Vector3(1.15, 2.05, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_window"]
+size = Vector3(0.9, 1.15, 0.12)
+
+[node name="EnvSurau" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="Plinth" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_plinth")
+
+[node name="Walls" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0)
+material_override = SubResource("mat_cream_wall")
+mesh = SubResource("mesh_walls")
+
+[node name="RoofCornice" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.74, 0)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_cornice")
+
+[node name="DomeDrum" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.12, 0)
+material_override = SubResource("mat_cream_wall")
+mesh = SubResource("mesh_dome_base")
+
+[node name="MainDome" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.92, 0)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_dome")
+
+[node name="GoldSpire" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.42, 0)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_spire")
+
+[node name="GoldFinial" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.96, 0)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_crescent_orb")
+
+[node name="MinaretTower" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 2.7, -1.65)
+material_override = SubResource("mat_cream_wall")
+mesh = SubResource("mesh_minaret")
+
+[node name="MinaretBalcony" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 4.78, -1.65)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_balcony")
+
+[node name="MinaretDome" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 5.56, -1.65)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_minaret_dome")
+
+[node name="FrontDoor" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 2.31)
+material_override = ExtResource("4_wood")
+mesh = SubResource("mesh_door")
+
+[node name="WindowL" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 2.15, 2.31)
+material_override = SubResource("mat_window_glow")
+mesh = SubResource("mesh_window")
+
+[node name="WindowR" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.15, 2.31)
+material_override = SubResource("mat_window_glow")
+mesh = SubResource("mesh_window")

@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_kampung_wood.tres" id="1_leather"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="2_gold"]
+[ext_resource type="Material" path="res://assets/materials/mat_water_glow.tres" id="3_card"]
+
+[sub_resource type="StandardMaterial3D" id="mat_leather_dark"]
+albedo_color = Color(0.32, 0.14, 0.04, 1)
+roughness = 0.62
+
+[sub_resource type="BoxMesh" id="mesh_wallet_base"]
+size = Vector3(0.76, 0.16, 0.54)
+
+[sub_resource type="BoxMesh" id="mesh_wallet_flap"]
+size = Vector3(0.78, 0.06, 0.26)
+
+[sub_resource type="BoxMesh" id="mesh_clasp"]
+size = Vector3(0.16, 0.08, 0.09)
+
+[sub_resource type="BoxMesh" id="mesh_id_card"]
+size = Vector3(0.46, 0.28, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_chip"]
+size = Vector3(0.1, 0.08, 0.05)
+
+[node name="PropWallet" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="WalletBody" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 0, 0.18, 0)
+material_override = ExtResource("1_leather")
+mesh = SubResource("mesh_wallet_base")
+
+[node name="WalletFold" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 0, 0.27, 0.12)
+material_override = SubResource("mat_leather_dark")
+mesh = SubResource("mesh_wallet_flap")
+
+[node name="GoldClasp" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 0.04, 0.24, 0.26)
+material_override = ExtResource("2_gold")
+mesh = SubResource("mesh_clasp")
+
+[node name="AnimatedPart" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="IdCard" type="MeshInstance3D" parent="AnimatedPart"]
+material_override = ExtResource("3_card")
+mesh = SubResource("mesh_id_card")
+
+[node name="GoldChip" type="MeshInstance3D" parent="AnimatedPart"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.02, 0.01)
+material_override = ExtResource("2_gold")
+mesh = SubResource("mesh_chip")

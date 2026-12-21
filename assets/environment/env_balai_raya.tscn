@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_stone.tres" id="1_stone"]
+[ext_resource type="Material" path="res://assets/materials/mat_emerald.tres" id="2_emerald"]
+[ext_resource type="Material" path="res://assets/materials/mat_gold_accent.tres" id="3_gold"]
+[ext_resource type="Material" path="res://assets/materials/mat_kampung_wood.tres" id="4_wood"]
+
+[sub_resource type="StandardMaterial3D" id="mat_hall_wall"]
+albedo_color = Color(0.95, 0.96, 0.98, 1)
+roughness = 0.76
+
+[sub_resource type="StandardMaterial3D" id="mat_hall_roof"]
+albedo_color = Color(0.14, 0.36, 0.62, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="mesh_plinth"]
+size = Vector3(6.8, 0.36, 4.8)
+
+[sub_resource type="BoxMesh" id="mesh_walls"]
+size = Vector3(6.2, 3.0, 4.2)
+
+[sub_resource type="PrismMesh" id="mesh_roof"]
+size = Vector3(6.9, 1.45, 4.9)
+
+[sub_resource type="BoxMesh" id="mesh_porch_roof"]
+size = Vector3(3.2, 0.18, 1.25)
+
+[sub_resource type="CylinderMesh" id="mesh_post"]
+top_radius = 0.12
+bottom_radius = 0.14
+height = 2.35
+
+[sub_resource type="BoxMesh" id="mesh_door"]
+size = Vector3(1.5, 2.05, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_trim"]
+size = Vector3(6.35, 0.2, 4.35)
+
+[node name="EnvBalaiRaya" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="Plinth" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_plinth")
+
+[node name="Walls" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, 0)
+material_override = SubResource("mat_hall_wall")
+mesh = SubResource("mesh_walls")
+
+[node name="GoldBand" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.28, 0)
+material_override = ExtResource("3_gold")
+mesh = SubResource("mesh_trim")
+
+[node name="HallRoof" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.08, 0)
+material_override = SubResource("mat_hall_roof")
+mesh = SubResource("mesh_roof")
+
+[node name="EntryPorch" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, 2.68)
+material_override = SubResource("mat_hall_roof")
+mesh = SubResource("mesh_porch_roof")
+
+[node name="PorchPostL" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.35, 3.12)
+material_override = SubResource("mat_hall_wall")
+mesh = SubResource("mesh_post")
+
+[node name="PorchPostR" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.35, 3.12)
+material_override = SubResource("mat_hall_wall")
+mesh = SubResource("mesh_post")
+
+[node name="DoubleDoor" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 2.12)
+material_override = ExtResource("4_wood")
+mesh = SubResource("mesh_door")
+
+[node name="SideAccentL" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1.1, 0, 0, 0, 0.85, 0, 0, 0, 0.5, -2.2, 1.85, 2.12)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_post")
+
+[node name="SideAccentR" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1.1, 0, 0, 0, 0.85, 0, 0, 0, 0.5, 2.2, 1.85, 2.12)
+material_override = ExtResource("2_emerald")
+mesh = SubResource("mesh_post")

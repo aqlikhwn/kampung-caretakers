@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/mat_stone.tres" id="1_stone"]
+[ext_resource type="Material" path="res://assets/materials/mat_brass.tres" id="2_brass"]
+[ext_resource type="Material" path="res://assets/materials/mat_water_glow.tres" id="3_water"]
+[ext_resource type="Material" path="res://assets/materials/mat_steel.tres" id="4_steel"]
+
+[sub_resource type="CylinderMesh" id="mesh_basin"]
+top_radius = 0.56
+bottom_radius = 0.62
+height = 0.14
+
+[sub_resource type="CylinderMesh" id="mesh_pool"]
+top_radius = 0.44
+bottom_radius = 0.44
+height = 0.04
+
+[sub_resource type="CylinderMesh" id="mesh_post"]
+top_radius = 0.095
+bottom_radius = 0.115
+height = 0.96
+
+[sub_resource type="CylinderMesh" id="mesh_collar"]
+top_radius = 0.15
+bottom_radius = 0.17
+height = 0.12
+
+[sub_resource type="CylinderMesh" id="mesh_spout"]
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.52
+
+[sub_resource type="CylinderMesh" id="mesh_nozzle"]
+top_radius = 0.055
+bottom_radius = 0.045
+height = 0.14
+
+[sub_resource type="BoxMesh" id="mesh_handle"]
+size = Vector3(0.32, 0.055, 0.055)
+
+[sub_resource type="SphereMesh" id="mesh_drop"]
+radius = 0.12
+height = 0.3
+
+[node name="PropWudhuTap" type="Node3D"]
+
+[node name="MeshParts" type="Node3D" parent="."]
+
+[node name="StoneBasin" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.07, 0)
+material_override = ExtResource("1_stone")
+mesh = SubResource("mesh_basin")
+
+[node name="SplashPool" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.135, 0)
+material_override = ExtResource("3_water")
+mesh = SubResource("mesh_pool")
+
+[node name="BaseCollar" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.18, 0)
+material_override = ExtResource("4_steel")
+mesh = SubResource("mesh_collar")
+
+[node name="StandPipe" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.58, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_post")
+
+[node name="SpoutPipe" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.02, 0.96, 0)
+material_override = ExtResource("2_brass")
+mesh = SubResource("mesh_spout")
+
+[node name="Nozzle" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.89, 0)
+material_override = ExtResource("4_steel")
+mesh = SubResource("mesh_nozzle")
+
+[node name="ValveHandleA" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 1.11, 0)
+material_override = ExtResource("4_steel")
+mesh = SubResource("mesh_handle")
+
+[node name="ValveHandleB" type="MeshInstance3D" parent="MeshParts"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.26, 1.11, 0)
+material_override = ExtResource("4_steel")
+mesh = SubResource("mesh_handle")
+
+[node name="AnimatedPart" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.58, 0)
+material_override = ExtResource("3_water")
+mesh = SubResource("mesh_drop")

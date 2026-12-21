@@ -1,0 +1,1476 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://worlds/level_01_kampung_damai.tscn" id="2_world"]
+[ext_resource type="Script" path="res://ui/viewport_indicators.gd" id="3_indicators"]
+[ext_resource type="Script" path="res://ui/campus_minimap.gd" id="4_minimap"]
+[ext_resource type="Script" path="res://ui/active_tasks_hud.gd" id="5_active_tasks_hud"]
+[ext_resource type="Theme" path="res://ui/theme/kampung_theme.tres" id="6_theme"]
+[ext_resource type="Script" path="res://ui/task_minigame_panel.gd" id="7_minigame"]
+[ext_resource type="Script" path="res://ui/menu_title_backdrop.gd" id="8_menu_backdrop"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.051, 0.102, 0.153, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.20, 0.72, 0.65, 0.62)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.047, 0.102, 0.157, 0.95)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.78, 0.24, 0.78)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.48)
+shadow_size = 16
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_accent_bar"]
+bg_color = Color(0.96, 0.78, 0.20, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Main" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_theme")
+script = ExtResource("1_main")
+
+[node name="DividerBg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043, 0.086, 0.133, 1)
+
+[node name="SplitScreen" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 5
+
+[node name="P1ViewportContainer" type="SubViewportContainer" parent="SplitScreen"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="P1Viewport" type="SubViewport" parent="SplitScreen/P1ViewportContainer"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(637, 720)
+render_target_update_mode = 4
+
+[node name="KampungWorld" parent="SplitScreen/P1ViewportContainer/P1Viewport" instance=ExtResource("2_world")]
+
+[node name="P1Camera" type="Camera3D" parent="SplitScreen/P1ViewportContainer/P1Viewport"]
+transform = Transform3D(1, 0, 0, 0, 0.785, 0.619, 0, -0.619, 0.785, -2.6, 9.8, 12.4)
+current = true
+fov = 42.0
+near = 0.1
+far = 160.0
+
+[node name="P2ViewportContainer" type="SubViewportContainer" parent="SplitScreen"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="P2Viewport" type="SubViewport" parent="SplitScreen/P2ViewportContainer"]
+handle_input_locally = false
+size = Vector2i(637, 720)
+render_target_update_mode = 4
+
+[node name="P2Camera" type="Camera3D" parent="SplitScreen/P2ViewportContainer/P2Viewport"]
+transform = Transform3D(1, 0, 0, 0, 0.785, 0.619, 0, -0.619, 0.785, 2.6, 9.8, 12.4)
+current = true
+fov = 42.0
+near = 0.1
+far = 160.0
+
+[node name="HUD" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="P1Indicators" type="Control" parent="HUD"]
+clip_contents = true
+layout_mode = 1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_indicators")
+
+[node name="P2Indicators" type="Control" parent="HUD"]
+clip_contents = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_indicators")
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -325.0
+offset_top = 10.0
+offset_right = 325.0
+offset_bottom = 108.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 7
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUD/TopBar/Margin/VBox"]
+layout_mode = 2
+
+[node name="LevelBadgeLabel" type="Label" parent="HUD/TopBar/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.36, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "LV 1: Kampung Damai"
+
+[node name="PauseHintLabel" type="Label" parent="HUD/TopBar/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.74, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "[M] Map | [T] Tasks | [V] TPP Cam | [ESC] Pause"
+
+[node name="HarmonyRow" type="HBoxContainer" parent="HUD/TopBar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HarmonyTitle" type="Label" parent="HUD/TopBar/Margin/VBox/HarmonyRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "KAMPUNG HARMONY"
+
+[node name="HarmonyBar" type="ProgressBar" parent="HUD/TopBar/Margin/VBox/HarmonyRow"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 75.0
+show_percentage = false
+
+[node name="HarmonyValue" type="Label" parent="HUD/TopBar/Margin/VBox/HarmonyRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "75%"
+horizontal_alignment = 2
+
+[node name="StatsRow" type="HBoxContainer" parent="HUD/TopBar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TimerLabel" type="Label" parent="HUD/TopBar/Margin/VBox/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.14, 1)
+theme_override_font_sizes/font_size = 14
+text = "Shift: 02:00"
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopBar/Margin/VBox/StatsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Score: 0"
+
+[node name="ComboLabel" type="Label" parent="HUD/TopBar/Margin/VBox/StatsRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.14, 1)
+theme_override_font_sizes/font_size = 14
+text = "Combo x1.2!"
+
+[node name="CountsLabel" type="Label" parent="HUD/TopBar/Margin/VBox/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.82, 0.88, 0.92, 1)
+theme_override_font_sizes/font_size = 13
+text = "Ma'ruf: 0 | Mungkar: 0 | 2P Co-op: 0"
+horizontal_alignment = 2
+
+[node name="StoryToast" type="PanelContainer" parent="HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -325.0
+offset_top = 114.0
+offset_right = 325.0
+offset_bottom = 166.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/StoryToast"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="StoryToastLabel" type="Label" parent="HUD/StoryToast/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.996078, 0.941176, 0.541176, 1)
+theme_override_font_sizes/font_size = 13
+text = "Chapter 1 — Serve the kampung together!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="P1Badge" type="PanelContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -48.0
+offset_right = 460.0
+offset_bottom = -10.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/P1Badge"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="P1StatusLabel" type="Label" parent="HUD/P1Badge/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.368627, 0.917647, 0.831373, 1)
+theme_override_font_sizes/font_size = 12
+text = "Aiman | [E]Use [F]Tool [Q]Toss [Shift]Dash"
+
+[node name="P2Badge" type="PanelContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -48.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/P2Badge"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="P2StatusLabel" type="Label" parent="HUD/P2Badge/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.576471, 0.772549, 0.992157, 1)
+theme_override_font_sizes/font_size = 12
+text = "Nadia | [Ent]Use [/]Tool [.]Toss [,]Dash"
+horizontal_alignment = 2
+
+[node name="MinimapPanel" type="PanelContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -176.0
+offset_right = 124.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/MinimapPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="CampusMinimap" type="Control" parent="HUD/MinimapPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_minimap")
+
+[node name="ActiveTasksHUD" type="Control" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_active_tasks_hud")
+
+[node name="P1MinigamePanel" type="Control" parent="HUD"]
+visible = false
+clip_contents = true
+layout_mode = 1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_minigame")
+player_id = 1
+
+[node name="P2MinigamePanel" type="Control" parent="HUD"]
+visible = false
+clip_contents = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_minigame")
+player_id = 2
+
+[node name="Menus" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainMenuOverlay" type="ColorRect" parent="Menus"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.10, 0.16, 1)
+
+[node name="TitleBackdrop" type="Control" parent="Menus/MainMenuOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_menu_backdrop")
+
+[node name="StarsPill" type="PanelContainer" parent="Menus/MainMenuOverlay"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -255.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 62.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Menus/MainMenuOverlay/StarsPill"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="TotalStarsLabel" type="Label" parent="Menus/MainMenuOverlay/StarsPill/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.992157, 0.878431, 0.278431, 1)
+theme_override_font_sizes/font_size = 14
+text = "★ 0 / 30  •  LV 1 / 10"
+horizontal_alignment = 1
+
+[node name="MenuColumn" type="VBoxContainer" parent="Menus/MainMenuOverlay"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 68.0
+offset_top = -268.0
+offset_right = 490.0
+offset_bottom = 274.0
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="LogoWrap" type="Control" parent="Menus/MainMenuOverlay/MenuColumn"]
+custom_minimum_size = Vector2(420, 168)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LogoFloat" type="VBoxContainer" parent="Menus/MainMenuOverlay/MenuColumn/LogoWrap"]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 168.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="ThemeTag" type="Label" parent="Menus/MainMenuOverlay/MenuColumn/LogoWrap/LogoFloat"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.992157, 0.878431, 0.278431, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.09, 0.14, 0.92)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "✦  AMAR MA'RUF NAHI MUNGKAR  ✦"
+
+[node name="TitleTop" type="Label" parent="Menus/MainMenuOverlay/MenuColumn/LogoWrap/LogoFloat"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.984314, 0.921569, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_colors/font_outline_color = Color(0.04, 0.22, 0.19, 0.96)
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "KAMPUNG"
+
+[node name="TitleBottom" type="Label" parent="Menus/MainMenuOverlay/MenuColumn/LogoWrap/LogoFloat"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.992157, 0.878431, 0.278431, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_colors/font_outline_color = Color(0.32, 0.16, 0.03, 0.96)
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "CARETAKERS"
+
+[node name="Buttons" type="VBoxContainer" parent="Menus/MainMenuOverlay/MenuColumn"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 9
+
+[node name="PlayButton" type="Button" parent="Menus/MainMenuOverlay/MenuColumn/Buttons"]
+custom_minimum_size = Vector2(290, 56)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 20
+text = "▶   PLAY LOCAL"
+
+[node name="OnlineCoopButton" type="Button" parent="Menus/MainMenuOverlay/MenuColumn/Buttons"]
+custom_minimum_size = Vector2(290, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.368627, 0.917647, 0.831373, 1)
+theme_override_font_sizes/font_size = 17
+text = "ONLINE CO-OP  (2P)"
+
+[node name="LevelSelectButton" type="Button" parent="Menus/MainMenuOverlay/MenuColumn/Buttons"]
+custom_minimum_size = Vector2(290, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "LEVELS  (1 - 10)"
+
+[node name="HowToPlayButton" type="Button" parent="Menus/MainMenuOverlay/MenuColumn/Buttons"]
+custom_minimum_size = Vector2(290, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "HOW TO PLAY"
+
+[node name="TaskRefButton" type="Button" parent="Menus/MainMenuOverlay/MenuColumn/Buttons"]
+custom_minimum_size = Vector2(290, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "TASK LIST  [T]"
+
+[node name="BottomRow" type="HBoxContainer" parent="Menus/MainMenuOverlay/MenuColumn/Buttons"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CreditsButton" type="Button" parent="Menus/MainMenuOverlay/MenuColumn/Buttons/BottomRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "CREDITS"
+
+[node name="QuitButton" type="Button" parent="Menus/MainMenuOverlay/MenuColumn/Buttons/BottomRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DangerButton"
+theme_override_font_sizes/font_size = 14
+text = "QUIT"
+
+[node name="PlayersBar" type="PanelContainer" parent="Menus/MainMenuOverlay"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -72.0
+offset_right = -28.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Menus/MainMenuOverlay/PlayersBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="Menus/MainMenuOverlay/PlayersBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="P1Tag" type="Label" parent="Menus/MainMenuOverlay/PlayersBar/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.368627, 0.917647, 0.831373, 1)
+theme_override_font_sizes/font_size = 13
+text = "P1"
+
+[node name="P1NameInput" type="LineEdit" parent="Menus/MainMenuOverlay/PlayersBar/Margin/HBox"]
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+text = "Aiman"
+placeholder_text = "P1 Name"
+max_length = 14
+
+[node name="P2Tag" type="Label" parent="Menus/MainMenuOverlay/PlayersBar/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.576471, 0.772549, 0.992157, 1)
+theme_override_font_sizes/font_size = 13
+text = "P2"
+
+[node name="P2NameInput" type="LineEdit" parent="Menus/MainMenuOverlay/PlayersBar/Margin/HBox"]
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+text = "Nadia"
+placeholder_text = "P2 Name"
+max_length = 14
+
+[node name="F11Hint" type="Label" parent="Menus/MainMenuOverlay/PlayersBar/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 11
+text = "[F11]"
+
+[node name="LevelSelectOverlay" type="ColorRect" parent="Menus"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031, 0.086, 0.125, 1)
+
+[node name="Center" type="CenterContainer" parent="Menus/LevelSelectOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Menus/LevelSelectOverlay/Center"]
+custom_minimum_size = Vector2(950, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Menus/LevelSelectOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="Menus/LevelSelectOverlay/Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Menus/LevelSelectOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Menus/LevelSelectOverlay/Center/Card/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.42, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 24
+text = "SELECT KAMPUNG LEVEL (10 UNIQUE MAPS)"
+
+[node name="StarsSummaryLabel" type="Label" parent="Menus/LevelSelectOverlay/Center/Card/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.14, 1)
+theme_override_font_sizes/font_size = 18
+text = "Total Stars: ★ 0 / 30"
+
+[node name="LevelGrid" type="GridContainer" parent="Menus/LevelSelectOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 5
+
+[node name="Footer" type="HBoxContainer" parent="Menus/LevelSelectOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="UnlockAllButton" type="Button" parent="Menus/LevelSelectOverlay/Center/Card/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+text = "Unlock All (Demo)"
+
+[node name="BackButton" type="Button" parent="Menus/LevelSelectOverlay/Center/Card/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+text = "Back to Main Menu"
+
+[node name="HowToPlayOverlay" type="ColorRect" parent="Menus"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031, 0.086, 0.125, 1)
+
+[node name="Center" type="CenterContainer" parent="Menus/HowToPlayOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Menus/HowToPlayOverlay/Center"]
+custom_minimum_size = Vector2(860, 560)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Menus/HowToPlayOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Menus/HowToPlayOverlay/Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menus/HowToPlayOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 22
+text = "HOW TO PLAY — AMAR MA'RUF NAHI MUNGKAR"
+horizontal_alignment = 1
+
+[node name="AccentBar" type="Panel" parent="Menus/HowToPlayOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(220, 3)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_accent_bar")
+
+[node name="Scroll" type="ScrollContainer" parent="Menus/HowToPlayOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 405)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Body" type="Label" parent="Menus/HowToPlayOverlay/Center/Card/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "OBJECTIVES:
+• GREEN (Amar Ma'ruf): Enjoin good (tidy mats, return wallets, share bubur) to boost Harmony & Barakah Combo!
+• RED (Nahi Mungkar): Stop wrongs (wudhu water waste, litter, open burning, river dumping) before Harmony drains!
+• URGENT TIMERS ([20s!]): Finish flashing timed crises before expiry or lose Harmony and reset your Combo!
+
+MULTI-KEY, MORAL CHOICE & 2-PLAYER INTERACTIONS:
+1. [MINI-GAME] (Among Us-Style): Tap [E]/[Enter] on Wudhu Tap, Prayer Mats, Litter, Leaves, Garden, Kids, or Open Burning to play on your half of the screen!
+2. [MORAL CHOICE] (Narrative): Choose Hikmah, Lead by Example, or Firm Reminder when advising villagers — your choices shape each shift's Epilogue Ending!
+3. [TOOL -> INTERACT]: First hold TOOL ([F] / [/]), then hold INTERACT ([E] / [Enter]) to finish!
+4. [2P: USE + TOOL]: One player holds INTERACT ([E] / [Enter]) while partner holds TOOL ([F] / [/]) together!
+5. [2P KEY COMBO]: Both players stand inside the ring and tap the prompted INTERACT / TOOL keys in rhythm!
+6. [2P RELAY & PREP -> TOSS]: Pick up / Prep -> TOSS across rivers ([Q] / [.]) up to 7m -> partner delivers to waiting Kampung Elders!
+7. [2P SYNC SWITCH] & [2P CO-OP]: Hold linked twin switches or calm arguing villagers together!
+
+CONTROLS & EXPRESSION:
+• Player 1 (Left):   [W/S] Move  |  [A/D] Turn (TPP)  |  [E/Space] Interact  |  [F] Tool  |  [Q] Toss  |  [L-Shift/C] Dash  |  [R] Emote
+• Player 2 (Right):  [Up/Down] Move  |  [Left/Right] Turn (TPP)  |  [Enter] Interact  |  [/ or R-Shift] Tool  |  [.] Toss  |  [, or R-Ctrl] Dash  |  [' or Backspace] Emote
+• Online Split-Screen Co-op: Select [ONLINE CO-OP (2P)] on Main Menu — both PCs keep the 2P Split-Screen view! Client (P2) can use WASD or Arrows!
+• Shortcuts:         [M] Kampung Map   |   [T] Tasks Reference   |   [V] TPP / High / Top Camera   |   [ESC] Pause"
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="Menus/HowToPlayOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back to Main Menu"
+
+[node name="CreditsOverlay" type="ColorRect" parent="Menus"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031, 0.086, 0.125, 1)
+
+[node name="Center" type="CenterContainer" parent="Menus/CreditsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Menus/CreditsOverlay/Center"]
+custom_minimum_size = Vector2(720, 560)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Menus/CreditsOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="Menus/CreditsOverlay/Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menus/CreditsOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 24
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="AccentBar" type="Panel" parent="Menus/CreditsOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(140, 3)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_accent_bar")
+
+[node name="Scroll" type="ScrollContainer" parent="Menus/CreditsOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 405)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CreditsBody" type="Label" parent="Menus/CreditsOverlay/Center/Card/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "KAMPUNG CARETAKERS
+Theme: Amar Ma'ruf Nahi Mungkar
+
+— DEVELOPMENT TEAM (GROUP PROJECT) —
+• Game Concept & Level Design: Kampung Caretakers Team
+• 3D World, Shaders & Characters: Kampung Caretakers Team
+• 2-Player Split-Screen & Co-op Mechanics: Kampung Caretakers Team
+• UI, HUD, Minimap & Audio Design: Kampung Caretakers Team
+
+— BUILT WITH —
+• Godot Engine 4.8 (Forward+ Renderer & Jolt Physics)
+• Custom Spatial Shaders (Water, Painterly Ground & Swaying Foliage)
+• Procedural Web/WAV Sound Effects Synthesizer
+
+— SPECIAL THANKS —
+• Our Lecturer & Course Advisors
+• Friends & Playtesters
+• Malaysian Kampung Gotong-Royong Spirit"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="Menus/CreditsOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back to Main Menu"
+
+[node name="PauseOverlay" type="ColorRect" parent="Menus"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.020, 0.047, 0.086, 0.72)
+
+[node name="Center" type="CenterContainer" parent="Menus/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Menus/PauseOverlay/Center"]
+custom_minimum_size = Vector2(410, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Menus/PauseOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Menus/PauseOverlay/Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menus/PauseOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.14, 1)
+theme_override_font_sizes/font_size = 24
+text = "SHIFT PAUSED"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Menus/PauseOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResumeButton" type="Button" parent="Menus/PauseOverlay/Center/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Resume Shift"
+
+[node name="RestartButton" type="Button" parent="Menus/PauseOverlay/Center/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Restart Level"
+
+[node name="LevelsButton" type="Button" parent="Menus/PauseOverlay/Center/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Level Select"
+
+[node name="MainMenuButton" type="Button" parent="Menus/PauseOverlay/Center/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="ResultsOverlay" type="ColorRect" parent="Menus"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.020, 0.047, 0.086, 0.76)
+
+[node name="Center" type="CenterContainer" parent="Menus/ResultsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Menus/ResultsOverlay/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Menus/ResultsOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Menus/ResultsOverlay/Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LevelLabel" type="Label" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "Level 1 — Kampung Damai"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Shift Complete!"
+horizontal_alignment = 1
+
+[node name="StarsLabel" type="Label" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.14, 1)
+theme_override_font_sizes/font_size = 36
+text = "★ ★ ★"
+horizontal_alignment = 1
+
+[node name="EndingTitleLabel" type="Label" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "Balanced Caretakers of Harmony"
+horizontal_alignment = 1
+
+[node name="EpilogueLabel" type="Label" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.98, 1)
+theme_override_font_sizes/font_size = 13
+text = "Story epilogue"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SummaryLabel" type="Label" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Summary"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NextLevelButton" type="Button" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 17
+text = "Next Level"
+
+[node name="ReplayButton" type="Button" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Replay Level"
+
+[node name="LevelsButton" type="Button" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Level Select"
+
+[node name="MainMenuButton" type="Button" parent="Menus/ResultsOverlay/Center/Card/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="MapOverlay" type="ColorRect" parent="Menus"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.020, 0.047, 0.086, 0.78)
+
+[node name="Center" type="CenterContainer" parent="Menus/MapOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Menus/MapOverlay/Center"]
+custom_minimum_size = Vector2(940, 565)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Menus/MapOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Menus/MapOverlay/Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Menus/MapOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Menus/MapOverlay/Center/Card/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.42, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 24
+text = "KAMPUNG MAP REFERENCE"
+
+[node name="MapLevelLabel" type="Label" parent="Menus/MapOverlay/Center/Card/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.14, 1)
+theme_override_font_sizes/font_size = 16
+text = "LV 1: Kampung Damai"
+
+[node name="Body" type="HBoxContainer" parent="Menus/MapOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="FullCampusMap" type="Control" parent="Menus/MapOverlay/Center/Card/Margin/VBox/Body"]
+custom_minimum_size = Vector2(580, 410)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("4_minimap")
+detailed_mode = true
+
+[node name="LegendPanel" type="PanelContainer" parent="Menus/MapOverlay/Center/Card/Margin/VBox/Body"]
+custom_minimum_size = Vector2(284, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="LegendMargin" type="MarginContainer" parent="Menus/MapOverlay/Center/Card/Margin/VBox/Body/LegendPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="LegendText" type="Label" parent="Menus/MapOverlay/Center/Card/Margin/VBox/Body/LegendPanel/LegendMargin"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "MAP TERRAIN (CHANGES EACH LEVEL):
+• Green Lawn: Walkable village ground
+• Blue Rivers / Canals / Sea: Blocked — cross Wooden Bridges!
+• Golden-Green Terraces: Rice Paddy fields (walk around bunds)
+• Sandy Beach: Coastal shore & fishing jetty (Level 7)
+• Buildings: Surau, Masjid, Warung, Kedai, Rumah, Balai & Stalls
+
+MAP SYMBOLS:
+• Teal [1] Aiman / Blue [2] Nadia
+• Green Circle: Amar Ma'ruf (Good)
+• Red Circle: Nahi Mungkar (Drain!)
+• Purple / Orange: Required 2P Task
+• Orange Line: Linked Twin Switches
+• Gold Diamond: Active Drop-off
+• Flashing Gold Ring: Urgent Timer!"
+autowrap_mode = 2
+
+[node name="CloseMapButton" type="Button" parent="Menus/MapOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Close Map [M]"
+
+[node name="TasksOverlay" type="ColorRect" parent="Menus"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.020, 0.047, 0.086, 0.80)
+
+[node name="Center" type="CenterContainer" parent="Menus/TasksOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Menus/TasksOverlay/Center"]
+custom_minimum_size = Vector2(930, 565)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Menus/TasksOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Menus/TasksOverlay/Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menus/TasksOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 24
+text = "KAMPUNG TASK LIST REFERENCE (AMAR MA'RUF & NAHI MUNGKAR)"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Menus/TasksOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 420)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TasksRefLabel" type="Label" parent="Menus/TasksOverlay/Center/Card/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Loading tasks..."
+autowrap_mode = 2
+
+[node name="CloseTasksButton" type="Button" parent="Menus/TasksOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Close Tasks [T]"
+
+[node name="OnlineOverlay" type="ColorRect" parent="Menus"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031, 0.086, 0.125, 1)
+
+[node name="Center" type="CenterContainer" parent="Menus/OnlineOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Menus/OnlineOverlay/Center"]
+custom_minimum_size = Vector2(840, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Margin" type="MarginContainer" parent="Menus/OnlineOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.84, 1)
+theme_override_font_sizes/font_size = 24
+text = "ONLINE SPLIT-SCREEN CO-OP"
+horizontal_alignment = 1
+
+[node name="AccentBar" type="Panel" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(220, 3)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_accent_bar")
+
+[node name="Subtitle" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.89, 0.95, 1)
+theme_override_font_sizes/font_size = 13
+text = "Play together across two PCs (LAN, Tailscale, or 127.0.0.1) — both screens keep the 2-Player Split-Screen view!"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HostPanel" type="PanelContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="HostHeader" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.368627, 0.917647, 0.831373, 1)
+theme_override_font_sizes/font_size = 16
+text = "HOST ROOM  (Player 1 — Left)"
+horizontal_alignment = 1
+
+[node name="HostNameRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostNameRow"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Your Name:"
+
+[node name="HostNameInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostNameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Aiman"
+placeholder_text = "P1 Name"
+max_length = 14
+
+[node name="HostPortRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostPortRow"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "UDP Port:"
+
+[node name="HostPortInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostPortRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "7777"
+placeholder_text = "7777"
+max_length = 5
+
+[node name="HostButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Create Online Room"
+
+[node name="HostIpRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HostIpLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostIpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.992157, 0.878431, 0.278431, 1)
+theme_override_font_sizes/font_size = 13
+text = "Your LAN IP: 127.0.0.1"
+
+[node name="CopyIpButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostIpRow"]
+custom_minimum_size = Vector2(82, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Copy IP"
+
+[node name="LevelRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/LevelRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Level:"
+
+[node name="OnlineLevelOption" type="OptionButton" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/LevelRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartOnlineButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+disabled = true
+theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 15
+text = "▶  START ONLINE SHIFT"
+
+[node name="JoinPanel" type="PanelContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="JoinHeader" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.576471, 0.772549, 0.992157, 1)
+theme_override_font_sizes/font_size = 16
+text = "JOIN ROOM  (Player 2 — Right)"
+horizontal_alignment = 1
+
+[node name="JoinNameRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinNameRow"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Your Name:"
+
+[node name="JoinNameInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinNameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Nadia"
+placeholder_text = "P2 Name"
+max_length = 14
+
+[node name="JoinIpRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinIpRow"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Host IP:"
+
+[node name="JoinIpInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinIpRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+placeholder_text = "e.g. 192.168.1.25"
+
+[node name="JoinPortRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinPortRow"]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "UDP Port:"
+
+[node name="JoinPortInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinPortRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "7777"
+placeholder_text = "7777"
+max_length = 5
+
+[node name="JoinButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Join Online Room"
+
+[node name="JoinTipLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.75, 0.85, 0.94, 1)
+theme_override_font_sizes/font_size = 12
+text = "Client Tip: On your PC, BOTH [WASD + E/F/Q/Shift/R] and [Arrows + Enter///./,'] control Player 2!
+
+To test on 1 PC: enable 2 run instances in Godot Debug menu and join 127.0.0.1."
+autowrap_mode = 2
+
+[node name="StatusPanel" type="PanelContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/StatusPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/StatusPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="OnlineStatusLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/StatusPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "Offline — Host a room or join with your partner's IP."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LobbyPlayersLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/StatusPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.92, 0.98, 1)
+theme_override_font_sizes/font_size = 13
+text = "P1 (Host): Aiman   •   P2 (Client): Waiting..."
+horizontal_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="DisconnectButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Footer"]
+visible = false
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_type_variation = &"DangerButton"
+text = "Disconnect"
+
+[node name="OnlineBackButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Footer"]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+text = "Back to Main Menu"
