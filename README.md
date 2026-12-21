@@ -111,24 +111,26 @@
 
 ---
 
-## Online Split-Screen Co-op (ENet)
+## Online Split-Screen Co-op (*Among Us*-Style Room Codes — Ready-Made!)
 
-Built natively with Godot 4.8's **`ENetMultiplayerPeer`** over **UDP Port `7777`** using a clean **Room Code** (`LOCAL`, `L-XXXX`, `A-XXXX`, `X-XXXX-XXX`, **zero external server required**) — **both Host and Client keep the 2-Player Split-Screen view** (`Left = P1`, `Right = P2`).
+Play **Kampung Caretakers** online with a random **6-letter Room Code** (e.g. `H X Q M P R`) — **zero links to paste, zero server deployment, zero accounts, zero IP/VPN setup** — while **both Host and Client keep the 2-Player Split-Screen view** (`Left = P1`, `Right = P2`).
 
 ![Online Split-Screen Co-op Architecture](docs/images/online_coop_architecture.svg)
 
 1. From the Main Menu, click **`ONLINE CO-OP  (2P)`**.
-2. **Host (P1):** Pick your **Network** (`Wi-Fi / LAN`, `Tailscale / VPN`, or `Same PC Test`), click **`Create Online Room`**, click **`Copy Code`**, pick a level (1–10), and click **`▶  START ONLINE SHIFT`**.
-3. **Client (P2):** Enter the Host's **Room Code** (`LOCAL` for 1-PC 2-instance testing, `L-XXXX` on same Wi-Fi, or `X-XXXX-XXX` over **Tailscale / ZeroTier**) and click **`Join With Room Code`**.
+2. Choose your **Mode**:
+   - **`Online Internet — Anywhere (Ready-Made)`** *(Default)*: Works out of the box across **different Wi-Fi, houses, campuses & mobile hotspots** using a built-in pure-GDScript MQTT-over-WSS client with automatic 3-broker cloud failover (`EMQX` → `HiveMQ` → `Mosquitto`).
+   - **`Local / Same Wi-Fi Only (No Internet)`**: Offline direct play via Godot 4.8 **`ENetMultiplayerPeer`** (UDP `7777`) + automatic UDP Room Code discovery (UDP `7778`).
+3. **Host (P1):** Click **`Create Room`**, click **`Copy Code`**, pick a level (1–10), and click **`▶  START ONLINE SHIFT`**.
+4. **Client (P2):** Type the 6-letter Room Code and click **`Join Room`**.
 
-> Full setup, 1-PC dual-instance testing & Firewall troubleshooting: **[docs/ONLINE_COOP_GUIDE.md](docs/ONLINE_COOP_GUIDE.md)**
+> Full setup, 1-PC dual-instance testing & Firewall tips: **[docs/ONLINE_COOP_GUIDE.md](docs/ONLINE_COOP_GUIDE.md)** *(Optional self-hostable backup relay remains in **[relay_server/DEPLOY_GUIDE.md](relay_server/DEPLOY_GUIDE.md)**.)*
 
 ---
 
 ## Organized Project Structure
 
-<<<<<<< HEAD
-All Godot scenes and scripts are separated by domain so teammates can browse Player, Worlds, NPCs, Tasks, Assets, UI, and Documentation independently without breaking any `res://` path:
+All Godot scenes and scripts are separated by domain so teammates can browse Player, Worlds, NPCs, Tasks, Assets, UI, Relay Server, and Documentation independently without breaking any `res://` path:
 
 ```text
 kampung-caretakers/
@@ -136,7 +138,7 @@ kampung-caretakers/
 ├── icon.svg                     # Game icon
 ├── README.md                    # Main project overview & showcase
 ├── CONTRIBUTING.md              # Team GitHub Desktop workflow & folder ownership
-├── .gitignore                   # Ignores .godot/, builds/, export_presets.cfg, *.blend1/2
+├── .gitignore                   # Ignores .godot/, builds/, export_presets.cfg, node_modules/, *.blend1/2
 │
 ├── assets/                      # Standalone editable 3D assets & PBR materials
 │   ├── asset_gallery.tscn       # Studio showcase of all 34+ 3D assets (press F6!)
@@ -151,10 +153,16 @@ kampung-caretakers/
 │   ├── .gdignore                # Keeps docs images/screenshots out of Godot's importer
 │   ├── KAMPUNG_MAP_REFERENCE.md # All 10 Kampung maps, moods, outfits & story briefings
 │   ├── TASK_LIST_REFERENCE.md   # All 31 tasks, 10 mini-games & balance values
-│   ├── ONLINE_COOP_GUIDE.md     # ENet Split-Screen Co-op setup & troubleshooting
+│   ├── ONLINE_COOP_GUIDE.md     # Among Us-style 6-letter Room Code Online Co-op guide
 │   ├── GAME_AGENCY_DESIGN.md    # 4 Pillars of Game Agency & epilogue matrix
 │   ├── images/                  # Crisp GitHub SVG banner, HUD, mini-game & architecture visuals
 │   └── screenshots/             # Ready-to-fill PNG gameplay screenshot gallery + README
+│
+├── relay_server/                # Optional free Node.js WebSocket relay for Internet Room Codes
+│   ├── .gdignore                # Keeps relay_server out of Godot's importer
+│   ├── server.js                # 6-letter Room Code matchmaking & binary frame relay
+│   ├── package.json             # Node.js >=18 + ws dependency
+│   └── DEPLOY_GUIDE.md          # 4-click free Render.com deploy guide
 │
 ├── npcs/                        # Runtime NPC behavior & spawning (kampung_npc.gd, npc_manager.gd)
 ├── player/                      # Playable 2P rig (player.tscn, player.gd, player_builder.gd)
@@ -172,15 +180,13 @@ kampung-caretakers/
 |---|---|
 | **[docs/KAMPUNG_MAP_REFERENCE.md](docs/KAMPUNG_MAP_REFERENCE.md)** | Complete guide to all 10 Kampung maps, lighting moods, outfits, cameras & story briefings |
 | **[docs/TASK_LIST_REFERENCE.md](docs/TASK_LIST_REFERENCE.md)** | All 31 *Amar Ma'ruf* & *Nahi Mungkar* tasks, 10 mini-games & scoring |
-| **[docs/ONLINE_COOP_GUIDE.md](docs/ONLINE_COOP_GUIDE.md)** | Room Code Online Split-Screen Co-op (`LOCAL`, `L-XXXX`, Tailscale & Firewall fixes) |
+| **[docs/ONLINE_COOP_GUIDE.md](docs/ONLINE_COOP_GUIDE.md)** | Ready-made *Among Us*-style 6-letter Room Code Co-op (Cloud WSS + offline LAN) |
+| **[relay_server/DEPLOY_GUIDE.md](relay_server/DEPLOY_GUIDE.md)** | Optional self-hostable private Render.com relay backup guide |
 | **[docs/GAME_AGENCY_DESIGN.md](docs/GAME_AGENCY_DESIGN.md)** | 4 Pillars of Game Agency, 7 dynamic epilogues & code traceability matrix |
 | **[docs/screenshots/README.md](docs/screenshots/README.md)** | Quick guide to capture & enable the 4 live Godot 4.8 gameplay screenshots |
 | **[assets/README_ASSETS.md](assets/README_ASSETS.md)** | Complete directory of all 34+ standalone Godot 3D scenes & materials |
 | **[assets/blender_models/README_BLENDER_IMPORT.md](assets/blender_models/README_BLENDER_IMPORT.md)** | Zero-code Blender 4.x `.glb` / `.gltf` export & swap checklist |
 | **[CONTRIBUTING.md](CONTRIBUTING.md)** | Group collaboration guide, folder ownership map & GDScript conventions |
-=======
-- Full Godot asset directory: **[assets/README_ASSETS.md](assets/README_ASSETS.md)**
->>>>>>> e172ac035473e2d9affd92800635a092c783b69d
 
 ---
 

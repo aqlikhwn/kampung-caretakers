@@ -1230,8 +1230,21 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_accent_bar")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.89, 0.95, 1)
 theme_override_font_sizes/font_size = 13
-text = "Play together using a simple Room Code — both screens keep the 2-Player Split-Screen view!"
+text = "Ready-made Among Us-style 6-letter Room Codes — works anywhere, zero links or setup!"
 horizontal_alignment = 1
+
+[node name="ConnectionBar" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ModeLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/ConnectionBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Mode:"
+
+[node name="OnlineModeOption" type="OptionButton" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/ConnectionBar"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Columns" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
 layout_mode = 2
@@ -1277,25 +1290,11 @@ text = "Aiman"
 placeholder_text = "P1 Name"
 max_length = 14
 
-[node name="HostNetRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostNetRow"]
-custom_minimum_size = Vector2(82, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "Network:"
-
-[node name="HostNetOption" type="OptionButton" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostNetRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-
 [node name="HostButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
-text = "Create Online Room"
+text = "Create Room"
 
 [node name="HostCodeRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
 layout_mode = 2
@@ -1305,12 +1304,13 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.992157, 0.878431, 0.278431, 1)
-theme_override_font_sizes/font_size = 18
-text = "Room Code: — — — —"
+theme_override_font_sizes/font_size = 19
+text = "ROOM CODE:  — — — — — —"
 
 [node name="CopyCodeButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostCodeRow"]
 custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
+disabled = true
 theme_override_font_sizes/font_size = 12
 text = "Copy Code"
 
@@ -1389,21 +1389,21 @@ text = "Room Code:"
 [node name="JoinCodeInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinCodeRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-placeholder_text = "e.g. L-B94K or LOCAL"
-max_length = 22
+placeholder_text = "6-letter code (e.g. HXQMPR)"
+max_length = 16
 
 [node name="JoinButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
-text = "Join With Room Code"
+text = "Join Room"
 
 [node name="JoinTipLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.75, 0.85, 0.94, 1)
 theme_override_font_sizes/font_size = 12
-text = "Ask Host for their Room Code (or type LOCAL for a 1-PC 2-window test in Godot). Works over Wi-Fi / LAN & Tailscale!
+text = "Just like Among Us! Host clicks Create Room to get a random 6-letter code — type it here to join from any Wi-Fi, house, or hotspot (zero setup!). Switch Mode to 'Local / Same Wi-Fi Only' if playing offline without internet.
 
 Client Tip: On your PC, BOTH [WASD + E/F/Q/Shift/R] and [Arrows + Enter///./,'] control Player 2!"
 autowrap_mode = 2
@@ -1427,7 +1427,7 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.88, 0.42, 1)
 theme_override_font_sizes/font_size = 14
-text = "Offline — Create a room to get a Room Code, or join with your partner's code."
+text = "Offline — Create a room for a 6-letter Room Code, or join your partner's code."
 horizontal_alignment = 1
 autowrap_mode = 2
 

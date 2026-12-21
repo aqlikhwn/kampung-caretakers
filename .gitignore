@@ -16,4 +16,7 @@ export_presets.cfg
 Thumbs.db
 .DS_Store
 
+# Relay server dependencies
+relay_server/node_modules/
+
 # Note: Keep *.import files tracked so Blender .glb import settings match on every machine.

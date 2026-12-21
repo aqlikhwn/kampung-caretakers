@@ -1,46 +1,43 @@
-# Kampung Caretakers — Online Split-Screen Co-op Guide
+# Kampung Caretakers — Online Split-Screen Co-op Guide (Ready-Made Room Codes)
 
-Play **Kampung Caretakers** across two windows or two PCs using a simple **Room Code** powered by Godot 4.8's built-in **`ENetMultiplayerPeer`** (UDP Port `7777`, **zero external server required**), while **both Host and Client keep the full 2-Player Split-Screen view** (`Left = P1`, `Right = P2`).
+Play **Kampung Caretakers** online right out of the box using a random **6-letter Room Code** (e.g. `H X Q M P R`, no confusing `I / L / O` letters) — **zero links to paste, zero server deployment, zero accounts, zero VPNs** — while **both Host and Client keep the full 2-Player Split-Screen view** (`Left = P1`, `Right = P2`).
 
 ![Online Split-Screen Co-op Architecture](images/online_coop_architecture.svg)
 
 ---
 
-## How It Works
+## Dual-Transport Architecture (Zero Setup Required)
 
-- **Networking Autoload:** `res://systems/network_manager.gd` (`NetworkManager`) registered in `project.godot`.
-- **Room Code Codec (Pure Godot, No Server):** Built directly into `NetworkManager` using Crockford Base32 with checksums & typo tolerance (`O→0`, `I/L→1`):
-  - **`LOCAL`** → Same-PC 2-window test (`127.0.0.1:7777`)
-  - **`L-XXXX`** → Same Wi-Fi / LAN (`192.168.x.x`)
-  - **`A-XXXX`** → `10.0.x.x` networks
-  - **`X-XXXX-XXX`** → Tailscale / ZeroTier / Hotspot / other IPv4 *(raw IPv4 still works as fallback)*
+`res://systems/network_manager.gd` (`NetworkManager`) runs a unified **21-op packet layer** over two built-in transports:
+
+| Mode | Transport | Works Across | Setup Needed |
+|---|---|---|---|
+| **Online Internet — Anywhere (Ready-Made)** *(Default)* | Pure-GDScript **MQTT 3.1.1 over Secure WebSocket (`wss://`)** with automatic 3-broker cloud failover (`EMQX` → `HiveMQ` → `Mosquitto`) | **Different Wi-Fi, houses, campuses, mobile hotspots, or 1 PC** | **Zero setup — works immediately!** |
+| **Local / Same Wi-Fi Only (No Internet)** | Godot **`ENetMultiplayerPeer`** (UDP `7777`) + **`PacketPeerUDP`** discovery (UDP `7778`) | Same PC (2 Godot windows) or Same Wi-Fi / LAN offline | **Zero setup — no internet needed!** |
+
 - **Authority Model:** Host-authoritative (Player 1 runs timers, harmony drain, task spawning with monotonic `net_id`s, Jolt physics, and villager AI).
 - **Bandwidth & Latency Polish:**
-  - **Host → Client:** `20 Hz` world & HUD snapshots, task spawns/states, auto-re-request for missed spawns, and mirrored SFX, feedback popups, parcel toss arcs, NPC celebrations, emotes, and shift epilogues.
-  - **Client → Host:** `30 Hz` held movement streaming + reliable tap input RPCs (interact, tool, toss, dash, emote, camera mode sync).
-  - **Zero-Latency Client Mini-Games:** Player 2's *Among Us*-style mini-games and Moral Advice Choices run immediately on the right half of the Client's screen, syncing progress/results back to Host.
+  - **Host → Client:** `~15 Hz` (`0.066 s`) Cloud / `20 Hz` (`0.05 s`) LAN world & HUD snapshots, task spawns/states, auto-re-request for missed spawns, and mirrored SFX, feedback popups, parcel toss arcs, NPC celebrations, emotes, and shift epilogues.
+  - **Client → Host:** Delta-compressed movement streaming (sends immediately on change; `15 Hz` Cloud / `30 Hz` LAN while moving, `~3 Hz` idle) + reliable tap input ops.
+  - **Zero-Latency Client Mini-Games:** Player 2's *Among Us*-style mini-games and Moral Advice Choices run immediately on the right half of the Client's screen, syncing progress and results back to Host.
+- **Disconnect Safety:** MQTT **Last Will & Testament (LWT)** + explicit leave notifications let both players detect unexpected closes cleanly.
 
 ---
 
-## Quick Start Scenarios
+## How to Play Online (Same Steps Everywhere!)
 
-### 1. Test on 1 PC (Two Godot Instances)
-1. Open the project in **Godot 4.8**.
-2. Go to **`Debug` → `Customize Run Instances…`**.
-3. Enable **Multiple Instances**, set count to **`2`**, and press **`F5`**.
-4. **Window 1 (Host / P1):** Click **`ONLINE CO-OP  (2P)`** → choose **`Same PC Test (LOCAL)`** (or keep default) → click **`Create Online Room`**.
-5. **Window 2 (Client / P2):** Click **`ONLINE CO-OP  (2P)`** → type **`LOCAL`** → click **`Join With Room Code`**.
-6. **Window 1:** Select any level (1–10) and click **`▶  START ONLINE SHIFT`**.
+### Across Different Wi-Fi / Houses / Hotspots (or 1 PC Test)
+1. Both players open **Kampung Caretakers** (Godot 4.8 or exported `.exe`).
+   *(For 1-PC testing in Godot 4.8: **`Debug` → `Customize Run Instances…` → Multiple Instances → `2` → `F5`**.)*
+2. Both click **`ONLINE CO-OP  (2P)`** — **`Online Internet — Anywhere (Ready-Made)`** is already selected!
+3. **Host (P1):** Enter your name → click **`Create Room`** → click **`Copy Code`** and send the 6-letter code (e.g. `H X Q M P R`) to Player 2 via WhatsApp/Discord.
+4. **Client (P2):** Enter your name → paste/type the 6-letter code (`HXQMPR`, spaces optional) → click **`Join Room`**.
+5. **Host (P1):** Pick any level (1–10) and click **`▶  START ONLINE SHIFT`**.
 
-### 2. Same Wi-Fi / LAN (Two PCs)
-1. Both players launch **Kampung Caretakers** (Godot 4.8 editor or exported `.exe`).
-2. **Host (P1):** Open **`ONLINE CO-OP  (2P)`** → enter your name → keep **`Wi-Fi / LAN`** selected → click **`Create Online Room`** → click **`Copy Code`** (e.g. `L-B94K`) and send it to Player 2.
-3. **Client (P2):** Open **`ONLINE CO-OP  (2P)`** → enter your name → paste the Room Code → click **`Join With Room Code`**.
-4. **Host (P1):** Choose a level and click **`▶  START ONLINE SHIFT`**.
-
-### 3. Different Wi-Fi / Over the Internet
-- **Option A — Virtual LAN (Recommended, no router setup):** Install **[Tailscale](https://tailscale.com/)** or **ZeroTier** on both PCs, join the same private network, pick **`Tailscale / VPN`** in Host's **Network** dropdown, and share the generated Room Code (e.g. `X-4K9M-2RP`) — Player 2 never has to type an IP address or port!
-- **Option B — Router Port Forwarding:** Forward **UDP port `7777`** on the Host's router to the Host PC's local IP, then share the Host's public Room Code (or IP).
+### Playing Offline on Same Wi-Fi / LAN (No Internet)
+1. Switch **Mode** to **`Local / Same Wi-Fi Only (No Internet)`** on both PCs.
+2. Host clicks **`Create Room`**, shares the 6-letter code, and Client clicks **`Join Room`**.
+   *(Tip: raw IPv4 like `192.168.1.12` or `127.0.0.1` is also accepted in the Room Code field as a LAN fallback if a router blocks UDP broadcasts.)*
 
 ---
 
@@ -63,11 +60,13 @@ Play **Kampung Caretakers** across two windows or two PCs using a simple **Room 
 
 | Issue | Likely Cause | Fix |
 |---|---|---|
-| Client cannot connect on same Wi-Fi | Windows Firewall blocking UDP `7777` | Allow Godot / `KampungCaretakers.exe` on **Private networks** in Windows Defender Firewall |
-| Cannot connect on university / campus Wi-Fi | AP / Client Isolation blocks peer-to-peer traffic | Use **Tailscale**, a phone hotspot, or test with **ZeroTier** |
-| "Failed to create server" | Port `7777` already used by another instance | Close stray Godot windows or change UDP port on both Host & Client (e.g., `7778`) |
-| Partner disconnects mid-shift | Network drop or closed window | Both sides return safely to the Online/Menu state with disconnect feedback; re-host and rejoin |
+| Cloud mode takes a few seconds to join | Broker failover (`EMQX` → `HiveMQ` → `Mosquitto`) | Wait ~3–8 seconds — Client automatically searches all 3 brokers to find Host |
+| "Could not reach Online Cloud servers" | No internet or strict campus firewall blocking WSS ports `8084/8884/8081` | Use a mobile hotspot, or switch **Mode** to **`Local / Same Wi-Fi Only (No Internet)`** |
+| Local code not found on Same Wi-Fi | Windows Firewall blocking UDP `7777` / `7778` | Allow Godot / `KampungCaretakers.exe` on **Private networks** in Windows Defender Firewall |
+| Partner disconnects mid-shift | Network drop or closed window | Both sides return safely to the Online Lobby; Host can share the same Room Code for quick rejoin |
+
+> **Privacy Note:** Because the ready-made Online Internet mode uses public community MQTT brokers (`broker.emqx.io`, `broker.hivemq.com`, `test.mosquitto.org`), it is ideal for student projects, demos, and co-op gameplay without sending personal passwords or sensitive data. An optional private self-hostable Node.js relay is also kept in [`relay_server/DEPLOY_GUIDE.md`](../relay_server/DEPLOY_GUIDE.md) if you ever want your own dedicated server.
 
 ---
 
-*Related Docs:* [README](../README.md) · [Task List Reference](TASK_LIST_REFERENCE.md) · [Map Reference](KAMPUNG_MAP_REFERENCE.md)
+*Related Docs:* [README](../README.md) · [Task List Reference](TASK_LIST_REFERENCE.md) · [Map Reference](KAMPUNG_MAP_REFERENCE.md) · [Optional Private Relay](../relay_server/DEPLOY_GUIDE.md)

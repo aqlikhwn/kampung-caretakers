@@ -69,8 +69,8 @@ const CAMERA_MODES := [
 @onready var credits_back_button: Button = $Menus/CreditsOverlay/Center/Card/Margin/VBox/BackButton
 
 @onready var online_overlay: ColorRect = $Menus/OnlineOverlay
+@onready var online_mode_option: OptionButton = $Menus/OnlineOverlay/Center/Card/Margin/VBox/ConnectionBar/OnlineModeOption
 @onready var host_name_input: LineEdit = $Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostNameRow/HostNameInput
-@onready var host_net_option: OptionButton = $Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostNetRow/HostNetOption
 @onready var host_button: Button = $Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostButton
 @onready var host_code_label: Label = $Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostCodeRow/HostCodeLabel
 @onready var copy_code_button: Button = $Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostCodeRow/CopyCodeButton
@@ -83,8 +83,6 @@ const CAMERA_MODES := [
 @onready var lobby_players_label: Label = $Menus/OnlineOverlay/Center/Card/Margin/VBox/StatusPanel/Margin/VBox/LobbyPlayersLabel
 @onready var disconnect_button: Button = $Menus/OnlineOverlay/Center/Card/Margin/VBox/Footer/DisconnectButton
 @onready var online_back_button: Button = $Menus/OnlineOverlay/Center/Card/Margin/VBox/Footer/OnlineBackButton
-
-var _host_net_choices: Array[Dictionary] = []
 
 @onready var pause_overlay: ColorRect = $Menus/PauseOverlay
 @onready var resume_button: Button = $Menus/PauseOverlay/Center/Card/Margin/VBox/Buttons/ResumeButton
@@ -161,7 +159,7 @@ func _ready() -> void:
 	join_name_input.text = GameManager.player2_name
 	host_name_input.text_changed.connect(_on_host_name_edited)
 	join_name_input.text_changed.connect(_on_join_name_edited)
-	host_net_option.item_selected.connect(_on_host_network_selected)
+	online_mode_option.item_selected.connect(_on_online_mode_selected)
 	host_button.pressed.connect(_on_host_room_pressed)
 	copy_code_button.pressed.connect(_on_copy_code_pressed)
 	start_online_button.pressed.connect(_on_start_online_shift_pressed)
@@ -171,7 +169,7 @@ func _ready() -> void:
 	online_level_option.item_selected.connect(_on_online_level_selected)
 
 	_populate_online_levels()
-	_populate_host_network_options()
+	_populate_online_modes()
 
 	NetworkManager.connection_state_changed.connect(_on_net_connection_state_changed)
 	NetworkManager.lobby_updated.connect(_on_net_lobby_updated)
@@ -233,7 +231,7 @@ func _physics_process(delta: float) -> void:
 	)
 	if NetworkManager.is_host_connected() and GameManager.state == GameManager.State.PLAYING and not get_tree().paused:
 		_net_snap_accum += delta
-		if _net_snap_accum >= 0.05:
+		if _net_snap_accum >= NetworkManager.get_snapshot_interval():
 			_net_snap_accum = 0.0
 			if campus_world != null and is_instance_valid(campus_world):
 				NetworkManager.broadcast_snapshot(campus_world.build_net_snapshot())
@@ -967,33 +965,21 @@ func _apply_role_button_states() -> void:
 	results_menu_button.text = menu_txt
 
 
-func _populate_host_network_options() -> void:
-	_host_net_choices = NetworkManager.get_host_network_choices()
-	host_net_option.clear()
-	for i in _host_net_choices.size():
-		host_net_option.add_item(str(_host_net_choices[i]["label"]), i)
-	if _host_net_choices.size() > 0:
-		host_net_option.select(0)
-		_update_host_code_preview()
+func _populate_online_modes() -> void:
+	online_mode_option.clear()
+	online_mode_option.add_item("Online Internet — Anywhere (Ready-Made)", 0)
+	online_mode_option.add_item("Local / Same Wi-Fi Only (No Internet)", 1)
+	online_mode_option.select(0 if NetworkManager.use_online_cloud else 1)
 
 
-func _get_selected_host_choice() -> Dictionary:
-	if _host_net_choices.is_empty():
-		var fallback_ip := NetworkManager.get_local_ipv4()
-		return {"label": "Wi-Fi / LAN", "ip": fallback_ip, "code": NetworkManager.encode_room_code(fallback_ip)}
-	var idx := clampi(host_net_option.selected, 0, _host_net_choices.size() - 1)
-	return _host_net_choices[idx]
+func _on_online_mode_selected(index: int) -> void:
+	NetworkManager.set_online_mode(index == 0)
 
 
 func _update_host_code_preview() -> void:
-	var code_str := NetworkManager.active_room_code
-	if code_str.is_empty():
-		code_str = str(_get_selected_host_choice().get("code", "LOCAL"))
-	host_code_label.text = "Room Code:  %s" % code_str
-
-
-func _on_host_network_selected(_index: int) -> void:
-	_update_host_code_preview()
+	var raw_code := NetworkManager.active_room_code if NetworkManager.is_host() else ""
+	host_code_label.text = "ROOM CODE:  %s" % NetworkManager.format_room_code(raw_code)
+	copy_code_button.disabled = raw_code.is_empty()
 
 
 func _show_online_overlay() -> void:
@@ -1005,7 +991,7 @@ func _show_online_overlay() -> void:
 	hud_root.visible = false
 	host_name_input.text = GameManager.player1_name
 	join_name_input.text = GameManager.player2_name
-	_populate_host_network_options()
+	online_mode_option.select(0 if NetworkManager.use_online_cloud else 1)
 	_refresh_online_controls()
 	_show_overlay_animated(online_overlay)
 
@@ -1016,7 +1002,7 @@ func _refresh_online_controls() -> void:
 	var is_host_ready := NetworkManager.is_host_connected()
 	host_button.disabled = is_online
 	join_button.disabled = is_online
-	host_net_option.disabled = is_online
+	online_mode_option.disabled = is_online
 	join_code_input.editable = not is_online
 	online_level_option.disabled = NetworkManager.is_client()
 	start_online_button.disabled = not (is_host and is_host_ready)
@@ -1042,19 +1028,18 @@ func _on_join_name_edited(new_text: String) -> void:
 
 func _on_host_room_pressed() -> void:
 	GameManager.set_player_names(host_name_input.text, GameManager.player2_name)
-	var choice := _get_selected_host_choice()
 	var idx := maxi(0, online_level_option.selected)
 	NetworkManager.selected_online_level = online_level_option.get_item_id(idx)
-	NetworkManager.host_room(str(choice.get("ip", "")), NetworkManager.DEFAULT_PORT)
+	NetworkManager.host_room(online_mode_option.selected == 0)
 	_refresh_online_controls()
 
 
 func _on_copy_code_pressed() -> void:
-	var code_str := NetworkManager.active_room_code
+	var code_str := NetworkManager.clean_room_code(NetworkManager.active_room_code)
 	if code_str.is_empty():
-		code_str = str(_get_selected_host_choice().get("code", "LOCAL"))
+		return
 	DisplayServer.clipboard_set(code_str)
-	online_status_label.text = "Copied Room Code (%s) to clipboard!" % code_str
+	online_status_label.text = "Copied Room Code (%s) to clipboard!" % NetworkManager.format_room_code(code_str)
 	online_status_label.add_theme_color_override("font_color", Color("#4ade80"))
 
 
@@ -1073,7 +1058,7 @@ func _on_start_online_shift_pressed() -> void:
 
 func _on_join_room_pressed() -> void:
 	GameManager.set_player_names(GameManager.player1_name, join_name_input.text)
-	NetworkManager.join_by_room_code(join_code_input.text)
+	NetworkManager.join_by_room_code(join_code_input.text, online_mode_option.selected == 0)
 	_refresh_online_controls()
 
 
