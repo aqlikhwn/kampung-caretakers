@@ -479,43 +479,43 @@ albedo_color = Color(0.57254905, 0.2509804, 0.05490196, 1)
 roughness = 0.86
 
 [sub_resource type="BoxMesh" id="BoxMesh_f25ib"]
-size = Vector3(3.6, 0.1, 3.4)
+size = Vector3(3.2, 0.1, 3.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hh6bs"]
 albedo_color = Color(0.7607843, 0.42745098, 0.12156863, 1)
 roughness = 0.84
 
 [sub_resource type="BoxMesh" id="BoxMesh_m0evj"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o13we"]
 albedo_color = Color(0.7058824, 0.3647059, 0.09411765, 1)
 roughness = 0.84
 
 [sub_resource type="BoxMesh" id="BoxMesh_ieytt"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yjjbk"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n0rqq"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ewxnn"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_fttmc"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejdpq"]
 albedo_color = Color(0.47058824, 0.20784314, 0.05882353, 1)
 roughness = 0.86
 
 [sub_resource type="BoxMesh" id="BoxMesh_c4g3p"]
-size = Vector3(3.6, 0.09, 0.11)
+size = Vector3(0.11, 0.09, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_n04mg"]
-size = Vector3(3.6, 0.09, 0.11)
+size = Vector3(0.11, 0.09, 3.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wki62"]
 albedo_color = Color(0.27058825, 0.101960786, 0.011764706, 1)
@@ -544,10 +544,10 @@ size = Vector3(0.18, 0.72, 0.18)
 size = Vector3(0.24, 0.08, 0.24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_su5d5"]
-size = Vector3(3.6, 0.09, 0.11)
+size = Vector3(0.11, 0.09, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_djxoo"]
-size = Vector3(3.6, 0.09, 0.11)
+size = Vector3(0.11, 0.09, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_p4opn"]
 size = Vector3(0.18, 0.72, 0.18)
@@ -568,31 +568,31 @@ size = Vector3(0.18, 0.72, 0.18)
 size = Vector3(0.24, 0.08, 0.24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_qsh4o"]
-size = Vector3(3.6, 0.1, 3.4)
+size = Vector3(3.2, 0.1, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_15kwy"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7pggi"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_usuak"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1kmyc"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_akjkp"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_sfwtx"]
-size = Vector3(0.42, 0.04, 3.26)
+size = Vector3(3.06, 0.04, 0.42)
 
 [sub_resource type="BoxMesh" id="BoxMesh_q8ek7"]
-size = Vector3(3.6, 0.09, 0.11)
+size = Vector3(0.11, 0.09, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_hubnp"]
-size = Vector3(3.6, 0.09, 0.11)
+size = Vector3(0.11, 0.09, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_s86dn"]
 size = Vector3(0.18, 0.72, 0.18)
@@ -613,10 +613,10 @@ size = Vector3(0.18, 0.72, 0.18)
 size = Vector3(0.24, 0.08, 0.24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5npt4"]
-size = Vector3(3.6, 0.09, 0.11)
+size = Vector3(0.11, 0.09, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_lvn7s"]
-size = Vector3(3.6, 0.09, 0.11)
+size = Vector3(0.11, 0.09, 3.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_wuqbd"]
 size = Vector3(0.18, 0.72, 0.18)
@@ -2716,13 +2716,13 @@ height = 0.24
 radial_segments = 18
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x6kig"]
-size = Vector3(10.5, 2, 2.6)
+size = Vector3(11.5, 2, 2.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_voq2n"]
-size = Vector3(16.8, 2, 2.6)
+size = Vector3(15.6, 2, 2.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0o0fg"]
-size = Vector3(10.5, 2, 2.6)
+size = Vector3(11.5, 2, 2.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8milc"]
 size = Vector3(46, 2.74, 1.05)
@@ -3179,242 +3179,242 @@ mesh = SubResource("BoxMesh_nubym")
 [node name="Bridge_1" type="Node3D" parent="Water/Bridges" unique_id=1814086438]
 
 [node name="Deck" type="MeshInstance3D" parent="Water/Bridges/Bridge_1" unique_id=204340263]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.055, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0.055, -4.9)
 material_override = SubResource("StandardMaterial3D_asbb1")
 mesh = SubResource("BoxMesh_f25ib")
 
 [node name="Planks" type="Node3D" parent="Water/Bridges/Bridge_1" unique_id=804001377]
 
 [node name="Plank_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Planks" unique_id=370366892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.575, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0.115, -6.275)
 material_override = SubResource("StandardMaterial3D_hh6bs")
 mesh = SubResource("BoxMesh_m0evj")
 
 [node name="Plank_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Planks" unique_id=1448566042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.025, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0.115, -5.725)
 material_override = SubResource("StandardMaterial3D_o13we")
 mesh = SubResource("BoxMesh_ieytt")
 
 [node name="Plank_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Planks" unique_id=146993066]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.474999, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0.115, -5.175)
 material_override = SubResource("StandardMaterial3D_hh6bs")
 mesh = SubResource("BoxMesh_yjjbk")
 
 [node name="Plank_4" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Planks" unique_id=1913081513]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.925, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0.115, -4.625)
 material_override = SubResource("StandardMaterial3D_o13we")
 mesh = SubResource("BoxMesh_n0rqq")
 
 [node name="Plank_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Planks" unique_id=1993548840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.375, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0.115, -4.075)
 material_override = SubResource("StandardMaterial3D_hh6bs")
 mesh = SubResource("BoxMesh_ewxnn")
 
 [node name="Plank_6" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Planks" unique_id=700588083]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.825, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0.115, -3.525)
 material_override = SubResource("StandardMaterial3D_o13we")
 mesh = SubResource("BoxMesh_fttmc")
 
 [node name="Railings" type="Node3D" parent="Water/Bridges/Bridge_1" unique_id=1426463010]
 
-[node name="Rail_North_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1058964557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.32, -6.48)
+[node name="Rail_West_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1058964557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88, 0.32, -4.9)
 material_override = SubResource("StandardMaterial3D_ejdpq")
 mesh = SubResource("BoxMesh_c4g3p")
 
-[node name="Rail_North_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=492049857]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.58, -6.48)
+[node name="Rail_West_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=492049857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88, 0.58, -4.9)
 material_override = SubResource("StandardMaterial3D_ejdpq")
 mesh = SubResource("BoxMesh_n04mg")
 
-[node name="Post_North_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=524923]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.74, 0.36, -6.48)
+[node name="Post_West_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=524923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88, 0.36, -6.44)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_cw4ej")
 
-[node name="Cap_North_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1753991441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.74, 0.75, -6.48)
+[node name="Cap_West_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1753991441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88, 0.75, -6.44)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_7g4hn")
 
-[node name="Post_North_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=309122383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.36, -6.48)
+[node name="Post_West_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=309122383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88, 0.36, -4.9)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_ttpt5")
 
-[node name="Cap_North_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=295603974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.75, -6.48)
+[node name="Cap_West_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=295603974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88, 0.75, -4.9)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_63nd4")
 
-[node name="Post_North_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=700105907]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.66, 0.36, -6.48)
+[node name="Post_West_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=700105907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88, 0.36, -3.36)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_0veh1")
 
-[node name="Cap_North_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1505130237]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.66, 0.75, -6.48)
+[node name="Cap_West_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1505130237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88, 0.75, -3.36)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_hd0wl")
 
-[node name="Rail_South_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1349257991]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.32, -3.3199997)
+[node name="Rail_East_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1349257991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0.32, -4.9)
 material_override = SubResource("StandardMaterial3D_ejdpq")
 mesh = SubResource("BoxMesh_su5d5")
 
-[node name="Rail_South_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=744301932]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.58, -3.3199997)
+[node name="Rail_East_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=744301932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0.58, -4.9)
 material_override = SubResource("StandardMaterial3D_ejdpq")
 mesh = SubResource("BoxMesh_djxoo")
 
-[node name="Post_South_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1097253005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.74, 0.36, -3.3199997)
+[node name="Post_East_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1097253005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0.36, -6.44)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_p4opn")
 
-[node name="Cap_South_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=2056038556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.74, 0.75, -3.3199997)
+[node name="Cap_East_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=2056038556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0.75, -6.44)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_0tysj")
 
-[node name="Post_South_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=175883220]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.36, -3.3199997)
+[node name="Post_East_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=175883220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0.36, -4.9)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_xwmoe")
 
-[node name="Cap_South_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1797999104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 0.75, -3.3199997)
+[node name="Cap_East_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1797999104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0.75, -4.9)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_djvev")
 
-[node name="Post_South_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=917904353]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.66, 0.36, -3.3199997)
+[node name="Post_East_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=917904353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0.36, -3.36)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_acw4m")
 
-[node name="Cap_South_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1780952404]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.66, 0.75, -3.3199997)
+[node name="Cap_East_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_1/Railings" unique_id=1780952404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.92, 0.75, -3.36)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_ndk57")
 
 [node name="Bridge_2" type="Node3D" parent="Water/Bridges" unique_id=172135269]
 
 [node name="Deck" type="MeshInstance3D" parent="Water/Bridges/Bridge_2" unique_id=1043186430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.055, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.055, -4.9)
 material_override = SubResource("StandardMaterial3D_asbb1")
 mesh = SubResource("BoxMesh_qsh4o")
 
 [node name="Planks" type="Node3D" parent="Water/Bridges/Bridge_2" unique_id=465330603]
 
 [node name="Plank_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Planks" unique_id=1801023626]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.825, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.115, -6.275)
 material_override = SubResource("StandardMaterial3D_hh6bs")
 mesh = SubResource("BoxMesh_15kwy")
 
 [node name="Plank_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Planks" unique_id=65817765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.375, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.115, -5.725)
 material_override = SubResource("StandardMaterial3D_o13we")
 mesh = SubResource("BoxMesh_7pggi")
 
 [node name="Plank_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Planks" unique_id=1781321916]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.925, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.115, -5.175)
 material_override = SubResource("StandardMaterial3D_hh6bs")
 mesh = SubResource("BoxMesh_usuak")
 
 [node name="Plank_4" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Planks" unique_id=2072558331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.474999, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.115, -4.625)
 material_override = SubResource("StandardMaterial3D_o13we")
 mesh = SubResource("BoxMesh_1kmyc")
 
 [node name="Plank_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Planks" unique_id=1192572665]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.025, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.115, -4.075)
 material_override = SubResource("StandardMaterial3D_hh6bs")
 mesh = SubResource("BoxMesh_akjkp")
 
 [node name="Plank_6" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Planks" unique_id=82731778]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.575, 0.115, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0.115, -3.525)
 material_override = SubResource("StandardMaterial3D_o13we")
 mesh = SubResource("BoxMesh_sfwtx")
 
 [node name="Railings" type="Node3D" parent="Water/Bridges/Bridge_2" unique_id=1577255186]
 
-[node name="Rail_North_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1558085662]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.32, -6.48)
+[node name="Rail_West_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1558085662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.92, 0.32, -4.9)
 material_override = SubResource("StandardMaterial3D_ejdpq")
 mesh = SubResource("BoxMesh_q8ek7")
 
-[node name="Rail_North_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1155590721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.58, -6.48)
+[node name="Rail_West_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1155590721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.92, 0.58, -4.9)
 material_override = SubResource("StandardMaterial3D_ejdpq")
 mesh = SubResource("BoxMesh_hubnp")
 
-[node name="Post_North_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=726857571]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.66, 0.36, -6.48)
+[node name="Post_West_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=726857571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.92, 0.36, -6.44)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_s86dn")
 
-[node name="Cap_North_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1869671028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.66, 0.75, -6.48)
+[node name="Cap_West_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1869671028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.92, 0.75, -6.44)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_h0388")
 
-[node name="Post_North_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=697852186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.36, -6.48)
+[node name="Post_West_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=697852186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.92, 0.36, -4.9)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_h3etv")
 
-[node name="Cap_North_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1868898133]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.75, -6.48)
+[node name="Cap_West_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1868898133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.92, 0.75, -4.9)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_6ijdw")
 
-[node name="Post_North_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1477053788]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.74, 0.36, -6.48)
+[node name="Post_West_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1477053788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.92, 0.36, -3.36)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_qmy63")
 
-[node name="Cap_North_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1090349045]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.74, 0.75, -6.48)
+[node name="Cap_West_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1090349045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.92, 0.75, -3.36)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_f8ye0")
 
-[node name="Rail_South_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=352052588]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.32, -3.3199997)
+[node name="Rail_East_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=352052588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.32, -4.9)
 material_override = SubResource("StandardMaterial3D_ejdpq")
 mesh = SubResource("BoxMesh_5npt4")
 
-[node name="Rail_South_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=325657241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.58, -3.3199997)
+[node name="Rail_East_5" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=325657241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.58, -4.9)
 material_override = SubResource("StandardMaterial3D_ejdpq")
 mesh = SubResource("BoxMesh_lvn7s")
 
-[node name="Post_South_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=63282459]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.66, 0.36, -3.3199997)
+[node name="Post_East_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=63282459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.36, -6.44)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_wuqbd")
 
-[node name="Cap_South_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=330851162]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.66, 0.75, -3.3199997)
+[node name="Cap_East_1" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=330851162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.75, -6.44)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_iqc2q")
 
-[node name="Post_South_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=2136989949]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.36, -3.3199997)
+[node name="Post_East_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=2136989949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.36, -4.9)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_vmpyk")
 
-[node name="Cap_South_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1538140016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0.75, -3.3199997)
+[node name="Cap_East_2" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=1538140016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.75, -4.9)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_xfj27")
 
-[node name="Post_South_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=632198291]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.74, 0.36, -3.3199997)
+[node name="Post_East_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=632198291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.36, -3.36)
 material_override = SubResource("StandardMaterial3D_wki62")
 mesh = SubResource("BoxMesh_0fjgo")
 
-[node name="Cap_South_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=197745808]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.74, 0.75, -3.3199997)
+[node name="Cap_East_3" type="MeshInstance3D" parent="Water/Bridges/Bridge_2/Railings" unique_id=197745808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88, 0.75, -3.36)
 material_override = SubResource("StandardMaterial3D_p11we")
 mesh = SubResource("BoxMesh_ie4sw")
 
@@ -5830,15 +5830,15 @@ omni_attenuation = 1.6
 [node name="Colliders" type="StaticBody3D" parent="." unique_id=938358116]
 
 [node name="Water_1" type="CollisionShape3D" parent="Colliders" unique_id=889826931]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.25, 0.8, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.75, 0.8, -4.9)
 shape = SubResource("BoxShape3D_x6kig")
 
 [node name="Water_2" type="CollisionShape3D" parent="Colliders" unique_id=1584317701]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -4.9)
 shape = SubResource("BoxShape3D_voq2n")
 
 [node name="Water_3" type="CollisionShape3D" parent="Colliders" unique_id=115507644]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.25, 0.8, -4.8999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.75, 0.8, -4.9)
 shape = SubResource("BoxShape3D_0o0fg")
 
 [node name="Hedge_North" type="CollisionShape3D" parent="Colliders" unique_id=193595659]

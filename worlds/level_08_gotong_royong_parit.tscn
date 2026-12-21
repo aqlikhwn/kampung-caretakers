@@ -1,12 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://qwh1pc1vhly7"]
 
-[ext_resource type="Script" path="res://worlds/base_world.gd" id="1_yijqu"]
-[ext_resource type="Shader" path="res://worlds/shaders/ground.gdshader" id="2_c5if0"]
-[ext_resource type="Script" path="res://worlds/foliage_patch.gd" id="3_236fr"]
-[ext_resource type="Shader" path="res://worlds/shaders/water.gdshader" id="4_fwiw2"]
+[ext_resource type="Script" uid="uid://y7ipkhu6lljn" path="res://worlds/base_world.gd" id="1_yijqu"]
+[ext_resource type="Shader" uid="uid://cyu610ox6p7y0" path="res://worlds/shaders/ground.gdshader" id="2_c5if0"]
+[ext_resource type="Script" uid="uid://ddqslbtru4skb" path="res://worlds/foliage_patch.gd" id="3_236fr"]
+[ext_resource type="Shader" uid="uid://cb6deqol23ipw" path="res://worlds/shaders/water.gdshader" id="4_fwiw2"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="5_xxh20"]
-[ext_resource type="Script" path="res://player/player.gd" id="6_bqg1h"]
-[ext_resource type="Script" path="res://tasks/task_spawner.gd" id="7_f1gi2"]
+[ext_resource type="Script" uid="uid://lv26ubujk7jk" path="res://tasks/task_spawner.gd" id="7_f1gi2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_atop7"]
 sky_top_color = Color(0.11372549, 0.11764706, 0.32941177, 1)
@@ -3382,6 +3381,7 @@ material_override = SubResource("StandardMaterial3D_yi75m")
 mesh = SubResource("BoxMesh_vjd7r")
 
 [node name="Bridge_3" type="Node3D" parent="Water/Bridges" unique_id=1302002056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81904125, 0, 0)
 
 [node name="Deck" type="MeshInstance3D" parent="Water/Bridges/Bridge_3" unique_id=496557479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.055, 0)
@@ -3508,6 +3508,7 @@ material_override = SubResource("StandardMaterial3D_yi75m")
 mesh = SubResource("BoxMesh_uxwmy")
 
 [node name="Bridge_4" type="Node3D" parent="Water/Bridges" unique_id=401980334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88704586, 0, 0)
 
 [node name="Deck" type="MeshInstance3D" parent="Water/Bridges/Bridge_4" unique_id=427133499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.055, 0)
@@ -5824,16 +5825,16 @@ mesh = SubResource("CylinderMesh_qu3vg")
 
 [node name="Players" type="Node3D" parent="." unique_id=794403683]
 
-[node name="Player1" type="CharacterBody3D" parent="Players" unique_id=1226383632 instance=ExtResource("5_xxh20")]
+[node name="Player1" parent="Players" unique_id=1226383632 instance=ExtResource("5_xxh20")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -5.2)
-script = ExtResource("6_bqg1h")
 current_outfit = "flood_raincoat"
+move_speed = 8.4
 
-[node name="Player2" type="CharacterBody3D" parent="Players" unique_id=560568005 instance=ExtResource("5_xxh20")]
+[node name="Player2" parent="Players" unique_id=560568005 instance=ExtResource("5_xxh20")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 5.2)
-script = ExtResource("6_bqg1h")
 player_id = 2
 current_outfit = "flood_raincoat"
+move_speed = 8.4
 
 [node name="Gameplay" type="Node3D" parent="." unique_id=529175208]
 
