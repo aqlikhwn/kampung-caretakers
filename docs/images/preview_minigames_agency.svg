@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="Mini-Games and Moral Advice Choices Showcase">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1d26"/>
+      <stop offset="100%" stop-color="#102a2e"/>
+    </linearGradient>
+    <clipPath id="panelClip">
+      <rect x="0" y="0" width="960" height="460" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#panelClip)" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+    <rect width="960" height="460" fill="url(#bgGrad)"/>
+
+    <!-- Header -->
+    <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="#fde68a" letter-spacing="1.2">AMONG US-STYLE MINI-GAMES &amp; MORAL ADVICE CHOICES</text>
+    <text x="480" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#99f6e4">Interactive tactile tasks + branching Amar Ma&apos;ruf Nahi Mungkar narrative decisions</text>
+
+    <!-- ==================== LEFT PANEL: MINI-GAMES ==================== -->
+    <g transform="translate(28, 82)">
+      <rect width="436" height="350" rx="14" fill="#0f2b36" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="14" y="14" width="166" height="24" rx="12" fill="#0369a1"/>
+      <text x="97" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#e0f2fe">6 INTERACTIVE MINI-GAMES</text>
+
+      <!-- Mini-Game Card A: Valve Shut -->
+      <g transform="translate(18, 54)">
+        <rect width="192" height="196" rx="10" fill="#091a24" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="96" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#7dd3fc">1. Turn Off Wudhu Tap</text>
+        <text x="96" y="40" text-anchor="middle" font-size="9.5" fill="#94a3b8">Spin Valve: Up → Right → Down → Left</text>
+        <!-- Valve wheel -->
+        <g transform="translate(96, 114)">
+          <circle r="44" fill="none" stroke="#38bdf8" stroke-width="9"/>
+          <line x1="-40" y1="0" x2="40" y2="0" stroke="#7dd3fc" stroke-width="7"/>
+          <line x1="0" y1="-40" x2="0" y2="40" stroke="#7dd3fc" stroke-width="7"/>
+          <circle r="13" fill="#0284c7" stroke="#e0f2fe" stroke-width="2"/>
+          <!-- Active direction highlight -->
+          <polygon points="0,-60 -8,-48 8,-48" fill="#fde047"/>
+        </g>
+        <rect x="26" y="170" width="140" height="14" rx="7" fill="#1e293b"/>
+        <rect x="26" y="170" width="94" height="14" rx="7" fill="#38bdf8"/>
+      </g>
+
+      <!-- Mini-Game Card B: Litter Sort -->
+      <g transform="translate(226, 54)">
+        <rect width="192" height="196" rx="10" fill="#091a24" stroke="#34d399" stroke-width="1.5"/>
+        <text x="96" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#6ee7b7">2. Sort Kampung Litter</text>
+        <text x="96" y="40" text-anchor="middle" font-size="9.5" fill="#94a3b8">Choose Recycle vs Compost Bin</text>
+        <!-- Floating item -->
+        <rect x="40" y="60" width="112" height="36" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="96" y="82" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38bdf8">Plastic Bottle</text>
+        <!-- Left Bin -->
+        <rect x="18" y="114" width="70" height="48" rx="7" fill="#0369a1" stroke="#7dd3fc" stroke-width="2"/>
+        <text x="53" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#e0f2fe">RECYCLE</text>
+        <text x="53" y="150" text-anchor="middle" font-size="9.5" fill="#bae6fd">[A / Left]</text>
+        <!-- Right Bin -->
+        <rect x="104" y="114" width="70" height="48" rx="7" fill="#166534" stroke="#86efac" stroke-width="2"/>
+        <text x="139" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#dcfce7">COMPOST</text>
+        <text x="139" y="150" text-anchor="middle" font-size="9.5" fill="#bbf7d0">[D / Right]</text>
+        <rect x="26" y="170" width="140" height="14" rx="7" fill="#1e293b"/>
+        <rect x="26" y="170" width="70" height="14" rx="7" fill="#34d399"/>
+      </g>
+
+      <!-- All 6 Mini-Games Pills -->
+      <text x="20" y="276" font-size="11" font-weight="800" fill="#cbd5e1">ALL 6 MINI-GAME TYPES:</text>
+      <g font-size="10.5" font-weight="700" transform="translate(18, 286)">
+        <rect x="0" y="0" width="124" height="24" rx="12" fill="#0c4a6e"/>
+        <text x="62" y="16" text-anchor="middle" fill="#e0f2fe">Valve Shut (6 steps)</text>
+        <rect x="136" y="0" width="128" height="24" rx="12" fill="#065f46"/>
+        <text x="200" y="16" text-anchor="middle" fill="#ecfdf5">Mat Align (3 mats)</text>
+        <rect x="276" y="0" width="124" height="24" rx="12" fill="#115e59"/>
+        <text x="338" y="16" text-anchor="middle" fill="#ccfbf1">Litter Sort (4 items)</text>
+
+        <rect x="0" y="30" width="132" height="24" rx="12" fill="#3f6212"/>
+        <text x="66" y="46" text-anchor="middle" fill="#ecfccb">Sweep Leaves (5)</text>
+        <rect x="142" y="30" width="130" height="24" rx="12" fill="#7c2d12"/>
+        <text x="207" y="46" text-anchor="middle" fill="#ffedd5">Timing Meter (3 hits)</text>
+        <rect x="282" y="30" width="118" height="24" rx="12" fill="#881337"/>
+        <text x="341" y="46" text-anchor="middle" fill="#ffe4e6">Fire Douse (4)</text>
+      </g>
+    </g>
+
+    <!-- ==================== RIGHT PANEL: MORAL CHOICES ==================== -->
+    <g transform="translate(496, 82)">
+      <rect width="436" height="350" rx="14" fill="#122823" stroke="#4ade80" stroke-width="2"/>
+      <rect x="14" y="14" width="212" height="24" rx="12" fill="#166534"/>
+      <text x="120" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#dcfce7">NARRATIVE AGENCY • MORAL CHOICE</text>
+
+      <!-- Scenario Quote Box -->
+      <rect x="18" y="52" width="400" height="60" rx="10" fill="#081a16" stroke="#34d399" stroke-width="1.2"/>
+      <text x="30" y="73" font-size="11.5" font-weight="800" fill="#fde047">Impatient Villager:</text>
+      <text x="30" y="95" font-size="12" font-style="italic" fill="#ecfdf5">&quot;Out of my way! I don&apos;t have time to wait in this queue!&quot;</text>
+
+      <!-- Choice 1: Hikmah -->
+      <g transform="translate(18, 126)">
+        <rect width="400" height="58" rx="9" fill="#064e3b" stroke="#4ade80" stroke-width="2.2"/>
+        <rect x="12" y="10" width="76" height="19" rx="9" fill="#4ade80"/>
+        <text x="50" y="23" text-anchor="middle" font-size="9.5" font-weight="900" fill="#052e16">HIKMAH</text>
+        <text x="386" y="23" text-anchor="end" font-size="10.5" font-weight="800" fill="#bbf7d0">+16% Harm  |  +175 pts</text>
+        <text x="14" y="45" font-size="11.5" font-weight="600" fill="#ecfdf5">Speak gently &amp; remind of patience (adab)</text>
+      </g>
+
+      <!-- Choice 2: Lead by Example -->
+      <g transform="translate(18, 194)">
+        <rect width="400" height="58" rx="9" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+        <rect x="12" y="10" width="128" height="19" rx="9" fill="#38bdf8"/>
+        <text x="76" y="23" text-anchor="middle" font-size="9.5" font-weight="900" fill="#082f49">LEAD BY EXAMPLE</text>
+        <text x="386" y="23" text-anchor="end" font-size="10.5" font-weight="800" fill="#bae6fd">+13% Harm  |  +230 pts</text>
+        <text x="14" y="45" font-size="11.5" font-weight="600" fill="#e0f2fe">Offer your spot &amp; carry their heavy bag</text>
+      </g>
+
+      <!-- Choice 3: Firm Reminder -->
+      <g transform="translate(18, 262)">
+        <rect width="400" height="58" rx="9" fill="#422006" stroke="#facc15" stroke-width="1.5"/>
+        <rect x="12" y="10" width="114" height="19" rx="9" fill="#facc15"/>
+        <text x="69" y="23" text-anchor="middle" font-size="9.5" font-weight="900" fill="#422006">FIRM REMINDER</text>
+        <text x="386" y="23" text-anchor="end" font-size="10.5" font-weight="800" fill="#fef08a">+9% Harm  |  +195 pts</text>
+        <text x="14" y="45" font-size="11.5" font-weight="600" fill="#fef9c3">Firmly ask them to respect the queue</text>
+      </g>
+
+      <text x="218" y="338" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6ee7b7">Shapes 1 of 7 Dynamic Shift-End Epilogues!</text>
+    </g>
+  </g>
+</svg>

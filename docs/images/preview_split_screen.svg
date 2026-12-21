@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Kampung Caretakers 2-Player Split-Screen HUD Layout">
+  <defs>
+    <linearGradient id="grassL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b8c52"/>
+      <stop offset="100%" stop-color="#2c6f42"/>
+    </linearGradient>
+    <linearGradient id="grassR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#358550"/>
+      <stop offset="100%" stop-color="#27653e"/>
+    </linearGradient>
+    <linearGradient id="skyTopL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a93d5"/>
+      <stop offset="100%" stop-color="#9ad8f4"/>
+    </linearGradient>
+    <linearGradient id="harmonyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="70%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="960" height="540" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+    <!-- ==================== LEFT VIEWPORT (PLAYER 1) ==================== -->
+    <rect x="0" y="0" width="480" height="165" fill="url(#skyTopL)"/>
+    <rect x="0" y="165" width="480" height="375" fill="url(#grassL)"/>
+    <!-- Perspective Path -->
+    <polygon points="150,540 330,540 278,165 202,165" fill="#d6d3c4"/>
+    <polygon points="22,340 468,312 468,334 22,366" fill="#cfcbb8" opacity="0.9"/>
+
+    <!-- Surau Building (Left BG) -->
+    <g transform="translate(56, 128)">
+      <rect x="0" y="34" width="136" height="72" rx="4" fill="#f0fdf4" stroke="#0f766e" stroke-width="2"/>
+      <polygon points="-10,36 68,6 146,36" fill="#0f766e"/>
+      <path d="M40 16 Q68 -24 96 16 Z" fill="#10b981"/>
+      <rect x="18" y="54" width="22" height="28" rx="10" fill="#99f6e4"/>
+      <rect x="57" y="54" width="22" height="52" rx="10" fill="#0d9488"/>
+      <rect x="96" y="54" width="22" height="28" rx="10" fill="#99f6e4"/>
+      <rect x="26" y="24" width="84" height="20" rx="5" fill="#064e3b"/>
+      <text x="68" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#ecfdf5">SURAU</text>
+    </g>
+
+    <!-- Central Fountain -->
+    <g transform="translate(260, 260)">
+      <ellipse cx="0" cy="18" rx="68" ry="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+      <ellipse cx="0" cy="14" rx="54" ry="19" fill="#38bdf8"/>
+      <ellipse cx="0" cy="13" rx="34" ry="11" fill="#7dd3fc"/>
+      <rect x="-7" y="-16" width="14" height="30" rx="4" fill="#cbd5e1"/>
+      <ellipse cx="0" cy="-16" rx="20" ry="7" fill="#e2e8f0"/>
+      <circle cx="0" cy="-24" r="5" fill="#e0f2fe"/>
+    </g>
+
+    <!-- Coconut Palm Left -->
+    <g transform="translate(384, 148)">
+      <path d="M0 100 Q-10 46 6 0" stroke="#7c2d12" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M6 0 Q-28 -14 -42 14" stroke="#15803d" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M6 0 Q30 -18 52 8" stroke="#16a34a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M6 0 Q-10 -26 24 -22" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Player 1 Character (Aiman) -->
+    <g transform="translate(238, 355)">
+      <ellipse cx="0" cy="36" rx="28" ry="10" fill="#000" opacity="0.26"/>
+      <ellipse cx="0" cy="36" rx="36" ry="13" fill="none" stroke="#34d399" stroke-width="3"/>
+      <!-- Body -->
+      <rect x="-15" y="-10" width="30" height="36" rx="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+      <!-- Head -->
+      <circle cx="0" cy="-28" r="17" fill="#f1c27d" stroke="#78350f" stroke-width="1.5"/>
+      <!-- Kopiah -->
+      <path d="M-15 -34 Q0 -50 15 -34 L14 -30 L-14 -30 Z" fill="#0f766e"/>
+      <!-- Eyes -->
+      <circle cx="-6" cy="-27" r="2.2" fill="#0f172a"/>
+      <circle cx="6" cy="-27" r="2.2" fill="#0f172a"/>
+      <!-- Name Tag -->
+      <rect x="-44" y="-76" width="88" height="22" rx="11" fill="#064e3b" opacity="0.92" stroke="#34d399" stroke-width="1.5"/>
+      <text x="0" y="-61" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ecfdf5">P1: Aiman</text>
+      <!-- Emote bubble -->
+      <rect x="26" y="-56" width="118" height="22" rx="9" fill="#fefce8" stroke="#facc15" stroke-width="1.5"/>
+      <text x="85" y="-41" text-anchor="middle" font-size="10.5" font-weight="700" fill="#713f12">Assalamualaikum!</text>
+    </g>
+
+    <!-- ==================== RIGHT VIEWPORT (PLAYER 2) ==================== -->
+    <rect x="480" y="0" width="480" height="165" fill="url(#skyTopL)"/>
+    <rect x="480" y="165" width="480" height="375" fill="url(#grassR)"/>
+    <polygon points="620,540 820,540 765,165 680,165" fill="#d6d3c4"/>
+
+    <!-- Warung Kopi (Right BG) -->
+    <g transform="translate(698, 126)">
+      <rect x="0" y="34" width="168" height="72" rx="4" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+      <polygon points="-14,36 84,4 182,36" fill="#c2410c"/>
+      <rect x="16" y="54" width="48" height="26" rx="4" fill="#fed7aa"/>
+      <rect x="92" y="54" width="52" height="26" rx="4" fill="#fed7aa"/>
+      <rect x="22" y="22" width="124" height="21" rx="5" fill="#7c2d12"/>
+      <text x="84" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#ffedd5">WARUNG KOPI</text>
+    </g>
+
+    <!-- Wudhu Tap Task Ring & Label -->
+    <g transform="translate(612, 290)">
+      <ellipse cx="0" cy="18" rx="46" ry="17" fill="#fb7185" opacity="0.24" stroke="#f43f5e" stroke-width="3"/>
+      <rect x="-10" y="-16" width="20" height="34" rx="4" fill="#64748b"/>
+      <rect x="-10" y="-16" width="28" height="9" rx="3" fill="#94a3b8"/>
+      <ellipse cx="14" cy="2" rx="4" ry="10" fill="#38bdf8"/>
+      <rect x="-76" y="-56" width="152" height="32" rx="8" fill="#4c0519" opacity="0.92" stroke="#fb7185" stroke-width="1.5"/>
+      <text x="0" y="-42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fda4af">NAHI MUNGKAR [MINI-GAME]</text>
+      <text x="0" y="-29" text-anchor="middle" font-size="11" font-weight="800" fill="#fff1f2">Turn Off Wudhu Tap</text>
+    </g>
+
+    <!-- Player 2 Character (Nadia) -->
+    <g transform="translate(712, 355)">
+      <ellipse cx="0" cy="36" rx="28" ry="10" fill="#000" opacity="0.26"/>
+      <ellipse cx="0" cy="36" rx="36" ry="13" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <rect x="-15" y="-10" width="30" height="36" rx="10" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+      <circle cx="0" cy="-28" r="17" fill="#f1c27d" stroke="#78350f" stroke-width="1.5"/>
+      <!-- Tudung -->
+      <path d="M-19 -24 Q-19 -48 0 -48 Q19 -48 19 -24 Q19 -10 10 -8 L-10 -8 Q-19 -10 -19 -24 Z" fill="#0284c7" opacity="0.88"/>
+      <circle cx="0" cy="-27" r="12" fill="#f1c27d"/>
+      <circle cx="-4.5" cy="-27" r="2.1" fill="#0f172a"/>
+      <circle cx="4.5" cy="-27" r="2.1" fill="#0f172a"/>
+      <!-- Name Tag -->
+      <rect x="-44" y="-76" width="88" height="22" rx="11" fill="#0c4a6e" opacity="0.92" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="0" y="-61" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e0f2fe">P2: Nadia</text>
+    </g>
+
+    <!-- Split Screen Center Divider -->
+    <rect x="478" y="0" width="4" height="540" fill="#0b1f1c"/>
+
+    <!-- ==================== HUD OVERLAY ==================== -->
+    <!-- Top-Left: AMAR MA'RUF ACTIVE TASKS -->
+    <g transform="translate(12, 12)">
+      <rect width="234" height="106" rx="10" fill="#06211d" fill-opacity="0.9" stroke="#34d399" stroke-width="2"/>
+      <text x="12" y="21" font-size="11" font-weight="800" fill="#6ee7b7">AMAR MA&apos;RUF (2)</text>
+      <rect x="10" y="29" width="214" height="32" rx="6" fill="#0b3a31"/>
+      <text x="18" y="43" font-size="10.5" font-weight="700" fill="#ecfdf5">Elder Groceries Relay</text>
+      <text x="216" y="43" text-anchor="end" font-size="9" font-weight="800" fill="#c084fc">[RELAY]</text>
+      <text x="18" y="55" font-size="9" fill="#a7f3d0">@ Warung Porch • Toss [Q / .]</text>
+      <rect x="10" y="66" width="214" height="32" rx="6" fill="#0b3a31"/>
+      <text x="18" y="80" font-size="10.5" font-weight="700" fill="#ecfdf5">Tidy Surau Prayer Mats</text>
+      <text x="216" y="80" text-anchor="end" font-size="9" font-weight="800" fill="#38bdf8">[MINI]</text>
+      <text x="18" y="92" font-size="9" fill="#a7f3d0">@ Surau Yard • Tap [E / Ent]</text>
+    </g>
+
+    <!-- Top-Center: LEVEL, HARMONY & STATS BAR -->
+    <g transform="translate(258, 12)">
+      <rect width="444" height="86" rx="12" fill="#071e26" fill-opacity="0.92" stroke="#38bdf8" stroke-width="2"/>
+      <text x="14" y="22" font-size="12" font-weight="800" fill="#fde047">LV 1: Kampung Damai (Casual Kampung)</text>
+      <text x="430" y="21" text-anchor="end" font-size="9.5" font-weight="600" fill="#cbd5e1">[M] Map  [T] Tasks  [V] TPP Cam  [ESC] Pause</text>
+      <text x="14" y="45" font-size="10.5" font-weight="800" fill="#f8fafc">HARMONY</text>
+      <rect x="78" y="34" width="306" height="15" rx="7" fill="#1e293b"/>
+      <rect x="78" y="34" width="251" height="15" rx="7" fill="url(#harmonyGrad)"/>
+      <text x="430" y="46" text-anchor="end" font-size="12" font-weight="800" fill="#fde047">82%</text>
+      <text x="14" y="72" font-size="11.5" font-weight="700" fill="#facc15">Shift: 01:45</text>
+      <text x="108" y="72" font-size="11.5" font-weight="700" fill="#f8fafc">Score: 1,240</text>
+      <text x="204" y="72" font-size="11.5" font-weight="800" fill="#c084fc">x1.5</text>
+      <text x="430" y="72" text-anchor="end" font-size="10.5" font-weight="700" fill="#e2e8f0">Ma&apos;ruf: 4 | Mungkar: 3 | 2P: 2</text>
+    </g>
+
+    <!-- Top-Right: NAHI MUNGKAR ACTIVE TASKS -->
+    <g transform="translate(714, 12)">
+      <rect width="234" height="106" rx="10" fill="#2a0a14" fill-opacity="0.9" stroke="#fb7185" stroke-width="2"/>
+      <text x="12" y="21" font-size="11" font-weight="800" fill="#fda4af">NAHI MUNGKAR (2)</text>
+      <rect x="10" y="29" width="214" height="32" rx="6" fill="#4c1020"/>
+      <text x="18" y="43" font-size="10.5" font-weight="700" fill="#fff1f2">Turn Off Wudhu Tap</text>
+      <text x="216" y="43" text-anchor="end" font-size="9" font-weight="800" fill="#38bdf8">[MINI]</text>
+      <text x="18" y="55" font-size="9" fill="#fecdd3">@ Surau Wudhu • -0.45%/s</text>
+      <rect x="10" y="66" width="214" height="32" rx="6" fill="#4c1020"/>
+      <text x="18" y="80" font-size="10.5" font-weight="700" fill="#fff1f2">Advise Impatient Villager</text>
+      <text x="216" y="80" text-anchor="end" font-size="9" font-weight="800" fill="#facc15">[CHOICE]</text>
+      <text x="18" y="92" font-size="9" fill="#fecdd3">@ Kedai Front • Moral Advice</text>
+    </g>
+
+    <!-- Bottom-Center: Minimap -->
+    <g transform="translate(396, 424)">
+      <rect width="168" height="104" rx="10" fill="#071e26" fill-opacity="0.92" stroke="#2dd4bf" stroke-width="2"/>
+      <rect x="8" y="8" width="152" height="74" rx="5" fill="#1e5631"/>
+      <!-- Cross paths -->
+      <rect x="12" y="41" width="144" height="8" fill="#cbd5e1"/>
+      <rect x="80" y="12" width="8" height="66" fill="#cbd5e1"/>
+      <!-- Building blocks -->
+      <rect x="18" y="14" width="38" height="18" rx="3" fill="#b45309"/>
+      <rect x="112" y="14" width="38" height="18" rx="3" fill="#0f766e"/>
+      <rect x="18" y="58" width="38" height="18" rx="3" fill="#c2410c"/>
+      <rect x="112" y="58" width="38" height="18" rx="3" fill="#1d4ed8"/>
+      <!-- Fountain -->
+      <circle cx="84" cy="45" r="9" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>
+      <!-- Player dots & task pings -->
+      <circle cx="64" cy="52" r="5" fill="#34d399" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="102" cy="42" r="5" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="118" cy="36" r="4.5" fill="#f43f5e"/>
+      <circle cx="38" cy="52" r="4.5" fill="#c084fc"/>
+      <text x="84" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#99f6e4">[M] Full Map  •  LIVE MINIMAP</text>
+    </g>
+
+    <!-- Bottom-Left: P1 Control Badge -->
+    <g transform="translate(14, 492)">
+      <rect width="340" height="34" rx="10" fill="#06211d" fill-opacity="0.9" stroke="#34d399" stroke-width="1.5"/>
+      <text x="14" y="21" font-size="11" font-weight="700" fill="#ecfdf5">Aiman (P1)  |  WASD  [E] Use  [F] Tool  [Q] Toss  [Shift] Dash  [R] Emote</text>
+    </g>
+
+    <!-- Bottom-Right: P2 Control Badge -->
+    <g transform="translate(606, 492)">
+      <rect width="340" height="34" rx="10" fill="#0c2640" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="14" y="21" font-size="11" font-weight="700" fill="#e0f2fe">Nadia (P2)  |  Arrows  [Ent] Use  [/] Tool  [.] Toss  [,] Dash  [&apos;] Emote</text>
+    </g>
+
+    <!-- Subtle Outer Label Tag -->
+    <rect x="330" y="106" width="300" height="22" rx="11" fill="#0f172a" opacity="0.72"/>
+    <text x="480" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">ILLUSTRATED HUD &amp; SPLIT-SCREEN LAYOUT DIAGRAM</text>
+  </g>
+</svg>

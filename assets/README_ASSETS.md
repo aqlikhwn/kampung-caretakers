@@ -26,7 +26,7 @@ Double-click **`res://assets/asset_gallery.tscn`** in Godot's FileSystem dock (o
 | `res://assets/npcs/` | 7 | Live-spawned Villager NPC scenes (`npc_pak_cik`, `npc_mak_cik`, `npc_ustaz`, `npc_offender`, `npc_arguer_a`, `npc_arguer_b`, `npc_kid`) |
 | `res://assets/props/` | 13 | Live-spawned 3D Task Prop scenes (`prop_wudhu_tap`, `prop_prayer_mats`, `prop_leaves`, `prop_water_can`, `prop_wallet`, `prop_trash_bin`, `prop_fire`, `prop_fallen_log`, `prop_bubur_pot`, `prop_groceries`, `prop_aid_kit`, `prop_kids_ball`, `prop_switch`) |
 | `res://assets/materials/` | 8 | Shared PBR `.tres` materials (`mat_brass`, `mat_gold_accent`, `mat_kampung_wood`, `mat_emerald`, `mat_steel`, `mat_water_glow`, `mat_flame_glow`, `mat_stone`) |
-| `res://assets/blender_models/` | Drop-in | Put exported Blender `.glb` / `.gltf` files here — see `README_BLENDER_IMPORT.md` |
+| `res://assets/blender_models/` | Drop-in | Put exported Blender `.glb` / `.gltf` files here — see [README_BLENDER_IMPORT.md](blender_models/README_BLENDER_IMPORT.md) |
 
 ---
 
@@ -37,3 +37,7 @@ Double-click **`res://assets/asset_gallery.tscn`** in Godot's FileSystem dock (o
 3. Click the **eye icon** on `MeshParts` (or `Visual/MeshParts` for NPCs) to hide the built-in primitive mesh.
 4. Drag your `.glb` file from `res://assets/blender_models/` into the scene tree.
 5. Save (**Ctrl+S**). All live task props and villager NPCs automatically spawn your Blender model across all 10 levels!
+
+---
+
+*Back to:* [README](../README.md) · [Blender Export Guide](blender_models/README_BLENDER_IMPORT.md) · [CONTRIBUTING](../CONTRIBUTING.md)

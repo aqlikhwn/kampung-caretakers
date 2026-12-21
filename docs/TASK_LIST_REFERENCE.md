@@ -1,58 +1,87 @@
-# Kampung Caretakers 3D — Task List Reference
+# Kampung Caretakers — Complete Task & Mechanics Reference
 
-All **25 tasks** are defined in `tasks/task_spawner.gd` and can also be viewed in-game at any time by pressing **`T`** or clicking **Task List Reference [T]** on the Main Menu.
+Up-to-date reference for all **27 tasks** (13 *Amar Ma'ruf* + 14 *Nahi Mungkar*), **10 control mechanics**, **6 interactive mini-games**, and **2 branching moral advice choices** in **Kampung Caretakers**, extracted verbatim from [task_spawner.gd](../tasks/task_spawner.gd), [task_minigame_panel.gd](../ui/task_minigame_panel.gd), and [game_manager.gd](../systems/game_manager.gd).
 
----
-
-## Control Modes Legend
-
-| Mode | Required Keys / Cooperation |
-|---|---|
-| **`HOLD (2P=2x)`** | Hold **Interact** (`E`/`Space` for P1, `Enter` for P2). Both players holding together works at `2.2x` speed. |
-| **`DELIVERY`** | Tap **Interact** to pick up, carry (or **Toss** `[Q]`/`[.]`), and tap **Interact** at the Drop-off ring. |
-| **`TOOL -> INTERACT`** | **Phase 1:** Hold **Tool** (`F` for P1, `/` or `R-Shift` for P2). **Phase 2:** Hold **Interact** (`E` or `Enter`). |
-| **`2P DUAL HOLD`** | **Required 2P:** Both players must hold **Interact** together inside the ring simultaneously. |
-| **`2P RELAY`** | **Required 2P:** Pick up → **Toss** (`Q`/`.`) or close-pass to your partner → partner delivers. |
-| **`2P SYNC SWITCH`** | **Required 2P:** Player 1 holds Switch A and Player 2 holds Switch B simultaneously. |
-| **`2P PREP->TOSS`** | **Required 2P:** Hold **Interact** to cook/pack → auto-carry → **Toss** to partner → partner delivers. |
-| **`2P USE + TOOL`** | **Required 2P:** One player holds **Interact** while the other simultaneously holds **Tool**. |
-| **`2P KEY COMBO`** | **Required 2P:** Both players stand inside the ring and tap the prompted 5-step `Interact` / `Tool` sequence. |
+> In-game, press **`[T]`** at any time to open the live Task Reference overlay.
 
 ---
 
-## Amar Ma'ruf Tasks (Enjoining Good — +Harmony & Score)
+## 1. All 10 Task Control Mechanics
 
-| Task ID | Title | Mode | Base Harmony | Base Score | Base Urgency |
-|---|---|---|---|---|---|
-| `tidy_mats` | Tidy Surau Prayer Mats | `HOLD (2P=2x)` | +8.5% | 120 | — |
-| `sweep_courtyard` | Sweep Kampung Leaves | `HOLD (2P=2x)` | +8.5% | 120 | — |
-| `water_garden` | Water Village Garden | `HOLD (2P=2x)` | +8.5% | 120 | — |
-| `return_wallet` | Lost Neighbour Wallet | `DELIVERY` | +11% | 170 | — |
-| `wash_surau_tool` | Scrub & Tidy Surau Porch | `TOOL -> INTERACT` | +11% | 210 | — |
-| `fallen_tree_2p` | Lift Fallen Branch | `2P DUAL HOLD` | +13% | 235 | — |
-| `elder_groceries_relay` | Elder Groceries Relay | `2P RELAY` | +13.5% | 240 | — |
-| `share_bubur_relay` | Bubur Lambuk Relay | `2P RELAY` | +14% | 255 | — |
-| `zakat_aid_relay` | Kampung Aid Box Relay | `2P RELAY` | +14.5% | 270 | 30s × scale |
-| `iftar_cook_chain` | Cook & Serve Iftar Meal | `2P PREP->TOSS` | +16% | 310 | — |
-| `flood_aid_chain` | Pack & Deliver Relief Kit! | `2P PREP->TOSS` | +17% | 340 | 32s × scale |
-| `repair_bridge_2p` | Repair Village Timber! | `2P USE + TOOL` | +15% | 290 | 30s × scale |
-| `setup_kenduri_combo_2p` | Setup Kenduri Canopy! | `2P KEY COMBO` | +16% | 320 | — |
+| # | Mechanic Mode | Players | How to Complete |
+|---:|---|:---:|---|
+| 1 | **`MINIGAME`** *(6 types)* | 1P *(solo)* | Tap `[E]` / `[Enter]` to open the *Among Us*-style popup mini-game (`valve_shut` 6 steps, `mat_align` 3 mats, `litter_sort` 4 items, `sweep_leaves` 5 leaves, `timing_meter` 3 hits, `fire_douse` 4 flames). Press `[Q]` / `[.]` to cancel. |
+| 2 | **`MINIGAME (moral_choice)`** | 1P *(solo)* | Tap `[E]` / `[Enter]` to advise a villager using one of 3 ethical approaches: **HIKMAH** (`+16% Harm / +175 pts`), **LEAD BY EXAMPLE** (`+13% Harm / +230 pts`), or **FIRM REMINDER** (`+9% Harm / +195 pts`). Shapes the shift-end epilogue! |
+| 3 | **`DELIVERY`** | 1P *(solo)* | Pick up item with `[E]` / `[Enter]`, carry it to the highlighted waiting NPC, and press `[E]` / `[Enter]` to return it. |
+| 4 | **`MULTI_TOOL_CRISIS`** | 1P–2P | First apply your **Tool** (`[F]` / `[/]`), then finish by holding **Interact** (`[E]` / `[Enter]`). |
+| 5 | **`COOP_DUAL_HOLD`** | **2P Req** | Both Player 1 and Player 2 stand at the crisis ring and hold **Interact** (`[E]` + `[Enter]`) together. |
+| 6 | **`COOP_RELAY`** | **2P Req** | One player picks up the parcel (`[E]`/`[Enter]`), **tosses/passes** it (`[Q]`/`[.]`) to their partner, and the partner delivers it to the waiting elder NPC. |
+| 7 | **`COOP_DUAL_SWITCH`** | **2P Req** | Both players stand at two separate linked switch stations and hold **Interact** simultaneously. |
+| 8 | **`COOP_OVERCOOKED_CHAIN`** | **2P Req** | Prep hold at the source station → auto-pickup → toss/pass (`[Q]`/`[.]`) to partner → serve/deliver at the destination NPC. |
+| 9 | **`COOP_DUAL_ROLE`** | **2P Req** | Asymmetric co-op: one player holds **Interact** (`[E]`/`[Enter]`) while their partner simultaneously uses **Tool** (`[F]`/`[/]`). |
+| 10 | **`COOP_KEY_SEQUENCE`** | **2P Req** | Both players execute a synchronized 2-player directional/action key combo sequence. |
 
 ---
 
-## Nahi Mungkar Tasks (Forbidding Wrong — Stops Harmony Drain)
+## 2. Amar Ma'ruf — Enjoining Good (13 Tasks)
 
-| Task ID | Title | Mode | Harmony Drain | Reward | Base Score | Base Urgency |
-|---|---|---|---|---|---|---|
-| `wudhu_tap` | Turn Off Wudhu Tap | `HOLD (2P=2x)` | -1.25%/s | +7.5% | 130 | — |
-| `stop_littering` | Stop Kampung Littering | `HOLD (2P=2x)` | -1.30%/s | +7.5% | 135 | — |
-| `warn_kids` | Guide Kids From Hazard | `HOLD (2P=2x)` | -1.35%/s | +8% | 140 | — |
-| `stop_burning` | Stop Open Burning! | `HOLD (2P=2x)` | -1.65%/s | +9.5% | 180 | 24s × scale |
-| `extinguish_fire_tool` | Extinguish & Clear Fire! | `TOOL -> INTERACT` | -1.65%/s | +11.5% | 230 | 26s × scale |
-| `calm_argument_2p` | Calm Neighbour Argument | `2P DUAL HOLD` | -1.65%/s | +13% | 240 | — |
-| `stop_gossip_2p` | Stop Toxic Gossip! | `2P DUAL HOLD` | -1.75%/s | +14% | 265 | 26s × scale |
-| `river_dumping_2p` | Stop River Dumping! | `2P DUAL HOLD` | -1.80%/s | +14% | 270 | 25s × scale |
-| `power_waste_switches` | Off Wasted Hall Lights | `2P SYNC SWITCH` | -1.65%/s | +14% | 260 | — |
-| `flood_gate_switches` | Close Canal Flood Gates! | `2P SYNC SWITCH` | -1.85%/s | +15% | 290 | 27s × scale |
-| `mediate_counsel_2p` | Mediate & Counsel Fight! | `2P USE + TOOL` | -1.80%/s | +15% | 295 | 27s × scale |
-| `stop_scam_combo_2p` | Stop Market Scam Ring! | `2P KEY COMBO` | -1.85%/s | +16.5% | 330 | 26s × scale |
+*All Amar Ma'ruf tasks have `0.0%/s` Harmony drain.*
+
+| Task ID | Title | Mode / Mini-Game | Harmony | Score | Urgency | Location Tags | NPC Role |
+|---|---|---|---:|---:|---:|---|---|
+| `tidy_mats` | Tidy Surau Prayer Mats | `MINIGAME` (`mat_align`, 3 mats) | +12.0% | 145 | — | `surau` | — |
+| `sweep_courtyard` | Sweep Kampung Leaves | `MINIGAME` (`sweep_leaves`, 5 leaves) | +12.0% | 145 | — | `garden`, `plaza` | — |
+| `water_garden` | Water Village Garden | `MINIGAME` (`timing_meter`, 3 hits) | +12.0% | 140 | — | `garden` | — |
+| `return_wallet` | Lost Neighbour Wallet | `DELIVERY` | +14.0% | 175 | — | `plaza`, `market`, `garden` → `house`, `hall`, `surau` | `elder_wait` |
+| `wash_surau_tool` | Scrub & Tidy Surau Porch | `MULTI_TOOL_CRISIS` (2.2 s) | +14.0% | 210 | — | `surau`, `wudhu` | — |
+| `fallen_tree_2p` | Lift Fallen Branch | `COOP_DUAL_HOLD` (2.0 s) | +16.0% | 235 | — | `garden`, `water` | — |
+| `elder_groceries_relay` | Elder Groceries Relay | `COOP_RELAY` | +16.5% | 240 | — | `market`, `kitchen` → `house`, `hall` | `elder_wait` |
+| `share_bubur_relay` | Bubur Lambuk Relay | `COOP_RELAY` | +17.0% | 255 | — | `kitchen`, `market`, `surau` → `house`, `hall`, `plaza` | `elder_wait` |
+| `zakat_aid_relay` | Kampung Aid Box Relay | `COOP_RELAY` | +17.5% | 270 | 52 s | `hall`, `surau` → `house`, `plaza` | `elder_wait` |
+| `iftar_cook_chain` | Cook & Serve Iftar Meal | `COOP_OVERCOOKED_CHAIN` (1.7 s) | +19.0% | 310 | — | `kitchen`, `market` → `hall`, `surau`, `house` | `elder_wait` |
+| `flood_aid_chain` | Pack & Deliver Relief Kit! | `COOP_OVERCOOKED_CHAIN` (1.8 s) | +20.0% | 340 | 54 s | `hall`, `surau` → `house`, `water`, `plaza` | `elder_wait` |
+| `repair_bridge_2p` | Repair Village Timber! | `COOP_DUAL_ROLE` (2.1 s) | +18.0% | 290 | 50 s | `water`, `garden`, `house` | — |
+| `setup_kenduri_combo_2p` | Setup Kenduri Canopy! | `COOP_KEY_SEQUENCE` (5.0 s) | +19.0% | 320 | — | `hall`, `plaza` | — |
+
+---
+
+## 3. Nahi Mungkar — Forbidding Wrong (14 Tasks)
+
+*Urgent timers activate starting in **Level 4 (`Hari Jumaat di Masjid`)** and scale by each level's `urgency_scale`.*
+
+| Task ID | Title | Mode / Mini-Game | Drain/s | Harmony | Score | Urgency | Location Tags | NPC Role |
+|---|---|---|---:|---:|---:|---:|---|---|
+| `wudhu_tap` | Turn Off Wudhu Tap | `MINIGAME` (`valve_shut`, 6 steps) | -0.45% | +12.0% | 150 | — | `wudhu`, `surau` | — |
+| `stop_littering` | Stop Kampung Littering | `MINIGAME` (`litter_sort`, 4 items) | -0.48% | +12.5% | 160 | — | `plaza`, `market`, `garden` | `offender` |
+| `warn_kids` | Guide Kids From Hazard | `MINIGAME` (`timing_meter`, 3 hits) | -0.52% | +12.5% | 155 | — | `water`, `plaza`, `garden` | `kids` |
+| `stop_burning` | Stop Open Burning! | `MINIGAME` (`fire_douse`, 4 flames) | -0.65% | +14.0% | 195 | 46 s | `garden`, `plaza` | `offender` |
+| `advise_queue_cutter` | Advise Impatient Villager | `MINIGAME` (`moral_choice`) | -0.42% | +14.0%* | 185* | — | `market`, `plaza`, `hall` | `offender` |
+| `counsel_wasteful_youth` | Counsel Wasteful Villager | `MINIGAME` (`moral_choice`) | -0.44% | +14.0%* | 185* | — | `kitchen`, `market`, `plaza` | `offender` |
+| `extinguish_fire_tool` | Extinguish & Clear Fire! | `MULTI_TOOL_CRISIS` (2.4 s) | -0.68% | +14.5% | 230 | 46 s | `garden`, `plaza` | `offender` |
+| `calm_argument_2p` | Calm Neighbour Argument | `COOP_DUAL_HOLD` (2.0 s) | -0.68% | +16.0% | 240 | — | `plaza`, `market`, `house` | `arguers` |
+| `stop_gossip_2p` | Stop Toxic Gossip! | `COOP_DUAL_HOLD` (2.1 s) | -0.72% | +17.0% | 265 | 46 s | `market`, `plaza`, `hall` | `arguers` |
+| `river_dumping_2p` | Stop River Dumping! | `COOP_DUAL_HOLD` (2.1 s) | -0.75% | +17.0% | 270 | 45 s | `water` | `offender` |
+| `power_waste_switches` | Off Wasted Hall Lights | `COOP_DUAL_SWITCH` (1.9 s) | -0.68% | +17.0% | 260 | — | `hall`, `plaza` → `hall`, `plaza`, `market` | — |
+| `flood_gate_switches` | Close Canal Flood Gates! | `COOP_DUAL_SWITCH` (2.0 s) | -0.78% | +18.0% | 290 | 48 s | `water` → `water` | — |
+| `mediate_counsel_2p` | Mediate & Counsel Fight! | `COOP_DUAL_ROLE` (2.1 s) | -0.75% | +18.0% | 295 | 48 s | `plaza`, `market`, `house` | `arguers` |
+| `stop_scam_combo_2p` | Stop Market Scam Ring! | `COOP_KEY_SEQUENCE` (5.0 s) | -0.78% | +19.5% | 330 | 48 s | `market`, `plaza` | `offender` |
+
+*\*Actual reward for `moral_choice` tasks depends on the player's selected advice option: **Hikmah** (`+16% Harm / +175 pts`), **Lead by Example** (`+13% Harm / +230 pts`), or **Firm Reminder** (`+9% Harm / +195 pts`).*
+
+---
+
+## 4. Scoring, Harmony & Star Thresholds
+
+- **Starting Harmony:** `85%` at the start of every shift (`0%` ends the shift in defeat).
+- **Total Drain Cap:** Combined active drain (scaled by level `drain_mult`) is capped at **`2.4% / s`** so shifts stay fair and exciting.
+- **Combo Multipliers:** Completing tasks back-to-back multiplies score (`2+` = **`×1.2`**, `4+` = **`×1.5`**, `6+` = **`×2.0`**).
+- **Voluntary 2P Bonus:** Helping on non-required co-op tasks together grants **`+4.0% Harmony`** and **`1.5× score`**.
+- **Urgency Expiry Penalty:** Missing an urgent timer resets combo to `0` and deducts **`-6% Harmony`** (*Nahi Mungkar*) or **`-3% Harmony`** (*Amar Ma'ruf*).
+- **End-of-Shift Stars:**
+  - **★** — Survive until timer reaches `00:00`
+  - **★★** — Finish with **`≥ 55%` Harmony**
+  - **★★★** — Finish with **`≥ 80%` Harmony**
+
+---
+
+*Related Docs:* [README](../README.md) · [Map Reference](KAMPUNG_MAP_REFERENCE.md) · [Game Agency Design](GAME_AGENCY_DESIGN.md)
