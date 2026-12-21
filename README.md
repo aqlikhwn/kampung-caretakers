@@ -127,6 +127,7 @@ Built natively with Godot 4.8's **`ENetMultiplayerPeer`** over **UDP Port `7777`
 
 ## Organized Project Structure
 
+<<<<<<< HEAD
 All Godot scenes and scripts are separated by domain so teammates can browse Player, Worlds, NPCs, Tasks, Assets, UI, and Documentation independently without breaking any `res://` path:
 
 ```text
@@ -177,6 +178,9 @@ kampung-caretakers/
 | **[assets/README_ASSETS.md](assets/README_ASSETS.md)** | Complete directory of all 34+ standalone Godot 3D scenes & materials |
 | **[assets/blender_models/README_BLENDER_IMPORT.md](assets/blender_models/README_BLENDER_IMPORT.md)** | Zero-code Blender 4.x `.glb` / `.gltf` export & swap checklist |
 | **[CONTRIBUTING.md](CONTRIBUTING.md)** | Group collaboration guide, folder ownership map & GDScript conventions |
+=======
+- Full Godot asset directory: **[assets/README_ASSETS.md](assets/README_ASSETS.md)**
+>>>>>>> e172ac035473e2d9affd92800635a092c783b69d
 
 ---
 
