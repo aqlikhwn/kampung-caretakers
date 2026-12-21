@@ -72,7 +72,6 @@ Play **together online** using Godot's built-in `ENetMultiplayerPeer` while **bo
 ## Asset & Blender Guide
 
 - Full Godot asset directory: **[assets/README_ASSETS.md](assets/README_ASSETS.md)**
-- Zero-code Blender `.glb` swap guide: **[assets/blender_models/README_BLENDER_IMPORT.md](assets/blender_models/README_BLENDER_IMPORT.md)**
 
 ---
 
