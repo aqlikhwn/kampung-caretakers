@@ -59,6 +59,32 @@ const TASK_TEMPLATES: Array[Dictionary] = [
 		"valid_tags": ["garden"],
 	},
 	{
+		"task_id": "fix_surau_lamp",
+		"title": "Fix Surau Lamp Wires",
+		"theme_type": CampusTask.ThemeType.AMAR_MARUF,
+		"mode": CampusTask.Mode.MINIGAME,
+		"minigame_kind": "wire_connect",
+		"duration": 4.0,
+		"harmony_reward": 13.0,
+		"score_reward": 165,
+		"drain_rate": 0.0,
+		"icon_kind": "switch",
+		"valid_tags": ["surau", "hall", "plaza"],
+	},
+	{
+		"task_id": "pack_sedekah_box",
+		"title": "Pack Sedekah Box",
+		"theme_type": CampusTask.ThemeType.AMAR_MARUF,
+		"mode": CampusTask.Mode.MINIGAME,
+		"minigame_kind": "pack_sedekah",
+		"duration": 4.0,
+		"harmony_reward": 13.0,
+		"score_reward": 165,
+		"drain_rate": 0.0,
+		"icon_kind": "aid_kit",
+		"valid_tags": ["hall", "surau", "house"],
+	},
+	{
 		"task_id": "return_wallet",
 		"title": "Lost Neighbour Wallet",
 		"theme_type": CampusTask.ThemeType.AMAR_MARUF,
@@ -137,6 +163,38 @@ const TASK_TEMPLATES: Array[Dictionary] = [
 		"npc_role": "offender",
 		"npc_speech": "Burn the rubbish!",
 		"npc_happy_msg": "Sorry! No more smoke!",
+	},
+	{
+		"task_id": "fix_cheat_scale",
+		"title": "Fix Cheating Scale",
+		"theme_type": CampusTask.ThemeType.NAHI_MUNGKAR,
+		"mode": CampusTask.Mode.MINIGAME,
+		"minigame_kind": "weigh_scale",
+		"duration": 3.0,
+		"harmony_reward": 13.5,
+		"score_reward": 175,
+		"drain_rate": 0.50,
+		"icon_kind": "grocery",
+		"valid_tags": ["market", "kitchen"],
+		"npc_role": "offender",
+		"npc_speech": "Hehe, extra weight!",
+		"npc_happy_msg": "Maaf! Honest measure!",
+	},
+	{
+		"task_id": "clean_graffiti",
+		"title": "Clean Wall Vandalism",
+		"theme_type": CampusTask.ThemeType.NAHI_MUNGKAR,
+		"mode": CampusTask.Mode.MINIGAME,
+		"minigame_kind": "scrub_graffiti",
+		"duration": 4.0,
+		"harmony_reward": 13.5,
+		"score_reward": 175,
+		"drain_rate": 0.50,
+		"icon_kind": "trash",
+		"valid_tags": ["hall", "plaza", "house"],
+		"npc_role": "offender",
+		"npc_speech": "Hehe, cool graffiti!",
+		"npc_happy_msg": "Sorry! I'll respect walls!",
 	},
 	{
 		"task_id": "advise_queue_cutter",
@@ -478,8 +536,12 @@ func reset_and_start() -> void:
 			spawned += 1
 
 	if spawned == 0 and TASK_TEMPLATES.size() > 4:
-		_spawn_from_template(TASK_TEMPLATES[12])
-		_spawn_from_template(TASK_TEMPLATES[4])
+		var fb_a := _find_template_by_id("elder_groceries_relay")
+		var fb_b := _find_template_by_id("wudhu_tap")
+		if not fb_a.is_empty():
+			_spawn_from_template(fb_a)
+		if not fb_b.is_empty():
+			_spawn_from_template(fb_b)
 
 	_spawn_timer = _spawn_max * 1.15
 
@@ -717,7 +779,7 @@ static func get_task_reference_text() -> String:
 		"=== AMAR MA'RUF (ENJOINING GOOD — %d TASKS) ===\n%s\n\n"
 		+ "=== NAHI MUNGKAR (FORBIDDING WRONG — %d TASKS) ===\n%s\n\n"
 		+ "CONTROL KEYS BY MODE:\n"
-		+ "• MINI-GAME (Among Us-Style): Tap [E/Space] (P1) or [Enter] (P2) to open on your side! Cancel with Dash/Toss.\n"
+		+ "• MINI-GAME (10 Among Us-Style): Tap [E/Space] (P1) or [Enter] (P2) to open on your side! Cancel with Dash/Toss.\n"
 		+ "• MORAL CHOICE (Narrative): Tap [E/Enter] to choose Hikmah, Lead by Example, or Firm Reminder for custom NPC endings!\n"
 		+ "• TOOL -> INTERACT: Hold Tool [F]/[/] first, then Hold Interact [E]/[Enter]\n"
 		+ "• 2P DUAL HOLD / 2P SYNC SWITCH: Both players hold Interact together (or on twin switches)\n"

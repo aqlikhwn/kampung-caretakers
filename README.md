@@ -10,7 +10,7 @@
 [![Godot 4.8](https://img.shields.io/badge/Engine-Godot%204.8-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
 [![Players](https://img.shields.io/badge/Players-2P%20Split--Screen%20%26%20Online%20Co--op-10b981)](docs/ONLINE_COOP_GUIDE.md)
 [![Levels](https://img.shields.io/badge/Levels-10%20Unique%20Kampungs-f59e0b)](docs/KAMPUNG_MAP_REFERENCE.md)
-[![Tasks](https://img.shields.io/badge/Tasks-27%20Co--op%20%26%20Mini--Games-38bdf8)](docs/TASK_LIST_REFERENCE.md)
+[![Tasks](https://img.shields.io/badge/Tasks-31%20Tasks%20%E2%80%A2%2010%20Mini--Games-38bdf8)](docs/TASK_LIST_REFERENCE.md)
 [![Blender](https://img.shields.io/badge/3D%20Pipeline-Blender%20.glb%20Ready-ea7600?logo=blender&logoColor=white)](assets/blender_models/README_BLENDER_IMPORT.md)
 
 [Quick Start](#quick-start) • [Showcase & Screenshots](#visual-showcase--gameplay-screenshots) • [Levels](#10-unique-kampung-levels) • [Controls](#controls) • [Online Co-op](#online-split-screen-co-op-enet) • [Project Structure](#organized-project-structure) • [Docs](#documentation-index)
@@ -24,7 +24,7 @@
 **Kampung Caretakers** challenges two players — locally on one PC or **online across two PCs** while **both keep the 2-Player Split-Screen view** — to protect *Kampung Harmony* across **10 handcrafted Malaysian village chapters**. Balance **Amar Ma'ruf** (acts of kindness, relays, cooking & charity) with **Nahi Mungkar** (stopping waste, open burning, gossip, scams & guiding neighbours with *hikmah*).
 
 - **Pure Godot 4.8** (Jolt Physics, Forward+ renderer) with **zero-code Blender `.glb` asset swaps**.
-- **27 Tasks & 10 Mechanics:** Overcooked-style prep→pass→deliver chains, river toss relays, dual sync switches, asymmetric tool+interact roles, 2P key combos, **6 interactive *Among Us*-style mini-games**, and **2 branching moral advice choices**.
+- **31 Tasks & 10 Mechanics:** Overcooked-style prep→pass→deliver chains, river toss relays, dual sync switches, asymmetric tool+interact roles, 2P key combos, **10 interactive *Among Us*-style mini-games**, and **2 branching moral advice choices**.
 - **34+ Organized 3D Assets:** View all buildings, players, 7 villager NPCs, 13 task props, trees & village furniture in one studio scene (`res://assets/asset_gallery.tscn`).
 
 ---
@@ -55,7 +55,7 @@
 
 | Pillar | How It Works in Kampung Caretakers |
 |---|---|
-| **Mechanical** | 10 distinct task mechanics, voluntary `1.5×` 2P bonuses, combo multipliers (`×1.2` / `×1.5` / `×2.0`), 6 mini-games & urgency risk-reward. |
+| **Mechanical** | 10 distinct task mechanics, voluntary `1.5×` 2P bonuses, combo multipliers (`×1.2` / `×1.5` / `×2.0`), 10 mini-games & urgency risk-reward. |
 | **Spatial** | 10 unique kampung layouts (`45 × 31 m`) with rivers, bridges, paddies, beaches & canals, 3 cameras (`[V]`: TPP / High / Top), minimap & `[M]` full map. |
 | **Narrative** | 10 chapter story briefings, branching **Moral Advice Choices** (*Hikmah*, *Lead by Example*, *Firm Reminder*), and **7 dynamic shift-end epilogues**. |
 | **Expressive** | Custom P1/P2 names on 3D tags & epilogues, 10 automatic situational kampung outfits, and 5 live waving emotes with villager replies. |
@@ -77,10 +77,10 @@
 | 7 | **Pesisir Pantai & Jeti** | Coastal Jetty & Beach | Golden Sunset | Coastal Batik | 150 s | 5 |
 | 8 | **Gotong-Royong Parit** | Twin Canals (4 Quadrants) | Twilight | Flood Rescue Raincoat | 155 s | 5 |
 | 9 | **Bazar Ramadan** | Lantern-Lit Night Bazaar | Night Lanterns | Ramadan Festive | 165 s | 6 |
-| 10 | **Kenduri Agung Kampung** | Grand Kenduri *(All 27 Tasks)* | Festive Finale | Kenduri Songket | 175 s | 6 |
+| 10 | **Kenduri Agung Kampung** | Grand Kenduri *(All 31 Tasks)* | Festive Finale | Kenduri Songket | 175 s | 6 |
 
 > Full level maps, building rosters, terrain zones, starter tasks & briefings: **[docs/KAMPUNG_MAP_REFERENCE.md](docs/KAMPUNG_MAP_REFERENCE.md)**  
-> All 27 tasks, drain rates, rewards & mini-game specs: **[docs/TASK_LIST_REFERENCE.md](docs/TASK_LIST_REFERENCE.md)**
+> All 31 tasks, drain rates, rewards & mini-game specs: **[docs/TASK_LIST_REFERENCE.md](docs/TASK_LIST_REFERENCE.md)**
 
 ---
 
@@ -150,7 +150,7 @@ kampung-caretakers/
 ├── docs/                        # Documentation & visual media (.gdignore skips Godot import)
 │   ├── .gdignore                # Keeps docs images/screenshots out of Godot's importer
 │   ├── KAMPUNG_MAP_REFERENCE.md # All 10 Kampung maps, moods, outfits & story briefings
-│   ├── TASK_LIST_REFERENCE.md   # All 27 tasks, 10 mechanics & balance values
+│   ├── TASK_LIST_REFERENCE.md   # All 31 tasks, 10 mini-games & balance values
 │   ├── ONLINE_COOP_GUIDE.md     # ENet Split-Screen Co-op setup & troubleshooting
 │   ├── GAME_AGENCY_DESIGN.md    # 4 Pillars of Game Agency & epilogue matrix
 │   ├── images/                  # Crisp GitHub SVG banner, HUD, mini-game & architecture visuals
@@ -171,7 +171,7 @@ kampung-caretakers/
 | Document | Purpose |
 |---|---|
 | **[docs/KAMPUNG_MAP_REFERENCE.md](docs/KAMPUNG_MAP_REFERENCE.md)** | Complete guide to all 10 Kampung maps, lighting moods, outfits, cameras & story briefings |
-| **[docs/TASK_LIST_REFERENCE.md](docs/TASK_LIST_REFERENCE.md)** | All 27 *Amar Ma'ruf* & *Nahi Mungkar* tasks, 10 mechanics, mini-games & scoring |
+| **[docs/TASK_LIST_REFERENCE.md](docs/TASK_LIST_REFERENCE.md)** | All 31 *Amar Ma'ruf* & *Nahi Mungkar* tasks, 10 mini-games & scoring |
 | **[docs/ONLINE_COOP_GUIDE.md](docs/ONLINE_COOP_GUIDE.md)** | Online Split-Screen Co-op setup (`127.0.0.1`, LAN, Tailscale/ZeroTier & Firewall fixes) |
 | **[docs/GAME_AGENCY_DESIGN.md](docs/GAME_AGENCY_DESIGN.md)** | 4 Pillars of Game Agency, 7 dynamic epilogues & code traceability matrix |
 | **[docs/screenshots/README.md](docs/screenshots/README.md)** | Quick guide to capture & enable the 4 live Godot 4.8 gameplay screenshots |

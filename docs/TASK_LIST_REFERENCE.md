@@ -1,6 +1,6 @@
 # Kampung Caretakers — Complete Task & Mechanics Reference
 
-Up-to-date reference for all **27 tasks** (13 *Amar Ma'ruf* + 14 *Nahi Mungkar*), **10 control mechanics**, **6 interactive mini-games**, and **2 branching moral advice choices** in **Kampung Caretakers**, extracted verbatim from [task_spawner.gd](../tasks/task_spawner.gd), [task_minigame_panel.gd](../ui/task_minigame_panel.gd), and [game_manager.gd](../systems/game_manager.gd).
+Up-to-date reference for all **31 tasks** (15 *Amar Ma'ruf* + 16 *Nahi Mungkar*), **10 control mechanics**, **10 interactive mini-games**, and **2 branching moral advice choices** in **Kampung Caretakers**, extracted verbatim from [task_spawner.gd](../tasks/task_spawner.gd), [task_minigame_panel.gd](../ui/task_minigame_panel.gd), and [game_manager.gd](../systems/game_manager.gd).
 
 > In-game, press **`[T]`** at any time to open the live Task Reference overlay.
 
@@ -10,7 +10,7 @@ Up-to-date reference for all **27 tasks** (13 *Amar Ma'ruf* + 14 *Nahi Mungkar*)
 
 | # | Mechanic Mode | Players | How to Complete |
 |---:|---|:---:|---|
-| 1 | **`MINIGAME`** *(6 types)* | 1P *(solo)* | Tap `[E]` / `[Enter]` to open the *Among Us*-style popup mini-game (`valve_shut` 6 steps, `mat_align` 3 mats, `litter_sort` 4 items, `sweep_leaves` 5 leaves, `timing_meter` 3 hits, `fire_douse` 4 flames). Press `[Q]` / `[.]` to cancel. |
+| 1 | **`MINIGAME`** *(10 types)* | 1P *(solo)* | Tap `[E]` / `[Enter]` to open the *Among Us*-style popup mini-game (`valve_shut` 6 steps, `mat_align` 3 mats, `litter_sort` 4 items, `sweep_leaves` 5 leaves, `timing_meter` 3 hits, `fire_douse` 4 flames, `wire_connect` 4 wires, `weigh_scale` 3 orders, `pack_sedekah` 4 items, `scrub_graffiti` 3 spots × 3 scrubs). Press `[Q]` / `[.]` to cancel. |
 | 2 | **`MINIGAME (moral_choice)`** | 1P *(solo)* | Tap `[E]` / `[Enter]` to advise a villager using one of 3 ethical approaches: **HIKMAH** (`+16% Harm / +175 pts`), **LEAD BY EXAMPLE** (`+13% Harm / +230 pts`), or **FIRM REMINDER** (`+9% Harm / +195 pts`). Shapes the shift-end epilogue! |
 | 3 | **`DELIVERY`** | 1P *(solo)* | Pick up item with `[E]` / `[Enter]`, carry it to the highlighted waiting NPC, and press `[E]` / `[Enter]` to return it. |
 | 4 | **`MULTI_TOOL_CRISIS`** | 1P–2P | First apply your **Tool** (`[F]` / `[/]`), then finish by holding **Interact** (`[E]` / `[Enter]`). |
@@ -23,7 +23,7 @@ Up-to-date reference for all **27 tasks** (13 *Amar Ma'ruf* + 14 *Nahi Mungkar*)
 
 ---
 
-## 2. Amar Ma'ruf — Enjoining Good (13 Tasks)
+## 2. Amar Ma'ruf — Enjoining Good (15 Tasks)
 
 *All Amar Ma'ruf tasks have `0.0%/s` Harmony drain.*
 
@@ -32,6 +32,8 @@ Up-to-date reference for all **27 tasks** (13 *Amar Ma'ruf* + 14 *Nahi Mungkar*)
 | `tidy_mats` | Tidy Surau Prayer Mats | `MINIGAME` (`mat_align`, 3 mats) | +12.0% | 145 | — | `surau` | — |
 | `sweep_courtyard` | Sweep Kampung Leaves | `MINIGAME` (`sweep_leaves`, 5 leaves) | +12.0% | 145 | — | `garden`, `plaza` | — |
 | `water_garden` | Water Village Garden | `MINIGAME` (`timing_meter`, 3 hits) | +12.0% | 140 | — | `garden` | — |
+| `fix_surau_lamp` | Fix Surau Lamp Wires | `MINIGAME` (`wire_connect`, 4 wires) | +13.0% | 165 | — | `surau`, `hall`, `plaza` | — |
+| `pack_sedekah_box` | Pack Sedekah Box | `MINIGAME` (`pack_sedekah`, 4 items) | +13.0% | 165 | — | `hall`, `surau`, `house` | — |
 | `return_wallet` | Lost Neighbour Wallet | `DELIVERY` | +14.0% | 175 | — | `plaza`, `market`, `garden` → `house`, `hall`, `surau` | `elder_wait` |
 | `wash_surau_tool` | Scrub & Tidy Surau Porch | `MULTI_TOOL_CRISIS` (2.2 s) | +14.0% | 210 | — | `surau`, `wudhu` | — |
 | `fallen_tree_2p` | Lift Fallen Branch | `COOP_DUAL_HOLD` (2.0 s) | +16.0% | 235 | — | `garden`, `water` | — |
@@ -45,7 +47,7 @@ Up-to-date reference for all **27 tasks** (13 *Amar Ma'ruf* + 14 *Nahi Mungkar*)
 
 ---
 
-## 3. Nahi Mungkar — Forbidding Wrong (14 Tasks)
+## 3. Nahi Mungkar — Forbidding Wrong (16 Tasks)
 
 *Urgent timers activate starting in **Level 4 (`Hari Jumaat di Masjid`)** and scale by each level's `urgency_scale`.*
 
@@ -55,6 +57,8 @@ Up-to-date reference for all **27 tasks** (13 *Amar Ma'ruf* + 14 *Nahi Mungkar*)
 | `stop_littering` | Stop Kampung Littering | `MINIGAME` (`litter_sort`, 4 items) | -0.48% | +12.5% | 160 | — | `plaza`, `market`, `garden` | `offender` |
 | `warn_kids` | Guide Kids From Hazard | `MINIGAME` (`timing_meter`, 3 hits) | -0.52% | +12.5% | 155 | — | `water`, `plaza`, `garden` | `kids` |
 | `stop_burning` | Stop Open Burning! | `MINIGAME` (`fire_douse`, 4 flames) | -0.65% | +14.0% | 195 | 46 s | `garden`, `plaza` | `offender` |
+| `fix_cheat_scale` | Fix Cheating Scale | `MINIGAME` (`weigh_scale`, 3 orders) | -0.50% | +13.5% | 175 | — | `market`, `kitchen` | `offender` |
+| `clean_graffiti` | Clean Wall Vandalism | `MINIGAME` (`scrub_graffiti`, 3 spots) | -0.50% | +13.5% | 175 | — | `hall`, `plaza`, `house` | `offender` |
 | `advise_queue_cutter` | Advise Impatient Villager | `MINIGAME` (`moral_choice`) | -0.42% | +14.0%* | 185* | — | `market`, `plaza`, `hall` | `offender` |
 | `counsel_wasteful_youth` | Counsel Wasteful Villager | `MINIGAME` (`moral_choice`) | -0.44% | +14.0%* | 185* | — | `kitchen`, `market`, `plaza` | `offender` |
 | `extinguish_fire_tool` | Extinguish & Clear Fire! | `MULTI_TOOL_CRISIS` (2.4 s) | -0.68% | +14.5% | 230 | 46 s | `garden`, `plaza` | `offender` |

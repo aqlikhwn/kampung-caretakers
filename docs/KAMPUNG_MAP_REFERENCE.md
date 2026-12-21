@@ -47,7 +47,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `KEDAI RUNCIT` (Village Grocer), `SURAU` (Prayer & Wudhu), `WARUNG KOPI` (Breakfast Stall), `RUMAH PAK CIK` (Stilt House), `BALAI RAYA` (Community Hall)
 - **Terrain Features:** Central fountain plaza, cross-shaped village walkways, 6 shade trees, 4 coconut palms, 4 street lamps
 - **Starter Tasks:** `advise_queue_cutter`, `elder_groceries_relay`
-- **Allowed Task Pool (8):** `advise_queue_cutter`, `counsel_wasteful_youth`, `elder_groceries_relay`, `tidy_mats`, `sweep_courtyard`, `return_wallet`, `wudhu_tap`, `stop_littering`
+- **Allowed Task Pool (10):** `advise_queue_cutter`, `counsel_wasteful_youth`, `elder_groceries_relay`, `tidy_mats`, `sweep_courtyard`, `return_wallet`, `wudhu_tap`, `stop_littering`, `pack_sedekah_box`, `clean_graffiti`
 
 ### Level 2 — Jambatan Sungai (*Twin Bridges*)
 - **Scene:** `res://worlds/level_02_jambatan_sungai.tscn`
@@ -57,7 +57,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `KEDAI TEPI SUNGAI` (River Grocer), `RUMAH TOKI` (Elder Home), `SURAU SUNGAI` (Riverside Surau), `BALAI PENGHULU` (Village Office)
 - **Terrain Features:** North-south river (`4.2 m` wide) splitting west & east banks, **2 wooden bridges** (north & south crossings), 6 shade trees, 4 coconut palms
 - **Starter Tasks:** `wash_surau_tool`, `calm_argument_2p`
-- **Allowed Task Pool (10):** `counsel_wasteful_youth`, `wash_surau_tool`, `calm_argument_2p`, `fallen_tree_2p`, `elder_groceries_relay`, `tidy_mats`, `return_wallet`, `wudhu_tap`, `stop_littering`, `warn_kids`
+- **Allowed Task Pool (12):** `counsel_wasteful_youth`, `wash_surau_tool`, `calm_argument_2p`, `fallen_tree_2p`, `elder_groceries_relay`, `tidy_mats`, `return_wallet`, `wudhu_tap`, `stop_littering`, `warn_kids`, `fix_surau_lamp`, `clean_graffiti`
 
 ### Level 3 — Sawah Padi Indah (*Paddy Terraces*)
 - **Scene:** `res://worlds/level_03_sawah_padi.tscn`
@@ -67,7 +67,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `JELAPANG PADI` (Rice Barn), `SURAU SAWAH` (Paddy Surau), `KEDAI TANI` (Farm Co-op), `PONDOK SAWAH` (Rest Pavilion)
 - **Terrain Features:** **4 terraced golden paddy zones** separated by narrow raised bund walkways; introduces **2P Dual Sync Switches**
 - **Starter Tasks:** `power_waste_switches`, `wash_surau_tool`
-- **Allowed Task Pool (11):** `advise_queue_cutter`, `power_waste_switches`, `wash_surau_tool`, `calm_argument_2p`, `fallen_tree_2p`, `elder_groceries_relay`, `tidy_mats`, `water_garden`, `return_wallet`, `wudhu_tap`, `stop_littering`
+- **Allowed Task Pool (13):** `advise_queue_cutter`, `power_waste_switches`, `wash_surau_tool`, `calm_argument_2p`, `fallen_tree_2p`, `elder_groceries_relay`, `tidy_mats`, `water_garden`, `return_wallet`, `wudhu_tap`, `stop_littering`, `pack_sedekah_box`, `fix_cheat_scale`
 
 ### Level 4 — Hari Jumaat di Masjid (*Masjid Courtyard*)
 - **Scene:** `res://worlds/level_04_masjid_jumaat.tscn`
@@ -77,7 +77,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `MASJID KAMPUNG` (Grand Mosque, centered), `TEMPAT WUDHU` (Ablution Hall), `SEKOLAH AGAMA` (Religious School), `KANTIN MASJID` (Fellowship Tea), `DEWAN KOMUNITI` (Youth & Aid)
 - **Terrain Features:** Grand central mosque courtyard with looping ring walkways; introduces **2P Asymmetric Dual Role** tasks
 - **Starter Tasks:** `mediate_counsel_2p`, `extinguish_fire_tool`
-- **Allowed Task Pool (15):** `advise_queue_cutter`, `counsel_wasteful_youth`, `mediate_counsel_2p`, `extinguish_fire_tool`, `fallen_tree_2p`, `calm_argument_2p`, `stop_gossip_2p`, `power_waste_switches`, `share_bubur_relay`, `wash_surau_tool`, `tidy_mats`, `wudhu_tap`, `stop_burning`, `warn_kids`, `stop_littering`
+- **Allowed Task Pool (18):** `advise_queue_cutter`, `counsel_wasteful_youth`, `mediate_counsel_2p`, `extinguish_fire_tool`, `fallen_tree_2p`, `calm_argument_2p`, `stop_gossip_2p`, `power_waste_switches`, `share_bubur_relay`, `wash_surau_tool`, `tidy_mats`, `wudhu_tap`, `stop_burning`, `warn_kids`, `stop_littering`, `fix_surau_lamp`, `pack_sedekah_box`, `clean_graffiti`
 
 ### Level 5 — Pasar Pagi Sibuk (*Market Aisles*)
 - **Scene:** `res://worlds/level_05_pasar_pagi.tscn`
@@ -87,7 +87,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `GERAI SAYUR` (Fresh Produce), `GERAI KUIH` (Traditional Cakes), `GERAI BUAH` (Orchard Stall), `GERAI LAUK` (Hot Kitchen), `SURAU PASAR` (Market Surau), `PUSAT KUTIPAN` (Charity Counter)
 - **Terrain Features:** Dense 6-building market aisle grid; introduces **Overcooked-style Prep → Pass → Deliver chains**
 - **Starter Tasks:** `iftar_cook_chain`, `extinguish_fire_tool`
-- **Allowed Task Pool (13):** `advise_queue_cutter`, `counsel_wasteful_youth`, `iftar_cook_chain`, `flood_aid_chain`, `extinguish_fire_tool`, `mediate_counsel_2p`, `share_bubur_relay`, `elder_groceries_relay`, `calm_argument_2p`, `stop_gossip_2p`, `stop_littering`, `stop_burning`, `return_wallet`
+- **Allowed Task Pool (15):** `advise_queue_cutter`, `counsel_wasteful_youth`, `iftar_cook_chain`, `flood_aid_chain`, `extinguish_fire_tool`, `mediate_counsel_2p`, `share_bubur_relay`, `elder_groceries_relay`, `calm_argument_2p`, `stop_gossip_2p`, `stop_littering`, `stop_burning`, `return_wallet`, `fix_cheat_scale`, `clean_graffiti`
 
 ### Level 6 — Dusun Buah & Bukit (*Fruit Orchard*)
 - **Scene:** `res://worlds/level_06_dusun_buah.tscn`
@@ -97,7 +97,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `PONDOK DURIAN` (Orchard Shed), `SURAU BUKIT` (Hillside Surau), `KEDAI JUS BUAH` (Fresh Drinks), `RUMAH KEBUN` (Orchard House), `WAKAF REHAT` (Rest Gazebo)
 - **Terrain Features:** Lush orchard grove with **10 shade trees**, central well fountain; introduces **2P Key Sequence Combos**
 - **Starter Tasks:** `repair_bridge_2p`, `stop_scam_combo_2p`
-- **Allowed Task Pool (12):** `counsel_wasteful_youth`, `repair_bridge_2p`, `stop_scam_combo_2p`, `fallen_tree_2p`, `power_waste_switches`, `elder_groceries_relay`, `zakat_aid_relay`, `iftar_cook_chain`, `water_garden`, `extinguish_fire_tool`, `tidy_mats`, `wudhu_tap`
+- **Allowed Task Pool (14):** `counsel_wasteful_youth`, `repair_bridge_2p`, `stop_scam_combo_2p`, `fallen_tree_2p`, `power_waste_switches`, `elder_groceries_relay`, `zakat_aid_relay`, `iftar_cook_chain`, `water_garden`, `extinguish_fire_tool`, `tidy_mats`, `wudhu_tap`, `fix_surau_lamp`, `fix_cheat_scale`
 
 ### Level 7 — Pesisir Pantai & Jeti (*Coastal Jetty*)
 - **Scene:** `res://worlds/level_07_pesisir_pantai.tscn`
@@ -107,7 +107,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `RUMAH PANGGUNG` (Coastal Stilt Home), `SURAU PANTAI` (Seaside Surau), `WARUNG IKAN BAKAR` (Grilled Fish Stall), `BALAI NELAYAN` (Fishermen Hall)
 - **Terrain Features:** **Sandy beach strip** (`5.2 m` wide), open coastal sea (`10.3 m` wide) on east edge, **wooden jetty pier** stretching out over the water, 6 coastal coconut palms, warm sunset street lamps
 - **Starter Tasks:** `river_dumping_2p`, `setup_kenduri_combo_2p`
-- **Allowed Task Pool (13):** `advise_queue_cutter`, `river_dumping_2p`, `setup_kenduri_combo_2p`, `stop_scam_combo_2p`, `repair_bridge_2p`, `flood_gate_switches`, `iftar_cook_chain`, `zakat_aid_relay`, `calm_argument_2p`, `stop_littering`, `warn_kids`, `wudhu_tap`, `extinguish_fire_tool`
+- **Allowed Task Pool (15):** `advise_queue_cutter`, `river_dumping_2p`, `setup_kenduri_combo_2p`, `stop_scam_combo_2p`, `repair_bridge_2p`, `flood_gate_switches`, `iftar_cook_chain`, `zakat_aid_relay`, `calm_argument_2p`, `stop_littering`, `warn_kids`, `wudhu_tap`, `extinguish_fire_tool`, `fix_surau_lamp`, `clean_graffiti`
 
 ### Level 8 — Gotong-Royong Parit (*Four Quadrants*)
 - **Scene:** `res://worlds/level_08_gotong_royong_parit.tscn`
@@ -117,7 +117,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `RUMAH UTARA BARAT` (NW Village House), `SURAU PARIT` (Canal Surau), `GERAI SELATAN` (SW Corner Stall), `DEWAN BANTUAN` (Flood Relief Hub)
 - **Terrain Features:** **Intersecting cross-canals** creating 4 isolated quadrants connected by **4 narrow wooden bridges**; glowing twilight street lamps (`6` total)
 - **Starter Tasks:** `flood_gate_switches`, `mediate_counsel_2p`
-- **Allowed Task Pool (14):** `counsel_wasteful_youth`, `flood_gate_switches`, `mediate_counsel_2p`, `repair_bridge_2p`, `stop_scam_combo_2p`, `power_waste_switches`, `flood_aid_chain`, `iftar_cook_chain`, `river_dumping_2p`, `stop_gossip_2p`, `fallen_tree_2p`, `extinguish_fire_tool`, `stop_littering`, `wudhu_tap`
+- **Allowed Task Pool (16):** `counsel_wasteful_youth`, `flood_gate_switches`, `mediate_counsel_2p`, `repair_bridge_2p`, `stop_scam_combo_2p`, `power_waste_switches`, `flood_aid_chain`, `iftar_cook_chain`, `river_dumping_2p`, `stop_gossip_2p`, `fallen_tree_2p`, `extinguish_fire_tool`, `stop_littering`, `wudhu_tap`, `fix_surau_lamp`, `pack_sedekah_box`
 
 ### Level 9 — Bazar Ramadan (*Night Bazaar*)
 - **Scene:** `res://worlds/level_09_bazar_ramadan.tscn`
@@ -127,7 +127,7 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Buildings:** `DAPUR BUBUR LAMBUK` (Community Kitchen), `MASJID TARAWIH` (Night Prayer Hall), `KHEMAH IFTAR` (Breaking Fast Tent), `GERAI KUIH` (Bazaar Desserts), `KAUNTER ZAKAT` (Charity Counter), `GERAI KURMA` (Dates & Drinks)
 - **Terrain Features:** Atmospheric lantern-lit night market with **8 glowing lamps** around the central `KHEMAH IFTAR` tent and bustling 6-building layout
 - **Starter Tasks:** `iftar_cook_chain`, `stop_scam_combo_2p`
-- **Allowed Task Pool (14):** `advise_queue_cutter`, `counsel_wasteful_youth`, `iftar_cook_chain`, `stop_scam_combo_2p`, `setup_kenduri_combo_2p`, `mediate_counsel_2p`, `share_bubur_relay`, `zakat_aid_relay`, `calm_argument_2p`, `stop_gossip_2p`, `power_waste_switches`, `extinguish_fire_tool`, `stop_littering`, `wudhu_tap`
+- **Allowed Task Pool (17):** `advise_queue_cutter`, `counsel_wasteful_youth`, `iftar_cook_chain`, `stop_scam_combo_2p`, `setup_kenduri_combo_2p`, `mediate_counsel_2p`, `share_bubur_relay`, `zakat_aid_relay`, `calm_argument_2p`, `stop_gossip_2p`, `power_waste_switches`, `extinguish_fire_tool`, `stop_littering`, `wudhu_tap`, `fix_cheat_scale`, `pack_sedekah_box`, `fix_surau_lamp`
 
 ### Level 10 — Kenduri Agung Kampung (*Grand Kenduri*)
 - **Scene:** `res://worlds/level_10_kenduri_agung.tscn`
@@ -135,9 +135,9 @@ Press **`[V]`** during gameplay (or right-stick click on gamepad) to cycle throu
 - **Mood / Outfit:** Festive Finale · Kenduri Songket
 - **Balance:** `175 s` shift · max `6` tasks · spawn every `4.5–5.8 s` · drain `1.15×` · duration `1.10×` · co-op `75%` · urgency scale `0.95×` *(fastest timers!)*
 - **Buildings:** `MASJID UTAMA` (Grand Mosque), `DAPUR REWANG` (Feast Kitchen), `KHEMAH KENDURI` (Banquet Canopy), `RUMAH PENGANTIN` (Festival House), `PENTAS BUDAYA` (Community Stage)
-- **Terrain Features:** East-west canal separating the northern Mosque/Kitchen bank from the festive banquet grounds, **2 canal bridges**, 6 glowing lamps, **all 27 tasks unlocked** (`allowed_tasks: []`)
+- **Terrain Features:** East-west canal separating the northern Mosque/Kitchen bank from the festive banquet grounds, **2 canal bridges**, 6 glowing lamps, **all 31 tasks unlocked** (`allowed_tasks: []`)
 - **Starter Tasks:** `setup_kenduri_combo_2p`, `mediate_counsel_2p`, `flood_gate_switches`
-- **Allowed Task Pool:** **All 27 tasks** from [TASK_LIST_REFERENCE.md](TASK_LIST_REFERENCE.md)
+- **Allowed Task Pool:** **All 31 tasks** from [TASK_LIST_REFERENCE.md](TASK_LIST_REFERENCE.md)
 
 ---
 

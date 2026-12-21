@@ -19,8 +19,8 @@
     <!-- ==================== LEFT PANEL: MINI-GAMES ==================== -->
     <g transform="translate(28, 82)">
       <rect width="436" height="350" rx="14" fill="#0f2b36" stroke="#38bdf8" stroke-width="2"/>
-      <rect x="14" y="14" width="166" height="24" rx="12" fill="#0369a1"/>
-      <text x="97" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#e0f2fe">6 INTERACTIVE MINI-GAMES</text>
+      <rect x="14" y="14" width="178" height="24" rx="12" fill="#0369a1"/>
+      <text x="103" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#e0f2fe">10 INTERACTIVE MINI-GAMES</text>
 
       <!-- Mini-Game Card A: Valve Shut -->
       <g transform="translate(18, 54)">
@@ -60,22 +60,31 @@
         <rect x="26" y="170" width="70" height="14" rx="7" fill="#34d399"/>
       </g>
 
-      <!-- All 6 Mini-Games Pills -->
-      <text x="20" y="276" font-size="11" font-weight="800" fill="#cbd5e1">ALL 6 MINI-GAME TYPES:</text>
-      <g font-size="10.5" font-weight="700" transform="translate(18, 286)">
-        <rect x="0" y="0" width="124" height="24" rx="12" fill="#0c4a6e"/>
-        <text x="62" y="16" text-anchor="middle" fill="#e0f2fe">Valve Shut (6 steps)</text>
-        <rect x="136" y="0" width="128" height="24" rx="12" fill="#065f46"/>
-        <text x="200" y="16" text-anchor="middle" fill="#ecfdf5">Mat Align (3 mats)</text>
-        <rect x="276" y="0" width="124" height="24" rx="12" fill="#115e59"/>
-        <text x="338" y="16" text-anchor="middle" fill="#ccfbf1">Litter Sort (4 items)</text>
+      <!-- All 10 Mini-Games Pills -->
+      <text x="20" y="267" font-size="10.5" font-weight="800" fill="#cbd5e1">ALL 10 MINI-GAME TYPES:</text>
+      <g font-size="10" font-weight="700" transform="translate(18, 273)">
+        <rect x="0" y="0" width="97" height="20" rx="10" fill="#0c4a6e"/>
+        <text x="48.5" y="14" text-anchor="middle" fill="#e0f2fe">Valve Shut</text>
+        <rect x="101" y="0" width="97" height="20" rx="10" fill="#065f46"/>
+        <text x="149.5" y="14" text-anchor="middle" fill="#ecfdf5">Mat Align</text>
+        <rect x="202" y="0" width="97" height="20" rx="10" fill="#115e59"/>
+        <text x="250.5" y="14" text-anchor="middle" fill="#ccfbf1">Litter Sort</text>
+        <rect x="303" y="0" width="97" height="20" rx="10" fill="#3f6212"/>
+        <text x="351.5" y="14" text-anchor="middle" fill="#ecfccb">Sweep Leaves</text>
 
-        <rect x="0" y="30" width="132" height="24" rx="12" fill="#3f6212"/>
-        <text x="66" y="46" text-anchor="middle" fill="#ecfccb">Sweep Leaves (5)</text>
-        <rect x="142" y="30" width="130" height="24" rx="12" fill="#7c2d12"/>
-        <text x="207" y="46" text-anchor="middle" fill="#ffedd5">Timing Meter (3 hits)</text>
-        <rect x="282" y="30" width="118" height="24" rx="12" fill="#881337"/>
-        <text x="341" y="46" text-anchor="middle" fill="#ffe4e6">Fire Douse (4)</text>
+        <rect x="0" y="24" width="130" height="20" rx="10" fill="#7c2d12"/>
+        <text x="65" y="38" text-anchor="middle" fill="#ffedd5">Timing Meter</text>
+        <rect x="135" y="24" width="130" height="20" rx="10" fill="#881337"/>
+        <text x="200" y="38" text-anchor="middle" fill="#ffe4e6">Fire Douse</text>
+        <rect x="270" y="24" width="130" height="20" rx="10" fill="#1d4ed8"/>
+        <text x="335" y="38" text-anchor="middle" fill="#dbeafe">Wire Connect</text>
+
+        <rect x="0" y="48" width="130" height="20" rx="10" fill="#92400e"/>
+        <text x="65" y="62" text-anchor="middle" fill="#fef3c7">Honest Scale</text>
+        <rect x="135" y="48" width="130" height="20" rx="10" fill="#0f766e"/>
+        <text x="200" y="62" text-anchor="middle" fill="#ccfbf1">Pack Sedekah</text>
+        <rect x="270" y="48" width="130" height="20" rx="10" fill="#6b21a8"/>
+        <text x="335" y="62" text-anchor="middle" fill="#f3e8ff">Clean Wall</text>
       </g>
     </g>
 

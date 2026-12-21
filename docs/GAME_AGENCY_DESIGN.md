@@ -8,10 +8,10 @@ This design document explains how **Kampung Caretakers** implements all **4 Pill
 
 ## 1. Mechanical Agency *(How Players Act & Solve Problems)*
 
-Players actively choose **how** to divide work, manage risk vs. reward, and execute tasks across **10 distinct mechanics** and **27 tasks**:
+Players actively choose **how** to divide work, manage risk vs. reward, and execute tasks across **10 distinct mechanics** and **31 tasks**:
 
 - **Voluntary vs. Required Co-op:** Solo-friendly mini-games can still earn a **voluntary 2P bonus** (`+4% Harmony`, `1.5× score`), while co-op crises (`COOP_DUAL_HOLD`, `COOP_RELAY`, `COOP_DUAL_SWITCH`, `COOP_OVERCOOKED_CHAIN`, `COOP_DUAL_ROLE`, `COOP_KEY_SEQUENCE`) reward tight coordination and tossing parcels across rivers or aisles.
-- **Tactile *Among Us*-Style Mini-Games (6 Types):** `valve_shut`, `mat_align`, `litter_sort`, `sweep_leaves`, `timing_meter`, and `fire_douse` turn abstract chores into hands-on skill challenges.
+- **Tactile *Among Us*-Style Mini-Games (10 Types):** `valve_shut`, `mat_align`, `litter_sort`, `sweep_leaves`, `timing_meter`, `fire_douse`, `wire_connect`, `weigh_scale`, `pack_sedekah`, and `scrub_graffiti` turn abstract chores into hands-on skill challenges.
 - **Risk-Reward Harmony Economy:** Urgent tasks apply escalating Harmony drain (`capped at 2.4%/s` scaled by level) and expiry penalties (`-6%` Nahi Mungkar, `-3%` Amar Ma'ruf, resetting combo). Chaining fast completions builds combo multipliers (`x1.2`, `x1.5`, `x2.0`).
 - **Movement & Tool Depth:** Players balance dashing (`[Shift]`/`[,]`), parcel tossing (`[Q]`/`[.]`), and asymmetric tool usage (`[F]`/`[/]`).
 

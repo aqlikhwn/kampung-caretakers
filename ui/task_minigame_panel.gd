@@ -57,7 +57,38 @@ var _nozzle_idx: int = 1
 var _splash_timer: float = 0.0
 var _splash_idx: int = 1
 
-# 7. moral_choice (Narrative Agency)
+# 7. wire_connect
+const WIRE_COLORS: Array[Color] = [Color("#facc15"), Color("#22c55e"), Color("#38bdf8"), Color("#f43f5e")]
+const WIRE_NAMES: Array[String] = ["GOLD", "GREEN", "BLUE", "RED"]
+var _wire_right_order: Array[int] = []
+var _wire_connected: Array[bool] = []
+var _wire_left_idx: int = 0
+var _wire_cursor: int = 0
+
+# 8. weigh_scale
+const SCALE_PRODUCE: Array[String] = ["Mangoes", "Rice Bag", "Oranges", "Bananas", "Rambutan"]
+var _scale_target: int = 5
+var _scale_current: int = 2
+var _scale_tilt: float = 0.0
+var _scale_item_name: String = "Mangoes"
+
+# 9. pack_sedekah
+const SEDEKAH_ITEMS: Array[Dictionary] = [
+	{"dir": "up", "name": "Rice", "col": Color("#f8fafc")},
+	{"dir": "right", "name": "Dates", "col": Color("#d97706")},
+	{"dir": "down", "name": "Oil", "col": Color("#facc15")},
+	{"dir": "left", "name": "Tea", "col": Color("#22c55e")},
+]
+var _sedekah_order: Array[int] = []
+var _sedekah_packed: Array[int] = []
+
+# 10. scrub_graffiti
+var _graffiti_hp: Array[int] = []
+var _sponge_idx: int = 1
+var _foam_timer: float = 0.0
+var _foam_idx: int = 1
+
+# 11. moral_choice (Narrative Agency)
 const MORAL_SCENARIOS := {
 	"advise_queue_cutter": {
 		"speaker": "Impatient Villager",
@@ -265,6 +296,31 @@ func open_for(player: Node, task: Node) -> void:
 			_fires_alive = [true, true, true, true]
 			_nozzle_idx = 1
 			_splash_timer = 0.0
+		"wire_connect":
+			_goal = 4
+			_wire_left_idx = 0
+			_wire_cursor = 0
+			_wire_connected = [false, false, false, false]
+			_wire_right_order = [0, 1, 2, 3]
+			_wire_right_order.shuffle()
+			if _wire_right_order == [0, 1, 2, 3]:
+				var tmp_w: int = _wire_right_order[0]
+				_wire_right_order[0] = _wire_right_order[2]
+				_wire_right_order[2] = tmp_w
+		"weigh_scale":
+			_goal = 3
+			_roll_scale_round()
+		"pack_sedekah":
+			_goal = 4
+			_sedekah_order = [0, 1, 2, 3]
+			_sedekah_order.shuffle()
+			_sedekah_packed.clear()
+		"scrub_graffiti":
+			_goal = 9
+			_graffiti_hp = [3, 3, 3]
+			_sponge_idx = 1
+			_foam_timer = 0.0
+			_foam_idx = 1
 		"moral_choice":
 			_goal = 1
 			_moral_idx = 0
@@ -318,10 +374,14 @@ func _process(delta: float) -> void:
 		_shake_timer = maxf(0.0, _shake_timer - delta)
 	if _splash_timer > 0.0:
 		_splash_timer = maxf(0.0, _splash_timer - delta)
+	if _foam_timer > 0.0:
+		_foam_timer = maxf(0.0, _foam_timer - delta)
 
 	if _solved:
 		if minigame_kind == "valve_shut":
 			_valve_angle = lerpf(_valve_angle, _valve_target_angle, clampf(delta * 16.0, 0.0, 1.0))
+		elif minigame_kind == "weigh_scale":
+			_scale_tilt = lerpf(_scale_tilt, 0.0, clampf(delta * 12.0, 0.0, 1.0))
 		_done_delay -= delta
 		if _done_delay <= 0.0:
 			var t_done := active_task
@@ -462,6 +522,83 @@ func _update_minigame(delta: float, p: String) -> void:
 				else:
 					_trigger_wrong("Aim under a burning flame!")
 
+		"wire_connect":
+			if _act_just_pressed(p, "up"):
+				_wire_cursor = (_wire_cursor + 3) % 4
+			elif _act_just_pressed(p, "down"):
+				_wire_cursor = (_wire_cursor + 1) % 4
+			if _act_just_pressed(p, "interact") or _act_just_pressed(p, "action"):
+				if _wire_left_idx < 4 and _wire_right_order[_wire_cursor] == _wire_left_idx:
+					_wire_connected[_wire_left_idx] = true
+					_step += 1
+					_wire_left_idx += 1
+					SfxManager.play_step_hit()
+					if _step >= _goal:
+						_mark_solved("LAMP LIT! PATH SAFE!")
+					else:
+						_set_feedback("Wire linked! (%d/%d)" % [_step, _goal], Color("#4ade80"))
+				else:
+					_trigger_wrong("Match the %s wire!" % WIRE_NAMES[mini(_wire_left_idx, 3)])
+
+		"weigh_scale":
+			var target_tilt := clampf(float(_scale_current - _scale_target) * 5.2, -24.0, 24.0)
+			_scale_tilt = lerpf(_scale_tilt, target_tilt, clampf(delta * 12.0, 0.0, 1.0))
+			if _act_just_pressed(p, "left"):
+				if _scale_current > 1:
+					_scale_current -= 1
+					SfxManager.play_step_hit()
+			elif _act_just_pressed(p, "right"):
+				if _scale_current < 9:
+					_scale_current += 1
+					SfxManager.play_step_hit()
+			if _act_just_pressed(p, "interact") or _act_just_pressed(p, "action"):
+				if _scale_current == _scale_target:
+					_step += 1
+					SfxManager.play_step_hit()
+					if _step >= _goal:
+						_mark_solved("HONEST TRADE RESTORED!")
+					else:
+						_roll_scale_round()
+						_set_feedback("Fair weight! (%d/%d)" % [_step, _goal], Color("#4ade80"))
+				else:
+					_trigger_wrong("Too heavy! Remove weight!" if _scale_current > _scale_target else "Too light! Add weight!")
+
+		"pack_sedekah":
+			var pressed_s := _get_just_pressed_dir(p)
+			if not pressed_s.is_empty() and _step < _sedekah_order.size():
+				var exp_item: Dictionary = SEDEKAH_ITEMS[_sedekah_order[_step]]
+				if pressed_s == str(exp_item["dir"]):
+					_sedekah_packed.append(_sedekah_order[_step])
+					_step += 1
+					SfxManager.play_step_hit()
+					if _step >= _goal:
+						_mark_solved("SEDEKAH READY! BARAKAH!")
+					else:
+						_set_feedback("Packed %s! (%d/%d)" % [str(exp_item["name"]), _step, _goal], Color("#4ade80"))
+				else:
+					_trigger_wrong("Pack %s next!" % str(exp_item["name"]))
+
+		"scrub_graffiti":
+			if _act_just_pressed(p, "left"):
+				_sponge_idx = maxi(0, _sponge_idx - 1)
+			elif _act_just_pressed(p, "right"):
+				_sponge_idx = mini(2, _sponge_idx + 1)
+			if _act_just_pressed(p, "interact") or _act_just_pressed(p, "action"):
+				_foam_timer = 0.22
+				_foam_idx = _sponge_idx
+				if _graffiti_hp[_sponge_idx] > 0:
+					_graffiti_hp[_sponge_idx] -= 1
+					_step += 1
+					SfxManager.play_step_hit()
+					if _step >= _goal:
+						_mark_solved("WALL SPOTLESS! RESPECT!")
+					elif _graffiti_hp[_sponge_idx] == 0:
+						_set_feedback("Spot clean! Move sponge!", Color("#4ade80"))
+					else:
+						_set_feedback("Scrubbing... (%d/3)" % (3 - _graffiti_hp[_sponge_idx]), Color("#38bdf8"))
+				else:
+					_trigger_wrong("Move sponge to a painted spot!")
+
 		"moral_choice":
 			var opts: Array = _moral_scenario.get("options", [])
 			if opts.is_empty():
@@ -518,6 +655,15 @@ func _update_minigame(delta: float, p: String) -> void:
 						_set_feedback("Great timing! (%d/%d)" % [_step, _goal], Color("#4ade80"))
 				else:
 					_trigger_wrong("Tap when needle enters GREEN zone!")
+
+
+func _roll_scale_round() -> void:
+	_scale_target = _rng.randi_range(3, 8)
+	_scale_current = _rng.randi_range(1, 9)
+	if _scale_current == _scale_target:
+		_scale_current = (_scale_target - 2) if _scale_target >= 4 else (_scale_target + 2)
+	_scale_item_name = SCALE_PRODUCE[_rng.randi() % SCALE_PRODUCE.size()]
+	_scale_tilt = clampf(float(_scale_current - _scale_target) * 5.2, -24.0, 24.0)
 
 
 func _get_just_pressed_dir(p: String) -> String:
@@ -623,6 +769,14 @@ func _draw() -> void:
 			_draw_sweep_leaves(area, font)
 		"fire_douse":
 			_draw_fire_douse(area, font)
+		"wire_connect":
+			_draw_wire_connect(area, font)
+		"weigh_scale":
+			_draw_weigh_scale(area, font)
+		"pack_sedekah":
+			_draw_pack_sedekah(area, font)
+		"scrub_graffiti":
+			_draw_scrub_graffiti(area, font)
 		"moral_choice":
 			_draw_moral_choice(area, font)
 		_:
@@ -648,6 +802,14 @@ func _get_controls_hint() -> String:
 			return "Move Broom: [WASD]   |   Sweep Leaves: [E] or [F]" if p1 else "Move Broom: [Arrows]   |   Sweep Leaves: [Enter] or [/]"
 		"fire_douse":
 			return "Aim Bucket: [A/D]   |   Splash Water: [E] or [F]" if p1 else "Aim Bucket: [Left/Right]   |   Splash Water: [Enter] or [/]"
+		"wire_connect":
+			return "Select Right Port: [W/S]   |   Connect Wire: [E] or [F]" if p1 else "Select Right Port: [Up/Down]   |   Connect Wire: [Enter] or [/]"
+		"weigh_scale":
+			return "Adjust Weight: [A/D]   |   Confirm Balance: [E] or [F]" if p1 else "Adjust Weight: [Left/Right]   |   Confirm Balance: [Enter] or [/]"
+		"pack_sedekah":
+			return "Pack Next Item: Tap [W] Rice / [D] Dates / [S] Oil / [A] Tea" if p1 else "Pack Next Item: Tap [Up] Rice / [Rt] Dates / [Dn] Oil / [Lt] Tea"
+		"scrub_graffiti":
+			return "Move Sponge: [A/D]   |   Scrub Wall (3x): [E] or [F]" if p1 else "Move Sponge: [Left/Right]   |   Scrub Wall (3x): [Enter] or [/]"
 		"moral_choice":
 			return "Choose Response: [W/S]   |   Confirm Advice: [E] or [F]" if p1 else "Choose Response: [Up/Down]   |   Confirm Advice: [Enter] or [/]"
 		_:
@@ -881,3 +1043,171 @@ func _draw_moral_choice(area: Rect2, font: Font) -> void:
 		draw_string(font, r.position + Vector2(8.0, 16.0), prefix + "[" + str(opt.get("tag", "")) + "]", HORIZONTAL_ALIGNMENT_LEFT, r.size.x * 0.55, 10, col)
 		draw_string(font, r.position + Vector2(r.size.x * 0.45, 16.0), str(opt.get("effect", "")), HORIZONTAL_ALIGNMENT_RIGHT, r.size.x * 0.55 - 10.0, 10, Color("#fde047"))
 		draw_string(font, r.position + Vector2(18.0, 35.0), str(opt.get("label", "")), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 26.0, 12, Color("#f8fafc"))
+
+
+func _draw_wire_connect(area: Rect2, font: Font) -> void:
+	draw_string(font, area.position + Vector2(12.0, 16.0), "SURAU LAMP JUNCTION BOX", HORIZONTAL_ALIGNMENT_CENTER, area.size.x - 24.0, 10, Color("#94a3b8"))
+	var left_x := area.position.x + 54.0
+	var right_x := area.end.x - 54.0
+	var top_y := area.position.y + 42.0
+	var row_gap := 38.0
+
+	# Connected wires drawn behind terminal plugs
+	for i in 4:
+		if _wire_connected[i]:
+			var r_slot := _wire_right_order.find(i)
+			if r_slot >= 0:
+				var p_a := Vector2(left_x + 14.0, top_y + float(i) * row_gap)
+				var p_b := Vector2(right_x - 14.0, top_y + float(r_slot) * row_gap)
+				draw_line(p_a, p_b, WIRE_COLORS[i], 6.0)
+
+	# Live preview wire from active left terminal to cursor on right
+	if not _solved and _wire_left_idx < 4:
+		var active_col := WIRE_COLORS[_wire_left_idx]
+		var prev_a := Vector2(left_x + 14.0, top_y + float(_wire_left_idx) * row_gap)
+		var prev_b := Vector2(right_x - 14.0, top_y + float(_wire_cursor) * row_gap)
+		draw_line(prev_a, prev_b, Color(active_col.r, active_col.g, active_col.b, 0.55), 3.5)
+
+	# Left & Right colored terminal ports
+	var pulse := 1.0 + 0.14 * sin(_anim_time * 10.0)
+	for i in 4:
+		var ly := top_y + float(i) * row_gap
+		var l_col := WIRE_COLORS[i]
+		var is_cur_l := (i == _wire_left_idx) and not _solved
+		draw_rect(Rect2(area.position.x + 10.0, ly - 12.0, 44.0, 24.0), Color("#1e293b"), true)
+		draw_rect(Rect2(area.position.x + 10.0, ly - 12.0, 44.0, 24.0), Color("#fde047") if is_cur_l else l_col, false, 2.5 if is_cur_l else 1.5)
+		draw_circle(Vector2(left_x, ly), 10.0 * (pulse if is_cur_l else 1.0), l_col)
+		draw_string(font, Vector2(area.position.x + 12.0, ly + 4.0), WIRE_NAMES[i], HORIZONTAL_ALIGNMENT_CENTER, 34.0, 9, l_col.lightened(0.25))
+
+		var color_idx := _wire_right_order[i]
+		var r_col := WIRE_COLORS[color_idx]
+		var is_cur_r := (i == _wire_cursor) and not _solved
+		var ry := top_y + float(i) * row_gap
+		draw_rect(Rect2(area.end.x - 54.0, ry - 12.0, 44.0, 24.0), Color("#334155") if is_cur_r else Color("#1e293b"), true)
+		draw_rect(Rect2(area.end.x - 54.0, ry - 12.0, 44.0, 24.0), Color("#fde047") if is_cur_r else r_col, false, 2.5 if is_cur_r else 1.5)
+		draw_circle(Vector2(right_x, ry), 10.0 * (pulse if is_cur_r else 1.0), r_col)
+		draw_string(font, Vector2(area.end.x - 46.0, ry + 4.0), WIRE_NAMES[color_idx], HORIZONTAL_ALIGNMENT_CENTER, 34.0, 9, r_col.lightened(0.25))
+		if is_cur_r:
+			draw_string(font, Vector2(right_x - 28.0, ry + 4.0), "<", HORIZONTAL_ALIGNMENT_CENTER, 12.0, 12, Color("#fde047"))
+
+
+func _draw_weigh_scale(area: Rect2, font: Font) -> void:
+	var balanced := (_scale_current == _scale_target)
+	draw_string(font, area.position + Vector2(10.0, 18.0), "ORDER %d/%d: %s (%d kg)" % [mini(_step + 1, _goal), _goal, _scale_item_name.to_upper(), _scale_target], HORIZONTAL_ALIGNMENT_CENTER, area.size.x - 20.0, 12, Color("#fde047"))
+
+	var pivot := Vector2(area.position.x + area.size.x * 0.5, area.position.y + 92.0)
+	# Base & upright fulcrum
+	draw_rect(Rect2(pivot.x - 52.0, area.end.y - 24.0, 104.0, 12.0), Color("#475569"), true)
+	draw_rect(Rect2(pivot.x - 6.0, pivot.y, 12.0, area.end.y - 24.0 - pivot.y), Color("#64748b"), true)
+
+	# Tilting beam
+	var tilt_rad := deg_to_rad(_scale_tilt)
+	var half_len := 102.0
+	var left_tip := pivot + Vector2(-half_len, 0.0).rotated(tilt_rad)
+	var right_tip := pivot + Vector2(half_len, 0.0).rotated(tilt_rad)
+	var beam_col := Color("#4ade80") if (balanced or _solved) else Color("#cbd5e1")
+	draw_line(left_tip, right_tip, beam_col, 7.0)
+	draw_circle(pivot, 10.0, Color("#facc15"))
+
+	# Left hanging pan (produce target weight)
+	var l_pan := left_tip + Vector2(0.0, 38.0)
+	draw_line(left_tip, l_pan + Vector2(-24.0, 0.0), Color("#94a3b8"), 2.0)
+	draw_line(left_tip, l_pan + Vector2(24.0, 0.0), Color("#94a3b8"), 2.0)
+	draw_rect(Rect2(l_pan.x - 32.0, l_pan.y - 24.0, 64.0, 24.0), Color("#0284c7"), true)
+	draw_rect(Rect2(l_pan.x - 32.0, l_pan.y - 24.0, 64.0, 24.0), Color("#bae6fd"), false, 2.0)
+	draw_string(font, l_pan + Vector2(-32.0, -8.0), "%d kg" % _scale_target, HORIZONTAL_ALIGNMENT_CENTER, 64.0, 13, Color.WHITE)
+	draw_rect(Rect2(l_pan.x - 38.0, l_pan.y, 76.0, 8.0), Color("#94a3b8"), true)
+	draw_string(font, l_pan + Vector2(-42.0, 22.0), _scale_item_name, HORIZONTAL_ALIGNMENT_CENTER, 84.0, 10, Color("#cbd5e1"))
+
+	# Right hanging pan (player-adjusted brass weight)
+	var r_pan := right_tip + Vector2(0.0, 38.0)
+	draw_line(right_tip, r_pan + Vector2(-24.0, 0.0), Color("#94a3b8"), 2.0)
+	draw_line(right_tip, r_pan + Vector2(24.0, 0.0), Color("#94a3b8"), 2.0)
+	var w_bg := Color("#16a34a") if (balanced or _solved) else Color("#b45309")
+	draw_rect(Rect2(r_pan.x - 32.0, r_pan.y - 26.0, 64.0, 26.0), w_bg, true)
+	draw_rect(Rect2(r_pan.x - 32.0, r_pan.y - 26.0, 64.0, 26.0), Color("#fde047"), false, 2.0)
+	draw_string(font, r_pan + Vector2(-32.0, -8.0), "%d kg" % _scale_current, HORIZONTAL_ALIGNMENT_CENTER, 64.0, 13, Color.WHITE)
+	draw_rect(Rect2(r_pan.x - 38.0, r_pan.y, 76.0, 8.0), Color("#94a3b8"), true)
+	draw_string(font, r_pan + Vector2(-42.0, 22.0), "YOUR WEIGHT", HORIZONTAL_ALIGNMENT_CENTER, 84.0, 10, Color("#fde047"))
+
+	if balanced or _solved:
+		draw_string(font, Vector2(area.position.x + 12.0, area.end.y - 34.0), "BALANCED!", HORIZONTAL_ALIGNMENT_CENTER, area.size.x - 24.0, 11, Color("#4ade80"))
+
+
+func _draw_pack_sedekah(area: Rect2, font: Font) -> void:
+	# Top 4-step packing checklist
+	var step_w := (area.size.x - 32.0) / 4.0
+	for i in 4:
+		var item_idx := _sedekah_order[i] if i < _sedekah_order.size() else i
+		var item_d: Dictionary = SEDEKAH_ITEMS[item_idx]
+		var packed := i < _step
+		var is_cur := (i == _step) and not _solved
+		var chip := Rect2(area.position.x + 16.0 + float(i) * step_w + 3.0, area.position.y + 8.0, step_w - 6.0, 22.0)
+		draw_rect(chip, Color("#166534") if packed else (Color("#854d0e") if is_cur else Color("#1e293b")), true)
+		draw_rect(chip, Color("#4ade80") if packed else (Color("#fde047") if is_cur else Color("#475569")), false, 2.0 if is_cur else 1.0)
+		draw_string(font, chip.position + Vector2(2.0, 15.0), "%d.%s" % [i + 1, str(item_d["name"])], HORIZONTAL_ALIGNMENT_CENTER, chip.size.x - 4.0, 10, Color.WHITE)
+
+	# Central charity box showing packed item blocks
+	var box_center := Vector2(area.position.x + area.size.x * 0.5, area.position.y + 108.0)
+	var box_rect := Rect2(box_center - Vector2(46.0, 30.0), Vector2(92.0, 60.0))
+	draw_rect(box_rect, Color("#92400e"), true)
+	draw_rect(box_rect, Color("#facc15"), false, 2.5)
+	draw_string(font, box_rect.position + Vector2(0.0, 14.0), "SEDEKAH", HORIZONTAL_ALIGNMENT_CENTER, box_rect.size.x, 9, Color("#fef08a"))
+	for p_i in _sedekah_packed.size():
+		var p_item: Dictionary = SEDEKAH_ITEMS[_sedekah_packed[p_i]]
+		var bx := box_rect.position.x + 12.0 + float(p_i % 2) * 38.0
+		var by := box_rect.position.y + 22.0 + float(int(p_i / 2)) * 18.0
+		draw_rect(Rect2(bx, by, 30.0, 13.0), p_item["col"], true)
+
+	# 4 compass item buttons around the box
+	var use_p1_k := (player_id == 1) or _is_online_client_p2()
+	var offsets := [Vector2(0.0, -52.0), Vector2(106.0, 0.0), Vector2(0.0, 52.0), Vector2(-106.0, 0.0)]
+	var keys_lbl := ["W", "D", "S", "A"] if use_p1_k else ["UP", "RT", "DN", "LT"]
+	var next_item_idx := _sedekah_order[_step] if (not _solved and _step < _sedekah_order.size()) else -1
+	var pulse := 0.5 + 0.5 * sin(_anim_time * 10.0)
+	for i in 4:
+		var it: Dictionary = SEDEKAH_ITEMS[i]
+		var is_next := (i == next_item_idx)
+		var already := _sedekah_packed.has(i)
+		var btn_c: Vector2 = box_center + offsets[i]
+		var btn_r := Rect2(btn_c - Vector2(44.0, 16.0), Vector2(88.0, 32.0))
+		var bg := Color("#14532d") if already else (Color("#1e293b").lerp(Color("#0f766e"), pulse) if is_next else Color("#0f172a"))
+		draw_rect(btn_r, bg, true)
+		var col_b: Color = Color("#4ade80") if already else (Color("#fde047") if is_next else it["col"])
+		draw_rect(btn_r, col_b, false, 2.5 if is_next else 1.5)
+		draw_string(font, btn_r.position + Vector2(2.0, 20.0), "[%s] %s" % [keys_lbl[i], str(it["name"])], HORIZONTAL_ALIGNMENT_CENTER, btn_r.size.x - 4.0, 10, Color("#4ade80") if already else Color.WHITE)
+
+
+func _draw_scrub_graffiti(area: Rect2, font: Font) -> void:
+	# Cream village plaster wall
+	var wall_rect := Rect2(area.position.x + 18.0, area.position.y + 18.0, area.size.x - 36.0, 108.0)
+	draw_rect(wall_rect, Color("#e7e0cf"), true)
+	draw_rect(wall_rect, Color("#a89f8c"), false, 2.5)
+	draw_string(font, wall_rect.position + Vector2(8.0, 16.0), "KAMPUNG WALL — SCRUB EACH SPOT 3x", HORIZONTAL_ALIGNMENT_CENTER, wall_rect.size.x - 16.0, 10, Color("#475569"))
+
+	var slot_w := wall_rect.size.x / 3.0
+	var blotch_cols := [Color("#ec4899"), Color("#7c3aed"), Color("#ef4444")]
+	for i in 3:
+		var cx := wall_rect.position.x + slot_w * (float(i) + 0.5)
+		var cy := wall_rect.position.y + 62.0
+		var hp: int = _graffiti_hp[i]
+		if hp > 0:
+			var sc := 0.45 + float(hp) * 0.22
+			draw_circle(Vector2(cx - 12.0 * sc, cy + 4.0), 18.0 * sc, blotch_cols[i])
+			draw_circle(Vector2(cx + 12.0 * sc, cy - 6.0), 16.0 * sc, Color("#0f172a"))
+			draw_circle(Vector2(cx + 2.0, cy + 10.0 * sc), 12.0 * sc, Color("#f59e0b"))
+			draw_string(font, Vector2(cx - 32.0, wall_rect.end.y - 6.0), "%d left" % hp, HORIZONTAL_ALIGNMENT_CENTER, 64.0, 10, Color("#7f1d1d"))
+		else:
+			draw_string(font, Vector2(cx - 34.0, cy + 4.0), "CLEAN!", HORIZONTAL_ALIGNMENT_CENTER, 68.0, 13, Color("#15803d"))
+
+		if _foam_timer > 0.0 and _foam_idx == i:
+			draw_circle(Vector2(cx - 14.0, cy - 6.0), 13.0, Color(0.92, 0.98, 1.0, 0.85))
+			draw_circle(Vector2(cx + 10.0, cy + 4.0), 15.0, Color(0.75, 0.95, 1.0, 0.82))
+			draw_circle(Vector2(cx + 2.0, cy - 12.0), 10.0, Color(1.0, 1.0, 1.0, 0.9))
+
+	# Movable yellow sponge bar underneath
+	var sx := wall_rect.position.x + slot_w * (float(_sponge_idx) + 0.5)
+	var sy := area.end.y - 30.0
+	draw_rect(Rect2(sx - 30.0, sy - 13.0, 60.0, 26.0), Color("#facc15"), true)
+	draw_rect(Rect2(sx - 30.0, sy - 13.0, 60.0, 26.0), Color("#38bdf8"), false, 2.5)
+	draw_string(font, Vector2(sx - 30.0, sy + 5.0), "SPONGE", HORIZONTAL_ALIGNMENT_CENTER, 60.0, 10, Color("#1e293b"))
