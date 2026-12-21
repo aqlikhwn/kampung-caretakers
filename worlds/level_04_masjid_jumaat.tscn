@@ -1,11 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dpvguog5t5u88"]
 
-[ext_resource type="Script" path="res://worlds/base_world.gd" id="1_vdkcj"]
-[ext_resource type="Shader" path="res://worlds/shaders/ground.gdshader" id="2_lghu4"]
-[ext_resource type="Script" path="res://worlds/foliage_patch.gd" id="3_pwmj3"]
+[ext_resource type="Script" uid="uid://y7ipkhu6lljn" path="res://worlds/base_world.gd" id="1_vdkcj"]
+[ext_resource type="Shader" uid="uid://cyu610ox6p7y0" path="res://worlds/shaders/ground.gdshader" id="2_lghu4"]
+[ext_resource type="Script" uid="uid://ddqslbtru4skb" path="res://worlds/foliage_patch.gd" id="3_pwmj3"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="4_vadgt"]
-[ext_resource type="Script" path="res://player/player.gd" id="5_rbqu3"]
-[ext_resource type="Script" path="res://tasks/task_spawner.gd" id="6_3jdy2"]
+[ext_resource type="Script" uid="uid://lv26ubujk7jk" path="res://tasks/task_spawner.gd" id="6_3jdy2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_daxvt"]
 sky_top_color = Color(0.10980392, 0.49411765, 0.8392157, 1)
@@ -975,42 +974,6 @@ top_radius = 1.692
 bottom_radius = 1.764
 height = 0.58
 radial_segments = 18
-
-[sub_resource type="SphereMesh" id="SphereMesh_ea62f"]
-radius = 1.8
-height = 3.6
-radial_segments = 18
-rings = 10
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_bkoj4"]
-top_radius = 0.06
-bottom_radius = 0.16
-height = 1.35
-radial_segments = 18
-
-[sub_resource type="SphereMesh" id="SphereMesh_ew6n6"]
-radius = 0.22
-height = 0.44
-radial_segments = 18
-rings = 10
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_jickn"]
-top_radius = 0.44
-bottom_radius = 0.56
-height = 6.25
-radial_segments = 18
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_51fqr"]
-top_radius = 0.68
-bottom_radius = 0.62
-height = 0.24
-radial_segments = 18
-
-[sub_resource type="SphereMesh" id="SphereMesh_vg233"]
-radius = 0.54
-height = 1.08
-radial_segments = 18
-rings = 10
 
 [sub_resource type="BoxMesh" id="BoxMesh_j1pb7"]
 size = Vector3(7.76, 0.34, 5.1600003)
@@ -3455,36 +3418,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.88, 0)
 material_override = SubResource("StandardMaterial3D_dt8op")
 mesh = SubResource("CylinderMesh_eax2v")
 
-[node name="MainDome" type="MeshInstance3D" parent="Buildings/TempatWudhu/Architecture" unique_id=2147433587]
-transform = Transform3D(1, 0, 0, 0, 0.88, 0, 0, 0, 1, 0, 4.1600003, 0)
-material_override = SubResource("StandardMaterial3D_7gpr3")
-mesh = SubResource("SphereMesh_ea62f")
-
-[node name="GoldenSpire" type="MeshInstance3D" parent="Buildings/TempatWudhu/Architecture" unique_id=1676536374]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1340003, 0)
-material_override = SubResource("StandardMaterial3D_ukug4")
-mesh = SubResource("CylinderMesh_bkoj4")
-
-[node name="SpireOrb" type="MeshInstance3D" parent="Buildings/TempatWudhu/Architecture" unique_id=1784908172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.804, 0)
-material_override = SubResource("StandardMaterial3D_jvmjd")
-mesh = SubResource("SphereMesh_ew6n6")
-
-[node name="Minaret_1" type="MeshInstance3D" parent="Buildings/TempatWudhu/Architecture" unique_id=1143285416]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5800002, 3.125, -1.4799999)
-material_override = SubResource("StandardMaterial3D_vr4v2")
-mesh = SubResource("CylinderMesh_jickn")
-
-[node name="MinaretBalcony_1" type="MeshInstance3D" parent="Buildings/TempatWudhu/Architecture" unique_id=1520560924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5800002, 5.53, -1.4799999)
-material_override = SubResource("StandardMaterial3D_li36s")
-mesh = SubResource("CylinderMesh_51fqr")
-
-[node name="MinaretDome_1" type="MeshInstance3D" parent="Buildings/TempatWudhu/Architecture" unique_id=1477632040]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5800002, 6.53, -1.4799999)
-material_override = SubResource("StandardMaterial3D_b577o")
-mesh = SubResource("SphereMesh_vg233")
-
 [node name="Signboard" type="Label3D" parent="Buildings/TempatWudhu" unique_id=2039446528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.35, 0)
 pixel_size = 0.014
@@ -5157,14 +5090,12 @@ mesh = SubResource("CylinderMesh_7biuv")
 
 [node name="Players" type="Node3D" parent="." unique_id=1876664731]
 
-[node name="Player1" type="CharacterBody3D" parent="Players" unique_id=1226383632 instance=ExtResource("4_vadgt")]
+[node name="Player1" parent="Players" unique_id=1226383632 instance=ExtResource("4_vadgt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, 3.8)
-script = ExtResource("5_rbqu3")
 current_outfit = "friday_masjid"
 
-[node name="Player2" type="CharacterBody3D" parent="Players" unique_id=1881364757 instance=ExtResource("4_vadgt")]
+[node name="Player2" parent="Players" unique_id=1881364757 instance=ExtResource("4_vadgt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0, 3.8)
-script = ExtResource("5_rbqu3")
 player_id = 2
 current_outfit = "friday_masjid"
 

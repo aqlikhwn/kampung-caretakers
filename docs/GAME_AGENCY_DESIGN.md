@@ -19,7 +19,7 @@ Players actively choose **how** to divide work, manage risk vs. reward, and exec
 
 ## 2. Spatial Agency *(How Players Navigate & Control Perspective)*
 
-Every one of the **10 kampung maps** (`45 × 31 m`) offers meaningful routing and perspective choices:
+Every one of the **10 kampung maps** (`63 × 43.4 m`) offers meaningful routing and perspective choices:
 
 - **Landmarks & Physical Barriers:** Rivers and cross-canals (Levels 2, 7, 8, 10) force players to choose between walking around bridges or passing/tossing parcels directly across water banks. Paddy bunds (Level 3) and market aisles (Levels 5 & 9) reward lane splitting.
 - **3 Switchable Camera Angles (`[V]`):** Players independently toggle between **TPP Cam** (immersive over-the-shoulder view), **High Cam** (elevated awareness), and **Top Cam** (tactical map view).

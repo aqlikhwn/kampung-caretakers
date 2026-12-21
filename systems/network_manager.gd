@@ -3,6 +3,10 @@ extends Node
 enum NetMode { OFFLINE, HOST, CLIENT }
 
 const DEFAULT_PORT := 7777
+const CODE_ALPHABET := "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+const XOR_LAN_192 := 0x5A3C9
+const XOR_LAN_10 := 0x6C5A3
+const XOR_ANY_IP := 0x3A5C96E2B
 
 signal connection_state_changed(status_text: String, status_kind: String)
 signal lobby_updated(p1_name: String, p2_name: String, level_num: int, partner_connected: bool)
@@ -24,6 +28,8 @@ var remote_peer_id: int = 0
 var is_connected_to_partner: bool = false
 var selected_online_level: int = 1
 var local_input_blocked: bool = false
+var active_room_code: String = ""
+var selected_host_ip: String = ""
 
 var _remote_p2_state: Dictionary = {
 	"up": 0.0,
@@ -119,19 +125,213 @@ func get_local_ipv4() -> String:
 	return fallback
 
 
+func get_host_network_choices() -> Array[Dictionary]:
+	var choices: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for addr in IP.get_local_addresses():
+		var s := str(addr).strip_edges()
+		if s.contains(":") or s.begins_with("127.") or s.is_empty() or seen.has(s):
+			continue
+		var parts := s.split(".")
+		if parts.size() != 4:
+			continue
+		var a := int(parts[0])
+		var b := int(parts[1])
+		var kind := ""
+		var prio := 3
+		if a == 100 and b >= 64 and b <= 127:
+			kind = "Tailscale / VPN"
+			prio = 1
+		elif a == 192 and b == 168:
+			kind = "Wi-Fi / LAN"
+			prio = 0
+		elif a == 10:
+			kind = "LAN / Hotspot"
+			prio = 1
+		elif a == 172 and b >= 16 and b <= 31:
+			kind = "Private / VPN"
+			prio = 2
+		else:
+			continue
+		seen[s] = true
+		choices.append({
+			"label": "%s (%s)" % [kind, encode_room_code(s)],
+			"ip": s,
+			"code": encode_room_code(s),
+			"prio": prio,
+		})
+	choices.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(x["prio"]) < int(y["prio"]))
+	choices.append({
+		"label": "Same PC Test (LOCAL)",
+		"ip": "127.0.0.1",
+		"code": "LOCAL",
+		"prio": 9,
+	})
+	return choices
+
+
+func encode_room_code(ip_str: String) -> String:
+	var s := ip_str.strip_edges()
+	if s.is_empty() or s == "127.0.0.1":
+		return "LOCAL"
+	var parts := s.split(".")
+	if parts.size() != 4:
+		return "LOCAL"
+	var a := int(parts[0])
+	var b := int(parts[1])
+	var c := int(parts[2])
+	var d := int(parts[3])
+	if a < 0 or a > 255 or b < 0 or b > 255 or c < 0 or c > 255 or d < 0 or d > 255:
+		return "LOCAL"
+	if a == 192 and b == 168:
+		var chk := (c * 7 + d * 13 + 5) & 0x0F
+		var payload := ((c << 12) | (d << 4) | chk) ^ XOR_LAN_192
+		return "L-" + _encode_base32(payload, 4)
+	if a == 10 and b == 0:
+		var chk_a := (c * 7 + d * 13 + 5) & 0x0F
+		var payload_a := ((c << 12) | (d << 4) | chk_a) ^ XOR_LAN_10
+		return "A-" + _encode_base32(payload_a, 4)
+	var chk_x := (a * 3 + b * 5 + c * 7 + d * 11 + 3) & 0x07
+	var payload_x := ((a << 27) | (b << 19) | (c << 11) | (d << 3) | chk_x) ^ XOR_ANY_IP
+	var body_x := _encode_base32(payload_x, 7)
+	return "X-" + body_x.substr(0, 4) + "-" + body_x.substr(4, 3)
+
+
+func decode_room_code(raw_input: String) -> Dictionary:
+	var raw := raw_input.strip_edges()
+	if raw.is_empty():
+		return {"ok": false, "error": "Please enter a Room Code (e.g. L-B94K or LOCAL)."}
+
+	# Transparent fallback for raw IPv4 or IP:port input
+	if raw.contains("."):
+		var ip_part := raw
+		var port_val := DEFAULT_PORT
+		if raw.contains(":"):
+			var sp := raw.split(":")
+			ip_part = sp[0].strip_edges()
+			var p_try := int(sp[1].strip_edges())
+			if p_try >= 1024 and p_try <= 65535:
+				port_val = p_try
+		if _is_valid_ipv4(ip_part):
+			return {"ok": true, "ip": ip_part, "port": port_val, "code": encode_room_code(ip_part)}
+
+	var clean := raw.to_upper().replace("-", "").replace(" ", "")
+	if clean == "LOCAL":
+		return {"ok": true, "ip": "127.0.0.1", "port": DEFAULT_PORT, "code": "LOCAL"}
+
+	if clean.begins_with("L") and clean.length() == 5:
+		var payload_l := _decode_base32(clean.substr(1, 4))
+		if payload_l >= 0:
+			var val_l := payload_l ^ XOR_LAN_192
+			var c_l := (val_l >> 12) & 0xFF
+			var d_l := (val_l >> 4) & 0xFF
+			var chk_l := val_l & 0x0F
+			if chk_l == ((c_l * 7 + d_l * 13 + 5) & 0x0F):
+				var ip_l := "192.168.%d.%d" % [c_l, d_l]
+				return {"ok": true, "ip": ip_l, "port": DEFAULT_PORT, "code": "L-" + clean.substr(1, 4)}
+
+	if clean.begins_with("A") and clean.length() == 5:
+		var payload_a := _decode_base32(clean.substr(1, 4))
+		if payload_a >= 0:
+			var val_a := payload_a ^ XOR_LAN_10
+			var c_a := (val_a >> 12) & 0xFF
+			var d_a := (val_a >> 4) & 0xFF
+			var chk_a := val_a & 0x0F
+			if chk_a == ((c_a * 7 + d_a * 13 + 5) & 0x0F):
+				var ip_a := "10.0.%d.%d" % [c_a, d_a]
+				return {"ok": true, "ip": ip_a, "port": DEFAULT_PORT, "code": "A-" + clean.substr(1, 4)}
+
+	if clean.begins_with("X") and clean.length() == 8:
+		var payload_x := _decode_base32(clean.substr(1, 7))
+		if payload_x >= 0:
+			var val_x := payload_x ^ XOR_ANY_IP
+			var a_x := (val_x >> 27) & 0xFF
+			var b_x := (val_x >> 19) & 0xFF
+			var c_x := (val_x >> 11) & 0xFF
+			var d_x := (val_x >> 3) & 0xFF
+			var chk_x := val_x & 0x07
+			if chk_x == ((a_x * 3 + b_x * 5 + c_x * 7 + d_x * 11 + 3) & 0x07):
+				var ip_x := "%d.%d.%d.%d" % [a_x, b_x, c_x, d_x]
+				var fmt_x := "X-%s-%s" % [clean.substr(1, 4), clean.substr(5, 3)]
+				return {"ok": true, "ip": ip_x, "port": DEFAULT_PORT, "code": fmt_x}
+
+	return {"ok": false, "error": "Invalid Room Code — please double-check with Host."}
+
+
+func _encode_base32(val: int, num_chars: int) -> String:
+	var out := ""
+	for i in range(num_chars - 1, -1, -1):
+		var idx := (val >> (i * 5)) & 0x1F
+		out += CODE_ALPHABET.substr(idx, 1)
+	return out
+
+
+func _decode_base32(text_val: String) -> int:
+	var out := 0
+	for i in text_val.length():
+		var ch := text_val.substr(i, 1)
+		if ch == "O":
+			ch = "0"
+		elif ch == "I" or ch == "L":
+			ch = "1"
+		var idx := CODE_ALPHABET.find(ch)
+		if idx < 0:
+			return -1
+		out = (out << 5) | idx
+	return out
+
+
+func _is_valid_ipv4(ip_str: String) -> bool:
+	var parts := ip_str.split(".")
+	if parts.size() != 4:
+		return false
+	for p in parts:
+		if p.is_empty() or not p.is_valid_int():
+			return false
+		var n := int(p)
+		if n < 0 or n > 255:
+			return false
+	return true
+
+
+func host_room(host_ip: String = "", port: int = DEFAULT_PORT) -> Error:
+	selected_host_ip = get_local_ipv4() if host_ip.strip_edges().is_empty() else host_ip.strip_edges()
+	var err := host_game(port)
+	if err == OK:
+		active_room_code = encode_room_code(selected_host_ip)
+		connection_state_changed.emit("Room %s is open! Share this Room Code with Player 2..." % active_room_code, "waiting")
+	return err
+
+
+func join_by_room_code(code_input: String) -> Error:
+	var decoded := decode_room_code(code_input)
+	if not bool(decoded.get("ok", false)):
+		connection_state_changed.emit(str(decoded.get("error", "Invalid Room Code.")), "error")
+		return ERR_INVALID_PARAMETER
+	var code_lbl := str(decoded.get("code", code_input.strip_edges().to_upper()))
+	var err := join_game(str(decoded["ip"]), int(decoded.get("port", DEFAULT_PORT)))
+	if err == OK:
+		active_room_code = code_lbl
+		connection_state_changed.emit("Joining Room %s..." % code_lbl, "waiting")
+	return err
+
+
 func host_game(port: int = DEFAULT_PORT) -> Error:
 	disconnect_game(false)
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_server(port, 1)
 	if err != OK:
-		connection_state_changed.emit("Failed to host on port %d (code %d)." % [port, err], "error")
+		connection_state_changed.emit("Failed to host room (UDP port %d busy, code %d)." % [port, err], "error")
 		return err
 	multiplayer.multiplayer_peer = peer
 	mode = NetMode.HOST
 	is_connected_to_partner = false
 	remote_peer_id = 0
+	if selected_host_ip.is_empty():
+		selected_host_ip = get_local_ipv4()
+	active_room_code = encode_room_code(selected_host_ip)
 	_reset_remote_input_buffers()
-	connection_state_changed.emit("Hosting on %s:%d — Waiting for Player 2..." % [get_local_ipv4(), port], "waiting")
+	connection_state_changed.emit("Room %s is open! Waiting for Player 2..." % active_room_code, "waiting")
 	lobby_updated.emit(GameManager.player1_name, "Waiting...", selected_online_level, false)
 	return OK
 
@@ -163,9 +363,10 @@ func disconnect_game(emit_idle: bool = true) -> void:
 	remote_peer_id = 0
 	is_connected_to_partner = false
 	local_input_blocked = false
+	active_room_code = ""
 	_reset_remote_input_buffers()
 	if emit_idle:
-		connection_state_changed.emit("Offline — Host a room or join with your partner's IP.", "idle")
+		connection_state_changed.emit("Offline — Create a room to get a Room Code, or join with your partner's code.", "idle")
 		lobby_updated.emit(GameManager.player1_name, GameManager.player2_name, selected_online_level, false)
 
 
@@ -199,7 +400,7 @@ func _on_connected_to_server() -> void:
 
 func _on_connection_failed() -> void:
 	disconnect_game(false)
-	connection_state_changed.emit("Connection failed! Check Host IP, Port (UDP), and Firewall.", "error")
+	connection_state_changed.emit("Could not join room! Check the Room Code, Wi-Fi/Tailscale, and Firewall.", "error")
 
 
 func _on_server_disconnected() -> void:

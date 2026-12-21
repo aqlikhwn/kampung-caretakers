@@ -2,7 +2,7 @@
 class_name FoliagePatch
 extends Node3D
 
-const WORLD_BOUNDS := Vector2(45.0, 31.0)
+const WORLD_BOUNDS := Vector2(63.0, 43.4)
 const FOLIAGE_SHADER_PATH := "res://worlds/shaders/foliage_sway.gdshader"
 
 @export_enum("grass", "flowers", "rice") var foliage_kind: String = "grass":
@@ -72,8 +72,9 @@ func _rebuild() -> void:
 			shader_mat = _make_foliage_mat(0.08, 2.0, 0.62, 1.25)
 
 		"flowers":
-			var cfg := LevelData.get_level(level_number)
-			var pts := _sample_open_points(cfg, rng, patch_count, 0.80)
+			var cfg := LevelData.get_raw_level(level_number) if Engine.is_editor_hint() else LevelData.get_level(level_number)
+			var cnt_f := patch_count if Engine.is_editor_hint() else int(round(float(patch_count) * 1.65))
+			var pts := _sample_open_points(cfg, rng, cnt_f, 0.80)
 			var f_pal := [Color("#f43f5e"), Color("#facc15"), Color("#ec4899"), Color("#fff7ed"), Color("#fb923c"), Color("#c084fc")]
 			for i in pts.size():
 				var sc: float = rng.randf_range(0.95, 1.38)
@@ -84,8 +85,9 @@ func _rebuild() -> void:
 			shader_mat = _make_foliage_mat(0.055, 2.2, 0.38, 1.22)
 
 		_:
-			var cfg := LevelData.get_level(level_number)
-			var pts := _sample_open_points(cfg, rng, patch_count, 0.55)
+			var cfg := LevelData.get_raw_level(level_number) if Engine.is_editor_hint() else LevelData.get_level(level_number)
+			var cnt_g := patch_count if Engine.is_editor_hint() else int(round(float(patch_count) * 1.65))
+			var pts := _sample_open_points(cfg, rng, cnt_g, 0.55)
 			var g_pal := [Color("#2d7a36"), Color("#3e9940"), Color("#256b32"), Color("#65b844")]
 			for i in pts.size():
 				var sc: float = rng.randf_range(0.85, 1.35)
@@ -117,8 +119,9 @@ func _rebuild() -> void:
 
 func _sample_open_points(cfg: Dictionary, rng: RandomNumberGenerator, target: int, pad: float) -> Array[Vector3]:
 	var pts: Array[Vector3] = []
-	var half_x: float = WORLD_BOUNDS.x * 0.5 - 1.2
-	var half_z: float = WORLD_BOUNDS.y * 0.5 - 1.2
+	var bounds: Vector2 = LevelData.BASE_WORLD_BOUNDS if Engine.is_editor_hint() else LevelData.WORLD_BOUNDS
+	var half_x: float = bounds.x * 0.5 - 1.2
+	var half_z: float = bounds.y * 0.5 - 1.2
 	var max_attempts: int = target * 3
 	for _a in max_attempts:
 		if pts.size() >= target:
@@ -151,7 +154,8 @@ func _is_open_grass_point(p: Vector3, cfg: Dictionary, pad: float) -> bool:
 			return false
 	if cfg.get("has_fountain", false):
 		var fo: Vector3 = cfg.get("fountain_pos", Vector3.ZERO)
-		if Vector2(p.x - fo.x, p.z - fo.z).length() < 6.0:
+		var f_rad: float = 6.0 if Engine.is_editor_hint() else (6.0 * LevelData.MAP_SCALE)
+		if Vector2(p.x - fo.x, p.z - fo.z).length() < f_rad:
 			return false
 	for sp in cfg.get("spots", []):
 		var spos: Vector3 = sp["pos"]

@@ -56,7 +56,7 @@
 | Pillar | How It Works in Kampung Caretakers |
 |---|---|
 | **Mechanical** | 10 distinct task mechanics, voluntary `1.5×` 2P bonuses, combo multipliers (`×1.2` / `×1.5` / `×2.0`), 10 mini-games & urgency risk-reward. |
-| **Spatial** | 10 unique kampung layouts (`45 × 31 m`) with rivers, bridges, paddies, beaches & canals, 3 cameras (`[V]`: TPP / High / Top), minimap & `[M]` full map. |
+| **Spatial** | 10 unique kampung layouts (`63 × 43.4 m`) with rivers, bridges, paddies, beaches & canals, 3 cameras (`[V]`: TPP / High / Top), minimap & `[M]` full map. |
 | **Narrative** | 10 chapter story briefings, branching **Moral Advice Choices** (*Hikmah*, *Lead by Example*, *Firm Reminder*), and **7 dynamic shift-end epilogues**. |
 | **Expressive** | Custom P1/P2 names on 3D tags & epilogues, 10 automatic situational kampung outfits, and 5 live waving emotes with villager replies. |
 
@@ -113,13 +113,13 @@
 
 ## Online Split-Screen Co-op (ENet)
 
-Built natively with Godot 4.8's **`ENetMultiplayerPeer`** over **UDP Port `7777`** — **both Host and Client keep the 2-Player Split-Screen view** (`Left = P1`, `Right = P2`).
+Built natively with Godot 4.8's **`ENetMultiplayerPeer`** over **UDP Port `7777`** using a clean **Room Code** (`LOCAL`, `L-XXXX`, `A-XXXX`, `X-XXXX-XXX`, **zero external server required**) — **both Host and Client keep the 2-Player Split-Screen view** (`Left = P1`, `Right = P2`).
 
 ![Online Split-Screen Co-op Architecture](docs/images/online_coop_architecture.svg)
 
 1. From the Main Menu, click **`ONLINE CO-OP  (2P)`**.
-2. **Host (P1):** Keep port **`7777`**, click **`Create Online Room`**, share your LAN IP (**`Copy IP`**), pick a level (1–10), and click **`▶  START ONLINE SHIFT`**.
-3. **Client (P2):** Enter Host's IP (`127.0.0.1` for 1-PC 2-instance testing, LAN IP on same Wi-Fi, or **Tailscale / ZeroTier** IP over the internet) and click **`Join Online Room`**.
+2. **Host (P1):** Pick your **Network** (`Wi-Fi / LAN`, `Tailscale / VPN`, or `Same PC Test`), click **`Create Online Room`**, click **`Copy Code`**, pick a level (1–10), and click **`▶  START ONLINE SHIFT`**.
+3. **Client (P2):** Enter the Host's **Room Code** (`LOCAL` for 1-PC 2-instance testing, `L-XXXX` on same Wi-Fi, or `X-XXXX-XXX` over **Tailscale / ZeroTier**) and click **`Join With Room Code`**.
 
 > Full setup, 1-PC dual-instance testing & Firewall troubleshooting: **[docs/ONLINE_COOP_GUIDE.md](docs/ONLINE_COOP_GUIDE.md)**
 
@@ -172,7 +172,7 @@ kampung-caretakers/
 |---|---|
 | **[docs/KAMPUNG_MAP_REFERENCE.md](docs/KAMPUNG_MAP_REFERENCE.md)** | Complete guide to all 10 Kampung maps, lighting moods, outfits, cameras & story briefings |
 | **[docs/TASK_LIST_REFERENCE.md](docs/TASK_LIST_REFERENCE.md)** | All 31 *Amar Ma'ruf* & *Nahi Mungkar* tasks, 10 mini-games & scoring |
-| **[docs/ONLINE_COOP_GUIDE.md](docs/ONLINE_COOP_GUIDE.md)** | Online Split-Screen Co-op setup (`127.0.0.1`, LAN, Tailscale/ZeroTier & Firewall fixes) |
+| **[docs/ONLINE_COOP_GUIDE.md](docs/ONLINE_COOP_GUIDE.md)** | Room Code Online Split-Screen Co-op (`LOCAL`, `L-XXXX`, Tailscale & Firewall fixes) |
 | **[docs/GAME_AGENCY_DESIGN.md](docs/GAME_AGENCY_DESIGN.md)** | 4 Pillars of Game Agency, 7 dynamic epilogues & code traceability matrix |
 | **[docs/screenshots/README.md](docs/screenshots/README.md)** | Quick guide to capture & enable the 4 live Godot 4.8 gameplay screenshots |
 | **[assets/README_ASSETS.md](assets/README_ASSETS.md)** | Complete directory of all 34+ standalone Godot 3D scenes & materials |

@@ -8,8 +8,8 @@ var player_2: CaretakerPlayer
 
 var _pulse_time: float = 0.0
 
-const MAP_WIDTH := 45.0
-const MAP_DEPTH := 31.0
+const MAP_WIDTH := 63.0
+const MAP_DEPTH := 43.4
 
 
 func _ready() -> void:
@@ -98,7 +98,7 @@ func _draw() -> void:
 	if cfg.get("has_fountain", false):
 		var fpos: Vector3 = cfg.get("fountain_pos", Vector3.ZERO)
 		var quad_center := _world_to_map(fpos, map_rect)
-		draw_circle(quad_center, 5.0 * scale_px, Color("#e2e8f0"))
+		draw_circle(quad_center, 5.0 * LevelData.MAP_SCALE * scale_px, Color("#e2e8f0"))
 		draw_circle(quad_center, 1.65 * scale_px, Color("#38bdf8"))
 
 	if detailed_mode:

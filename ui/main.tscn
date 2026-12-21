@@ -753,13 +753,13 @@ MULTI-KEY, MORAL CHOICE & 2-PLAYER INTERACTIONS:
 3. [TOOL -> INTERACT]: First hold TOOL ([F] / [/]), then hold INTERACT ([E] / [Enter]) to finish!
 4. [2P: USE + TOOL]: One player holds INTERACT ([E] / [Enter]) while partner holds TOOL ([F] / [/]) together!
 5. [2P KEY COMBO]: Both players stand inside the ring and tap the prompted INTERACT / TOOL keys in rhythm!
-6. [2P RELAY & PREP -> TOSS]: Pick up / Prep -> TOSS across rivers ([Q] / [.]) up to 7m -> partner delivers to waiting Kampung Elders!
+6. [2P RELAY & PREP -> TOSS]: Pick up / Prep -> TOSS across rivers ([Q] / [.]) up to 10m -> partner delivers to waiting Kampung Elders!
 7. [2P SYNC SWITCH] & [2P CO-OP]: Hold linked twin switches or calm arguing villagers together!
 
 CONTROLS & EXPRESSION:
 • Player 1 (Left):   [W/S] Move  |  [A/D] Turn (TPP)  |  [E/Space] Interact  |  [F] Tool  |  [Q] Toss  |  [L-Shift/C] Dash  |  [R] Emote
 • Player 2 (Right):  [Up/Down] Move  |  [Left/Right] Turn (TPP)  |  [Enter] Interact  |  [/ or R-Shift] Tool  |  [.] Toss  |  [, or R-Ctrl] Dash  |  [' or Backspace] Emote
-• Online Split-Screen Co-op: Select [ONLINE CO-OP (2P)] on Main Menu — both PCs keep the 2P Split-Screen view! Client (P2) can use WASD or Arrows!
+• Online Split-Screen Co-op: Select [ONLINE CO-OP (2P)] on Main Menu and join with a simple Room Code — both PCs keep the 2P Split-Screen view! Client (P2) can use WASD or Arrows!
 • Shortcuts:         [M] Kampung Map   |   [T] Tasks Reference   |   [V] TPP / High / Top Camera   |   [ESC] Pause"
 autowrap_mode = 2
 
@@ -1230,7 +1230,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_accent_bar")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.89, 0.95, 1)
 theme_override_font_sizes/font_size = 13
-text = "Play together across two PCs (LAN, Tailscale, or 127.0.0.1) — both screens keep the 2-Player Split-Screen view!"
+text = "Play together using a simple Room Code — both screens keep the 2-Player Split-Screen view!"
 horizontal_alignment = 1
 
 [node name="Columns" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
@@ -1277,22 +1277,19 @@ text = "Aiman"
 placeholder_text = "P1 Name"
 max_length = 14
 
-[node name="HostPortRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+[node name="HostNetRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostPortRow"]
+[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostNetRow"]
 custom_minimum_size = Vector2(82, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "UDP Port:"
+text = "Network:"
 
-[node name="HostPortInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostPortRow"]
+[node name="HostNetOption" type="OptionButton" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostNetRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "7777"
-placeholder_text = "7777"
-max_length = 5
 
 [node name="HostButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
 custom_minimum_size = Vector2(0, 42)
@@ -1300,22 +1297,22 @@ layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "Create Online Room"
 
-[node name="HostIpRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
+[node name="HostCodeRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HostIpLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostIpRow"]
+[node name="HostCodeLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostCodeRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.992157, 0.878431, 0.278431, 1)
-theme_override_font_sizes/font_size = 13
-text = "Your LAN IP: 127.0.0.1"
+theme_override_font_sizes/font_size = 18
+text = "Room Code: — — — —"
 
-[node name="CopyIpButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostIpRow"]
-custom_minimum_size = Vector2(82, 30)
+[node name="CopyCodeButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox/HostCodeRow"]
+custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Copy IP"
+text = "Copy Code"
 
 [node name="LevelRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/HostPanel/Margin/VBox"]
 layout_mode = 2
@@ -1379,53 +1376,36 @@ text = "Nadia"
 placeholder_text = "P2 Name"
 max_length = 14
 
-[node name="JoinIpRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
+[node name="JoinCodeRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinIpRow"]
-custom_minimum_size = Vector2(82, 0)
+[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinCodeRow"]
+custom_minimum_size = Vector2(86, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "Host IP:"
+text = "Room Code:"
 
-[node name="JoinIpInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinIpRow"]
+[node name="JoinCodeInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinCodeRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "127.0.0.1"
-placeholder_text = "e.g. 192.168.1.25"
-
-[node name="JoinPortRow" type="HBoxContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Label" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinPortRow"]
-custom_minimum_size = Vector2(82, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "UDP Port:"
-
-[node name="JoinPortInput" type="LineEdit" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox/JoinPortRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "7777"
-placeholder_text = "7777"
-max_length = 5
+placeholder_text = "e.g. L-B94K or LOCAL"
+max_length = 22
 
 [node name="JoinButton" type="Button" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
-text = "Join Online Room"
+text = "Join With Room Code"
 
 [node name="JoinTipLabel" type="Label" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox/Columns/JoinPanel/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.75, 0.85, 0.94, 1)
 theme_override_font_sizes/font_size = 12
-text = "Client Tip: On your PC, BOTH [WASD + E/F/Q/Shift/R] and [Arrows + Enter///./,'] control Player 2!
+text = "Ask Host for their Room Code (or type LOCAL for a 1-PC 2-window test in Godot). Works over Wi-Fi / LAN & Tailscale!
 
-To test on 1 PC: enable 2 run instances in Godot Debug menu and join 127.0.0.1."
+Client Tip: On your PC, BOTH [WASD + E/F/Q/Shift/R] and [Arrows + Enter///./,'] control Player 2!"
 autowrap_mode = 2
 
 [node name="StatusPanel" type="PanelContainer" parent="Menus/OnlineOverlay/Center/Card/Margin/VBox"]
@@ -1447,7 +1427,7 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.88, 0.42, 1)
 theme_override_font_sizes/font_size = 14
-text = "Offline — Host a room or join with your partner's IP."
+text = "Offline — Create a room to get a Room Code, or join with your partner's code."
 horizontal_alignment = 1
 autowrap_mode = 2
 

@@ -25,8 +25,10 @@ extends CharacterBody3D
 		if is_inside_tree():
 			_sync_outfit_and_tag()
 
-@export var move_speed: float = 8.4
+@export var move_speed: float = 10.2
 @export var turn_speed: float = 2.85
+
+const TOSS_RANGE: float = 10.2
 
 const EMOTES: Array[Dictionary] = [
 	{"msg": "Assalamualaikum!", "col": Color("#4ade80")},
@@ -445,14 +447,14 @@ func _handle_interactions(inp: Dictionary) -> void:
 	if bool(inp["pass_just"]):
 		if carried_task != null and is_instance_valid(carried_task):
 			if partner != null and is_instance_valid(partner) and partner.carried_task == null:
-				if _flat_dist(global_position, partner.global_position) <= 7.2:
+				if _flat_dist(global_position, partner.global_position) <= TOSS_RANGE:
 					if carried_task.pass_to_partner(self, partner):
 						trigger_hop()
 						partner.trigger_hop()
 						return
 		elif carried_task == null and partner != null and is_instance_valid(partner):
 			if partner.carried_task != null and is_instance_valid(partner.carried_task):
-				if _flat_dist(global_position, partner.global_position) <= 7.2:
+				if _flat_dist(global_position, partner.global_position) <= TOSS_RANGE:
 					if partner.carried_task.pass_to_partner(partner, self):
 						trigger_hop()
 						partner.trigger_hop()
@@ -784,7 +786,7 @@ func _update_prompts() -> void:
 	if partner == null or not is_instance_valid(partner):
 		return
 	var dist := _flat_dist(global_position, partner.global_position)
-	if dist > 7.2:
+	if dist > TOSS_RANGE:
 		return
 
 	var gm := _gm()

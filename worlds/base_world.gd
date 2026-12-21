@@ -1,6 +1,6 @@
 extends Node3D
 
-const WORLD_BOUNDS := Vector2(45.0, 31.0)
+const WORLD_BOUNDS := Vector2(63.0, 43.4)
 const NPC_MANAGER_SCRIPT := preload("res://npcs/npc_manager.gd")
 
 @export_range(1, 10) var level_number: int = 1
@@ -40,6 +40,7 @@ var _butterflies: Array[Dictionary] = []
 var _butterfly_container: Node3D
 var _client_tasks_by_net_id: Dictionary = {}
 var _requested_task_cooldowns: Dictionary = {}
+var _map_scale_applied: bool = false
 
 
 func _gm() -> Node:
@@ -55,6 +56,7 @@ func _ready() -> void:
 		player_1.partner = player_2
 		player_2.partner = player_1
 
+	_apply_map_scale()
 	_cache_scene_anim_nodes()
 
 	if task_spawner != null:
@@ -76,6 +78,115 @@ func _ready() -> void:
 			gm.npc_celebration_requested.connect(_on_npc_celebration_requested)
 
 	reset_world(LevelData.get_level(level_number))
+
+
+func _apply_map_scale() -> void:
+	var s: float = LevelData.MAP_SCALE
+	if _map_scale_applied or is_equal_approx(s, 1.0):
+		return
+	_map_scale_applied = true
+
+	if _sun != null:
+		_sun.directional_shadow_max_distance = 125.0
+
+	var horizon := get_node_or_null("DistantHorizon") as Node3D
+	if horizon != null:
+		horizon.scale = Vector3(s, 1.0, s)
+
+	var ground := get_node_or_null("Ground") as Node3D
+	if ground != null:
+		for g_name in ["Lawn", "Walkways", "PaddyZones", "SandZones"]:
+			var gnode := ground.get_node_or_null(g_name) as Node3D
+			if gnode != null:
+				gnode.scale = Vector3(s, 1.0, s)
+		var rocks := ground.get_node_or_null("Rocks") as Node3D
+		if rocks != null:
+			for r_child in rocks.get_children():
+				if r_child is Node3D:
+					var rn := r_child as Node3D
+					rn.position.x *= s
+					rn.position.z *= s
+
+	var water := get_node_or_null("Water") as Node3D
+	if water != null:
+		for w_name in ["WaterBands", "Bridges"]:
+			var wnode := water.get_node_or_null(w_name) as Node3D
+			if wnode != null:
+				wnode.scale = Vector3(s, 1.0, s)
+		var sampan_node := water.get_node_or_null("Sampan") as Node3D
+		if sampan_node != null:
+			sampan_node.position.x *= s
+			sampan_node.position.z *= s
+
+	var plaza := get_node_or_null("Plaza") as Node3D
+	if plaza != null:
+		var hedges := plaza.get_node_or_null("BorderHedges") as Node3D
+		if hedges != null:
+			hedges.scale = Vector3(s, 1.0, s)
+		var fountain := plaza.get_node_or_null("Fountain") as Node3D
+		if fountain != null:
+			fountain.position.x *= s
+			fountain.position.z *= s
+			for f_name in ["PlazaBorder", "PlazaFloor", "InnerRing"]:
+				var fn := fountain.get_node_or_null(f_name) as Node3D
+				if fn != null:
+					fn.scale = Vector3(s, 1.0, s)
+		var benches := plaza.get_node_or_null("Benches") as Node3D
+		if benches != null:
+			for b_child in benches.get_children():
+				if b_child is Node3D:
+					var bn := b_child as Node3D
+					bn.position.x *= s
+					bn.position.z *= s
+
+	var buildings_node := get_node_or_null("Buildings") as Node3D
+	if buildings_node != null:
+		for b_child in buildings_node.get_children():
+			if b_child is Node3D:
+				var bn := b_child as Node3D
+				bn.position.x *= s
+				bn.position.z *= s
+
+	var trees_node := get_node_or_null("Trees") as Node3D
+	if trees_node != null:
+		for t_child in trees_node.get_children():
+			if not (t_child is Node3D):
+				continue
+			if t_child.name == "Fireflies":
+				for ff_child in t_child.get_children():
+					if ff_child is Node3D:
+						var ffn := ff_child as Node3D
+						ffn.position.x *= s
+						ffn.position.z *= s
+			else:
+				var tn := t_child as Node3D
+				tn.position.x *= s
+				tn.position.z *= s
+
+	var lamps_node := get_node_or_null("Lamps") as Node3D
+	if lamps_node != null:
+		for l_child in lamps_node.get_children():
+			if l_child is Node3D:
+				var ln := l_child as Node3D
+				ln.position.x *= s
+				ln.position.z *= s
+				var ol := ln.get_node_or_null("OmniLight") as OmniLight3D
+				if ol != null:
+					ol.omni_range = 13.5
+
+	var colliders_node := get_node_or_null("Colliders") as Node3D
+	if colliders_node != null:
+		for c_child in colliders_node.get_children():
+			if c_child is CollisionShape3D:
+				var cs := c_child as CollisionShape3D
+				cs.position.x *= s
+				cs.position.z *= s
+				if cs.shape != null and not str(cs.name).begins_with("Building_") and str(cs.name) != "Fountain":
+					var dup_shape := cs.shape.duplicate()
+					if dup_shape is BoxShape3D:
+						(dup_shape as BoxShape3D).size.x *= s
+						(dup_shape as BoxShape3D).size.z *= s
+					cs.shape = dup_shape
 
 
 func _cache_scene_anim_nodes() -> void:
@@ -171,13 +282,14 @@ func _spawn_ambient_butterflies() -> void:
 		Color("#a7f3d0"),
 		Color("#f9a8d4"),
 	]
+	var s_bf: float = LevelData.MAP_SCALE
 	var anchors := [
-		Vector3(-6.0, 2.0, -3.5),
-		Vector3(6.5, 2.2, -4.0),
-		Vector3(-5.0, 1.8, 5.5),
-		Vector3(5.5, 2.1, 4.8),
-		Vector3(0.0, 2.5, 0.5),
-		Vector3(-11.0, 2.0, 0.0),
+		Vector3(-6.0 * s_bf, 2.0, -3.5 * s_bf),
+		Vector3(6.5 * s_bf, 2.2, -4.0 * s_bf),
+		Vector3(-5.0 * s_bf, 1.8, 5.5 * s_bf),
+		Vector3(5.5 * s_bf, 2.1, 4.8 * s_bf),
+		Vector3(0.0, 2.5, 0.5 * s_bf),
+		Vector3(-11.0 * s_bf, 2.0, 0.0),
 	]
 
 	var wing_mesh := BoxMesh.new()
@@ -229,7 +341,7 @@ func _spawn_ambient_butterflies() -> void:
 			"wing_l": wing_l_pivot,
 			"wing_r": wing_r_pivot,
 			"anchor": anchors[i],
-			"radius": 2.4 + float(i % 3) * 0.9,
+			"radius": (2.4 + float(i % 3) * 0.9) * 1.25,
 			"speed": 0.65 + float(i % 4) * 0.16,
 			"phase": float(i) * 1.45,
 		})

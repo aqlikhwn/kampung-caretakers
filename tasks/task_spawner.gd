@@ -597,6 +597,7 @@ func _spawn_balanced_task() -> void:
 	var maruf_count := 0
 	var mungkar_count := 0
 	var coop_req_count := 0
+	var solo_count := 0
 	for t in GameManager.active_tasks:
 		if not is_instance_valid(t):
 			continue
@@ -606,12 +607,20 @@ func _spawn_balanced_task() -> void:
 			mungkar_count += 1
 		if t.has_method("is_coop_required") and t.is_coop_required():
 			coop_req_count += 1
+		else:
+			solo_count += 1
 
 	var want_theme := CampusTask.ThemeType.NAHI_MUNGKAR if maruf_count > mungkar_count else CampusTask.ThemeType.AMAR_MARUF
 	if maruf_count == mungkar_count:
 		want_theme = CampusTask.ThemeType.AMAR_MARUF if _rng.randf() < 0.5 else CampusTask.ThemeType.NAHI_MUNGKAR
 
-	var prefer_coop := (_spawn_count == 1) or (_rng.randf() < _coop_ratio) or (coop_req_count == 0)
+	var prefer_coop := false
+	if solo_count == 0 and coop_req_count > 0:
+		prefer_coop = false
+	elif coop_req_count == 0 and solo_count > 0:
+		prefer_coop = true
+	else:
+		prefer_coop = (_rng.randf() < _coop_ratio)
 	var pool := _get_allowed_templates()
 
 	var candidates: Array[Dictionary] = []
@@ -620,7 +629,7 @@ func _spawn_balanced_task() -> void:
 			continue
 		var m: CampusTask.Mode = tpl.get("mode")
 		var is_coop := (m == CampusTask.Mode.COOP_DUAL_HOLD or m == CampusTask.Mode.COOP_RELAY or m == CampusTask.Mode.COOP_DUAL_SWITCH or m == CampusTask.Mode.COOP_OVERCOOKED_CHAIN or m == CampusTask.Mode.COOP_DUAL_ROLE or m == CampusTask.Mode.COOP_KEY_SEQUENCE)
-		if prefer_coop and is_coop:
+		if is_coop == prefer_coop:
 			candidates.append(tpl)
 
 	if candidates.is_empty():
@@ -708,7 +717,7 @@ func _spawn_from_template(tpl: Dictionary) -> bool:
 		var best_sec := sec_candidates[0]
 		for cand in sec_candidates:
 			var d := start_pos.distance_to(_spots[cand]["pos"])
-			if d >= 5.0 and d <= 16.0:
+			if d >= 7.0 and d <= 24.0:
 				best_sec = cand
 				break
 		data["secondary_spot_index"] = best_sec

@@ -1,7 +1,12 @@
 class_name LevelData
 extends RefCounted
 
-# All 10 levels use distinct Kampung maps inside 45x31m bounds (X: -22.5..22.5, Z: -15.5..15.5).
+# All 10 levels use distinct Kampung maps. Raw scene coordinates are 45x31m and runtime-scaled by MAP_SCALE (1.4x -> 63x43.4m).
+const BASE_WORLD_BOUNDS := Vector2(45.0, 31.0)
+const MAP_SCALE: float = 1.4
+const WORLD_BOUNDS := Vector2(45.0 * MAP_SCALE, 31.0 * MAP_SCALE)
+static var _scaled_cache: Dictionary = {}
+
 const LEVELS: Array[Dictionary] = [
 	# LEVEL 1: Classic Village Square
 	{
@@ -74,7 +79,7 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 9.2,
 		"drain_mult": 0.72,
 		"duration_mult": 0.94,
-		"coop_ratio": 0.45,
+		"coop_ratio": 0.40,
 		"urgency_scale": 0.0,
 		"starter_tasks": ["wash_surau_tool", "calm_argument_2p"],
 		"allowed_tasks": ["counsel_wasteful_youth", "wash_surau_tool", "calm_argument_2p", "fallen_tree_2p", "elder_groceries_relay", "tidy_mats", "return_wallet", "wudhu_tap", "stop_littering", "warn_kids", "fix_surau_lamp", "clean_graffiti"],
@@ -135,7 +140,7 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 8.6,
 		"drain_mult": 0.78,
 		"duration_mult": 0.96,
-		"coop_ratio": 0.50,
+		"coop_ratio": 0.42,
 		"urgency_scale": 0.0,
 		"starter_tasks": ["power_waste_switches", "wash_surau_tool"],
 		"allowed_tasks": ["advise_queue_cutter", "power_waste_switches", "wash_surau_tool", "calm_argument_2p", "fallen_tree_2p", "elder_groceries_relay", "tidy_mats", "water_garden", "return_wallet", "wudhu_tap", "stop_littering", "pack_sedekah_box", "fix_cheat_scale"],
@@ -195,7 +200,7 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 8.2,
 		"drain_mult": 0.84,
 		"duration_mult": 0.98,
-		"coop_ratio": 0.55,
+		"coop_ratio": 0.45,
 		"urgency_scale": 1.35,
 		"starter_tasks": ["mediate_counsel_2p", "extinguish_fire_tool"],
 		"allowed_tasks": ["advise_queue_cutter", "counsel_wasteful_youth", "mediate_counsel_2p", "extinguish_fire_tool", "fallen_tree_2p", "calm_argument_2p", "stop_gossip_2p", "power_waste_switches", "share_bubur_relay", "wash_surau_tool", "tidy_mats", "wudhu_tap", "stop_burning", "warn_kids", "stop_littering", "fix_surau_lamp", "pack_sedekah_box", "clean_graffiti"],
@@ -251,7 +256,7 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 7.6,
 		"drain_mult": 0.88,
 		"duration_mult": 1.0,
-		"coop_ratio": 0.60,
+		"coop_ratio": 0.46,
 		"urgency_scale": 1.25,
 		"starter_tasks": ["iftar_cook_chain", "extinguish_fire_tool"],
 		"allowed_tasks": ["advise_queue_cutter", "counsel_wasteful_youth", "iftar_cook_chain", "flood_aid_chain", "extinguish_fire_tool", "mediate_counsel_2p", "share_bubur_relay", "elder_groceries_relay", "calm_argument_2p", "stop_gossip_2p", "stop_littering", "stop_burning", "return_wallet", "fix_cheat_scale", "clean_graffiti"],
@@ -307,9 +312,9 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 7.2,
 		"drain_mult": 0.92,
 		"duration_mult": 1.02,
-		"coop_ratio": 0.62,
+		"coop_ratio": 0.48,
 		"urgency_scale": 1.20,
-		"starter_tasks": ["repair_bridge_2p", "stop_scam_combo_2p"],
+		"starter_tasks": ["fix_cheat_scale", "stop_scam_combo_2p"],
 		"allowed_tasks": ["counsel_wasteful_youth", "repair_bridge_2p", "stop_scam_combo_2p", "fallen_tree_2p", "power_waste_switches", "elder_groceries_relay", "zakat_aid_relay", "iftar_cook_chain", "water_garden", "extinguish_fire_tool", "tidy_mats", "wudhu_tap", "fix_surau_lamp", "fix_cheat_scale"],
 		"p1_spawn": Vector3(-2.6, 0.0, 1.5),
 		"p2_spawn": Vector3(2.6, 0.0, 1.5),
@@ -369,9 +374,9 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 6.8,
 		"drain_mult": 0.96,
 		"duration_mult": 1.04,
-		"coop_ratio": 0.65,
+		"coop_ratio": 0.50,
 		"urgency_scale": 1.15,
-		"starter_tasks": ["river_dumping_2p", "setup_kenduri_combo_2p"],
+		"starter_tasks": ["clean_graffiti", "river_dumping_2p"],
 		"allowed_tasks": ["advise_queue_cutter", "river_dumping_2p", "setup_kenduri_combo_2p", "stop_scam_combo_2p", "repair_bridge_2p", "flood_gate_switches", "iftar_cook_chain", "zakat_aid_relay", "calm_argument_2p", "stop_littering", "warn_kids", "wudhu_tap", "extinguish_fire_tool", "fix_surau_lamp", "clean_graffiti"],
 		"p1_spawn": Vector3(-3.0, 0.0, -2.5),
 		"p2_spawn": Vector3(-3.0, 0.0, 2.5),
@@ -426,9 +431,9 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 6.5,
 		"drain_mult": 1.02,
 		"duration_mult": 1.06,
-		"coop_ratio": 0.68,
+		"coop_ratio": 0.50,
 		"urgency_scale": 1.08,
-		"starter_tasks": ["flood_gate_switches", "mediate_counsel_2p"],
+		"starter_tasks": ["fix_surau_lamp", "flood_gate_switches"],
 		"allowed_tasks": ["counsel_wasteful_youth", "flood_gate_switches", "mediate_counsel_2p", "repair_bridge_2p", "stop_scam_combo_2p", "power_waste_switches", "flood_aid_chain", "iftar_cook_chain", "river_dumping_2p", "stop_gossip_2p", "fallen_tree_2p", "extinguish_fire_tool", "stop_littering", "wudhu_tap", "fix_surau_lamp", "pack_sedekah_box"],
 		"p1_spawn": Vector3(-7.0, 0.0, -5.2),
 		"p2_spawn": Vector3(7.0, 0.0, 5.2),
@@ -495,9 +500,9 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 6.2,
 		"drain_mult": 1.08,
 		"duration_mult": 1.08,
-		"coop_ratio": 0.70,
+		"coop_ratio": 0.52,
 		"urgency_scale": 1.02,
-		"starter_tasks": ["iftar_cook_chain", "stop_scam_combo_2p"],
+		"starter_tasks": ["pack_sedekah_box", "iftar_cook_chain"],
 		"allowed_tasks": ["advise_queue_cutter", "counsel_wasteful_youth", "iftar_cook_chain", "stop_scam_combo_2p", "setup_kenduri_combo_2p", "mediate_counsel_2p", "share_bubur_relay", "zakat_aid_relay", "calm_argument_2p", "stop_gossip_2p", "power_waste_switches", "extinguish_fire_tool", "stop_littering", "wudhu_tap", "fix_cheat_scale", "pack_sedekah_box", "fix_surau_lamp"],
 		"p1_spawn": Vector3(-3.0, 0.0, 1.8),
 		"p2_spawn": Vector3(3.0, 0.0, 1.8),
@@ -556,9 +561,9 @@ const LEVELS: Array[Dictionary] = [
 		"spawn_max": 5.8,
 		"drain_mult": 1.15,
 		"duration_mult": 1.10,
-		"coop_ratio": 0.75,
+		"coop_ratio": 0.52,
 		"urgency_scale": 0.95,
-		"starter_tasks": ["setup_kenduri_combo_2p", "mediate_counsel_2p", "flood_gate_switches"],
+		"starter_tasks": ["fix_cheat_scale", "setup_kenduri_combo_2p", "flood_gate_switches"],
 		"allowed_tasks": [],
 		"p1_spawn": Vector3(-4.8, 0.0, 3.2),
 		"p2_spawn": Vector3(4.8, 0.0, 3.2),
@@ -614,9 +619,52 @@ static func get_count() -> int:
 	return LEVELS.size()
 
 
-static func get_level(level_num: int) -> Dictionary:
+static func get_raw_level(level_num: int) -> Dictionary:
 	var idx := clampi(level_num - 1, 0, LEVELS.size() - 1)
 	return LEVELS[idx]
+
+
+static func get_level(level_num: int) -> Dictionary:
+	var lv := clampi(level_num, 1, LEVELS.size())
+	if is_equal_approx(MAP_SCALE, 1.0):
+		return LEVELS[lv - 1]
+	if _scaled_cache.has(lv):
+		return _scaled_cache[lv]
+	var raw := LEVELS[lv - 1].duplicate(true)
+	var s := MAP_SCALE
+	raw["p1_spawn"] = _scale_vec3_xz(raw.get("p1_spawn", Vector3.ZERO), s)
+	raw["p2_spawn"] = _scale_vec3_xz(raw.get("p2_spawn", Vector3.ZERO), s)
+	raw["fountain_pos"] = _scale_vec3_xz(raw.get("fountain_pos", Vector3.ZERO), s)
+
+	var b_list: Array = raw.get("buildings", [])
+	for i in b_list.size():
+		var b: Dictionary = b_list[i]
+		b["pos"] = _scale_vec3_xz(b["pos"], s)
+		b_list[i] = b
+
+	for rect_key in ["walkways", "water_visuals", "water_colliders", "bridges", "paddy_zones", "sand_zones"]:
+		var r_list: Array = raw.get(rect_key, [])
+		for i in r_list.size():
+			var r: Rect2 = r_list[i]
+			r_list[i] = Rect2(r.position * s, r.size * s)
+
+	for vec_key in ["trees", "palm_trees", "lamps"]:
+		var v_list: Array = raw.get(vec_key, [])
+		for i in v_list.size():
+			v_list[i] = _scale_vec3_xz(v_list[i], s)
+
+	var spots_list: Array = raw.get("spots", [])
+	for i in spots_list.size():
+		var sp: Dictionary = spots_list[i]
+		sp["pos"] = _scale_vec3_xz(sp["pos"], s)
+		spots_list[i] = sp
+
+	_scaled_cache[lv] = raw
+	return raw
+
+
+static func _scale_vec3_xz(v: Vector3, s: float) -> Vector3:
+	return Vector3(v.x * s, v.y, v.z * s)
 
 
 static func get_level_scene_path(level_num: int) -> String:
